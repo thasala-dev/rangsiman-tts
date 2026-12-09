@@ -27,16 +27,18 @@ pip install supertonic huggingface_hub pythainlp pythaitts
 python -c "import sys; from huggingface_hub import snapshot_download; d=snapshot_download('thasaladev/rangsiman-tts'); sys.path.insert(0,d); from rangsiman_tts import RangsimanTTS; t=RangsimanTTS(model_dir=d); w,_=t.synthesize('สวัสดีครับ', voice_style=t.get_voice_style('fah'), lang='th'); t.save_audio(w,'check.wav')"
 ```
 
-## 1b. Hugging Face Space: `thasaladev/rangsiman-tts-demo` (demo page)
+## 1b. In-browser demo (Demo section of the project page)
 
-Do this after step 1; the Space downloads the model from `thasaladev/rangsiman-tts`. The folder to upload is `space/` (`app.py`, `requirements.txt`, `README.md`).
+The demo runs entirely in the visitor's browser: ONNX Runtime Web for the model and Pyodide for the Thai G2P (`docs/demo/`). It loads the model from `thasaladev/rangsiman-tts` (`main`), so build and upload the browser copy of the vector estimator with the model:
 
 ```bash
-hf repos create thasaladev/rangsiman-tts-demo --repo-type space --space-sdk gradio
-hf upload thasaladev/rangsiman-tts-demo space . --repo-type space --exclude "__pycache__/*"
+python tools/build_web_demo.py --fp32 export/rangsiman-tts-fp32 --release export/rangsiman-tts
+hf upload thasaladev/rangsiman-tts export/rangsiman-tts . --repo-type model --exclude "__pycache__/*"
 ```
 
-The first build takes a few minutes. The demo then appears at https://huggingface.co/spaces/thasaladev/rangsiman-tts-demo and in the Demo section of the GitHub Pages site. To test locally first:
+When the model files on the Hub change (e.g. v1.1), bump `MODEL_VERSION` in `docs/demo/worker.js` so returning visitors download the new files instead of their cached copy.
+
+`space/` is a Gradio version of the same demo. Hugging Face now requires a paid plan (PRO, or Team for organizations) to run Gradio Spaces, so it is not published; it still works locally:
 
 ```bash
 cd space && RANGSIMAN_MODEL_DIR=../export/rangsiman-tts python app.py
@@ -66,6 +68,6 @@ The page will appear at https://thasala-dev.github.io/rangsiman-tts. The audio s
 ## Before publishing
 
 - [ ] Listen to the samples on the page, and have a native Thai speaker check the tones.
-- [ ] Try the demo Space once it has built.
+- [ ] Try the Demo section of the project page (first load downloads ~150 MB, then it is cached).
 - [ ] Read through the model card in `export/rangsiman-tts/README.md`.
 - [ ] Confirm the license text and attributions to NECTEC, CMKL and Supertone.
