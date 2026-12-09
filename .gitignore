@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 /samples_preview/
 /.claude/
+docs/_local_model
+docs/_local_web

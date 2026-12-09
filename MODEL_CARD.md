@@ -53,6 +53,7 @@ tts.save_audio(wav, "out.wav")
 - **Recommended voices:** tawan, fah, pim, nam and mali (CER ≈0.05–0.07). Every voice except dao is below 0.10.
 - **Voice names:** `get_voice_style()` takes the English name (`"mali"`), the Thai name (`"มะลิ"`, with `RangsimanTTS`) or Supertonic-3's ID (`"F1"`).
 - English and the other Supertonic-3 languages work as before: pass plain text with their own `lang`.
+- **In the browser:** the [project page](https://thasala-dev.github.io/rangsiman-tts/#demo) runs this model client-side with ONNX Runtime Web, and the G2P with Pyodide. It uses `onnx_web/vector_estimator.onnx`, a weight-only int8 copy of the vector estimator that is about 2x faster in WebAssembly with the same accuracy. The Python runtime keeps using `onnx/`.
 
 ## Voices
 
