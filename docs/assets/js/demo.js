@@ -19,7 +19,7 @@
   let worker = null, nextId = 0, busy = false, stage = "g2p", ready = false;
   $("demo-ui").classList.add("idle");
   const pending = {};
-  const sizes = { duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.4e6, vocoder: 25.7e6 };
+  const sizes = { engine: 14.85e6, duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.4e6, vocoder: 25.7e6 };
   const got = {};
 
   // voices as the cassette tracklist: side A female, side B male
@@ -94,10 +94,19 @@
     $("demo-progress").setAttribute("aria-valuenow", Math.round(all));
   }
 
+  function fail(message) {
+    busy = false; $("demo-speak").disabled = false; $("demo-speak-label").textContent = "พูด · Speak"; reels(0);
+    const msg = "เกิดข้อผิดพลาด · Error: " + message + " · ลองใหม่หรือโหลดหน้าใหม่ · Try again or reload the page.";
+    const el = ready ? $("demo-info") : $("demo-status");
+    el.textContent = msg; el.classList.add("err");
+    if (!ready) { worker.terminate(); $("demo-progress").hidden = true; $("demo-load").hidden = false; }
+  }
+
   function start() {
+    $("demo-status").classList.remove("err");
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker("demo/worker.js?v=3", { type: "module" });
+    worker = new Worker("demo/worker.js?v=4", { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") {
         stage = d.key;
@@ -113,14 +122,10 @@
         $("demo-status").textContent = "พร้อมแล้ว พิมพ์ข้อความแล้วกดพูด · Ready. Type Thai text and press Speak.";
         try { localStorage.setItem("rangsiman-demo", "1"); } catch (e) {}
       } else if (d.type === "audio") show({ ...d, ...(pending[d.id] || { text: "", voiceName: voice() }) });
-      else if (d.type === "error") {
-        busy = false; $("demo-speak").disabled = false; $("demo-speak-label").textContent = "พูด · Speak"; reels(0);
-        const msg = "เกิดข้อผิดพลาด · Error: " + d.message + " · ลองใหม่หรือโหลดหน้าใหม่ · Try again or reload the page.";
-        const el = ready ? $("demo-info") : $("demo-status");
-        el.textContent = msg; el.classList.add("err");
-        if (!ready) { worker.terminate(); $("demo-progress").hidden = true; $("demo-load").hidden = false; }
-      }
+      else if (d.type === "error") fail(d.message);
     };
+    // the worker itself can die (e.g. the browser runs out of memory); say so instead of waiting forever
+    worker.onerror = (e) => { e.preventDefault && e.preventDefault(); fail(e.message || "the demo stopped (out of memory?)"); };
     const local = { local: "_local_model", web: "_local_web" }[new URLSearchParams(location.search).get("model")];
     worker.postMessage({ type: "init", modelBase: local ? new URL(local, location.href).href : null });
   }

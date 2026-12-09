@@ -10,6 +10,9 @@ const REPO = "https://huggingface.co/thasaladev/rangsiman-tts/resolve/";
 const REVISION = "main";
 const MODEL_VERSION = "v1.0-web1";
 const CACHE = "rangsiman-tts-" + MODEL_VERSION;
+// ONNX Runtime's WebAssembly engine, fetched by us (with progress, cached) instead of silently on first use
+const ENGINE = ORT + "ort-wasm-simd-threaded.wasm";
+const ENGINE_CACHE = "rangsiman-tts-ort-1.31.1";
 // G2P data served with the site (docs/demo/g2p/data); bump when tools/export_web_g2p.py output changes
 const G2P_VERSION = "g2p1";
 const G2P_CACHE = "rangsiman-tts-" + G2P_VERSION;
@@ -50,6 +53,40 @@ async function cachedFetch(url, label, kind = "arrayBuffer", cacheName = CACHE) 
   return res[kind]();
 }
 
+// Download a large file into the Cache API without keeping it in memory (step 2); load() reads it back one file
+// at a time while the ONNX sessions are built (step 3), so the whole model is never held at once.
+// Returns the Blob only when the Cache API is unavailable.
+async function download(url, label, cacheName = CACHE) {
+  const cache = await caches.open(cacheName).catch(() => null);
+  const hit = cache && (await cache.match(url));
+  if (hit) {
+    const n = +hit.headers.get("x-size") || (await hit.blob()).size;
+    post("progress", { label, got: n, total: n });
+    return null;
+  }
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  const reader = r.body.getReader();
+  const chunks = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    got += value.length;
+    post("progress", { label, got });
+  }
+  const blob = new Blob(chunks);
+  chunks.length = 0;
+  const ok = cache && (await cache.put(url, new Response(blob, { headers: { "x-size": String(blob.size) } }))
+    .then(() => true, () => false));
+  return ok ? null : blob;
+}
+async function load(url, kept, cacheName = CACHE) {
+  if (kept) return kept.arrayBuffer();
+  return (await (await caches.open(cacheName)).match(url)).arrayBuffer();
+}
+
 async function init(modelBase) {
   if (modelBase) BASE = modelBase; // local testing only
   const t0 = performance.now();
@@ -71,18 +108,22 @@ async function init(modelBase) {
   post("status", { key: "model" });
   cfg = await cachedFetch(BASE + "/onnx/tts.json", "tts.json", "json");
   indexer = await cachedFetch(BASE + "/onnx/unicode_indexer.json", "indexer", "json");
-  // download everything first (step 2), then build the ONNX sessions (step 3)
-  const bufs = {};
-  for (const m of MODELS) {
-    bufs[m] = await cachedFetch(BASE + "/" + FILE(m), m);
-    post("progress", { label: m, got: bufs[m].byteLength, total: bufs[m].byteLength }); // also counts cached files
-  }
+  // step 2: download the ONNX Runtime engine and the model into the cache (nothing is held in memory)
+  const kept = {};
+  kept.engine = await download(ENGINE, "engine", ENGINE_CACHE);
+  for (const m of MODELS) kept[m] = await download(BASE + "/" + FILE(m), m);
+  // step 3: start the engine, then build one session at a time from the cache
+  post("status", { key: "prep", done: 0, total: MODELS.length + 1 });
+  ort.env.wasm.wasmBinary = await load(ENGINE, kept.engine, ENGINE_CACHE);
+  delete kept.engine;
   for (const [i, m] of MODELS.entries()) {
-    post("status", { key: "prep", done: i, total: MODELS.length });
-    sess[m] = await ort.InferenceSession.create(new Uint8Array(bufs[m]), { executionProviders: ["wasm"] });
-    delete bufs[m];
+    post("status", { key: "prep", done: i + 1, total: MODELS.length + 1, part: m });
+    sess[m] = await ort.InferenceSession.create(new Uint8Array(await load(BASE + "/" + FILE(m), kept[m])),
+      { executionProviders: ["wasm"] });
+    if (i === 0) ort.env.wasm.wasmBinary = undefined; // the engine is running; let the copy go
+    delete kept[m];
   }
-  post("status", { key: "prep", done: MODELS.length, total: MODELS.length });
+  post("status", { key: "prep", done: MODELS.length + 1, total: MODELS.length + 1 });
   post("ready", { seconds: (performance.now() - t0) / 1000, threads: ort.env.wasm.numThreads, isolated: self.crossOriginIsolated });
 }
 
