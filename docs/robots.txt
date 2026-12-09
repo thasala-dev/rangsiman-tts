@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thasala-dev.github.io/rangsiman-tts/sitemap.xml

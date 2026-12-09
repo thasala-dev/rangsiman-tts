@@ -1,12 +1,11 @@
 // In-browser demo UI for Rangsiman TTS. The work happens in demo/worker.js.
 (() => {
   const $ = (id) => document.getElementById(id);
-  const root = $("tts-demo");
-  if (!root) return;
+  if (!$("demo-ui")) return;
   const VOICES = [["mali", "มะลิ", "หญิง"], ["fah", "ฟ้า", "หญิง"], ["dao", "ดาว", "หญิง"], ["pim", "พิม", "หญิง"],
     ["nam", "น้ำ", "หญิง"], ["tawan", "ตะวัน", "ชาย"], ["khun", "คุณ", "ชาย"], ["krit", "กฤต", "ชาย"],
     ["nont", "นนท์", "ชาย"], ["chai", "ชัย", "ชาย"]];
-  const EXAMPLES = ["สวัสดีครับ ยินดีต้อนรับสู่รังสิมันต์ ระบบแปลงข้อความเป็นเสียงพูดภาษาไทย",
+  const EXAMPLES = ["สวัสดีครับ ยินดีต้อนรับ นี่คือระบบแปลงข้อความเป็นเสียงพูดภาษาไทย",
     "วันนี้อากาศดีมาก เหมาะกับการออกไปเดินเล่นที่สวนสาธารณะ",
     "ราคาสินค้าทั้งหมด 1,250 บาท จัดส่งภายใน 3 วันทำการ",
     "ขอบคุณที่ใช้บริการ กรุณารอสักครู่ เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด",
@@ -15,14 +14,23 @@
     pkgs: "กำลังติดตั้งตัวแปลงเสียงอ่าน · Installing PyThaiNLP + PyThaiTTS G2P…",
     model: "กำลังโหลดโมเดล · Loading the model…" };
   const WEIGHT = { py: 5, pkgs: 25, model: 30 };
-  let worker = null, nextId = 0, busy = false, url = null, stage = "py";
+  let worker = null, nextId = 0, busy = false, stage = "py", ready = false;
+  $("demo-ui").classList.add("idle");
+  const pending = {};
   const done = { py: 0, pkgs: 0, model: 0 };
   const sizes = { duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.4e6, vocoder: 25.7e6 };
   const got = {};
 
-  const sel = $("demo-voice");
-  VOICES.forEach(([n, th, g]) => sel.add(new Option(`${th} · ${n} (${g})`, n)));
-  sel.value = "fah";
+  // voices as the cassette tracklist: side A female, side B male
+  VOICES.forEach(([n, th, g], i) => {
+    const side = i < 5 ? "a" : "b", no = side.toUpperCase() + ((i % 5) + 1);
+    const d = document.createElement("div");
+    d.className = "track";
+    d.innerHTML = `<input type="radio" name="voice" id="v-${n}" value="${n}"${n === "fah" ? " checked" : ""}>` +
+      `<label for="v-${n}"><span class="no">${no}</span><span lang="th">${th}</span><span class="en">${n}</span></label>`;
+    $("side-" + side).append(d);
+  });
+  const voice = () => (document.querySelector('input[name="voice"]:checked') || {}).value || "fah";
   EXAMPLES.forEach((t) => {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = t.length > 28 ? t.slice(0, 28) + "…" : t; b.title = t;
@@ -36,6 +44,40 @@
     r.addEventListener("input", () => (o.textContent = k === "speed" ? (+r.value).toFixed(2) : r.value));
   }
 
+  // tape reels: turn while something plays or is being made, with eased start and stop
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const spins = still ? [] : [...document.querySelectorAll(".reel")].map((r) => {
+    const a = r.animate([{ transform: "rotate(0deg)" }, { transform: "rotate(-360deg)" }], { duration: 2400, iterations: Infinity });
+    a.pause(); return a;
+  });
+  let rate = 0, target = 0, raf = 0;
+  function reels(t) {
+    target = t;
+    if (raf || !spins.length) return;
+    const step = () => {
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.01) rate = target;
+      spins.forEach((a) => { if (rate > 0) { a.playbackRate = rate; if (a.playState !== "running") a.play(); } else a.pause(); });
+      raf = rate === target ? 0 : requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  }
+  const player = new Audio();
+  let playing = null;
+  player.addEventListener("play", () => reels(1));
+  const stopped = () => { reels(busy ? 0.35 : 0); document.querySelectorAll(".clip .icon-btn.play").forEach((b) => setPlay(b, false)); playing = null; };
+  player.addEventListener("pause", stopped);
+  player.addEventListener("ended", stopped);
+  const PLAY = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+  const SAVE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function setPlay(b, on) { b.classList.toggle("on", on); b.innerHTML = on ? PAUSE : PLAY; b.setAttribute("aria-label", on ? "หยุด · Pause" : "เล่น · Play"); }
+  function playClip(src, b) {
+    if (playing === src && !player.paused) { player.pause(); return; }
+    player.src = src; playing = src; player.play().catch(() => {});
+    document.querySelectorAll(".clip .icon-btn.play").forEach((x) => setPlay(x, x === b));
+  }
+
   function setBar() {
     const m = Object.keys(sizes).reduce((a, k) => a + Math.min(got[k] || 0, sizes[k]), 0) / 121.8e6;
     const pct = stage === "py" ? 5 : stage === "pkgs" ? 30 : 40 + 60 * m;
@@ -43,7 +85,7 @@
   }
 
   function start() {
-    $("demo-start").hidden = true;
+    $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
     worker = new Worker("demo/worker.js", { type: "module" });
     worker.onmessage = ({ data: d }) => {
@@ -53,13 +95,18 @@
           const mb = Object.values(got).reduce((a, b) => a + b, 0) / 1e6;
           $("demo-status").textContent = `${STATUS.model} ${mb.toFixed(0)} / 102 MB`; }
       } else if (d.type === "ready") {
-        $("demo-progress").hidden = true; $("demo-ui").hidden = false;
+        $("demo-progress").hidden = true; $("demo-speak").hidden = false; reels(0);
+        ready = true; $("demo-ui").classList.remove("idle");
+        $("demo-hint").innerHTML = "<kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd>"; $("demo-hint").hidden = false;
+        $("demo-status").textContent = "พร้อมแล้ว พิมพ์ข้อความแล้วกดพูด · Ready. Type Thai text and press Speak.";
         try { localStorage.setItem("rangsiman-demo", "1"); } catch (e) {}
-      } else if (d.type === "audio") show(d);
+      } else if (d.type === "audio") show({ ...d, ...(pending[d.id] || { text: "", voiceName: voice() }) });
       else if (d.type === "error") {
-        busy = false; $("demo-speak").disabled = false;
-        const msg = "เกิดข้อผิดพลาด · Error: " + d.message;
-        if (!$("demo-ui").hidden) $("demo-info").textContent = msg; else $("demo-status").textContent = msg;
+        busy = false; $("demo-speak").disabled = false; $("demo-speak-label").textContent = "พูด · Speak"; reels(0);
+        const msg = "เกิดข้อผิดพลาด · Error: " + d.message + " · ลองใหม่หรือโหลดหน้าใหม่ · Try again or reload the page.";
+        const el = ready ? $("demo-info") : $("demo-status");
+        el.textContent = msg; el.classList.add("err");
+        if (!ready) { worker.terminate(); $("demo-progress").hidden = true; $("demo-load").hidden = false; }
       }
     };
     const local = { local: "_local_model", web: "_local_web" }[new URLSearchParams(location.search).get("model")];
@@ -77,25 +124,42 @@
     return new Blob([b], { type: "audio/wav" });
   }
 
+  let clipNo = 0;
   function show(d) {
     window.__lastTiming = { g2p: d.g2p, ...d.timing };
-    busy = false; $("demo-speak").disabled = false; $("demo-speak").textContent = "พูด · Speak";
-    if (url) URL.revokeObjectURL(url);
-    url = URL.createObjectURL(wavBlob(d.wav, d.sr));
-    const a = $("demo-audio"); a.src = url; a.hidden = false; a.play().catch(() => {});
-    const dl = $("demo-download"); dl.href = url; dl.hidden = false;
+    busy = false; $("demo-speak").disabled = false; $("demo-speak-label").textContent = "พูด · Speak";
+    const src = URL.createObjectURL(wavBlob(d.wav, d.sr));
     const secs = d.wav.length / d.sr;
-    $("demo-info").textContent = `เสียง ${secs.toFixed(1)} วินาที สร้างใน ${d.total.toFixed(1)} วินาที · ${secs.toFixed(1)} s audio in ${d.total.toFixed(1)} s`;
+    $("demo-info").classList.remove("err");
+    $("demo-info").textContent = `เสียง ${secs.toFixed(1)} วินาที สร้างใน ${d.total.toFixed(1)} วินาที · ${secs.toFixed(1)} s of audio in ${d.total.toFixed(1)} s`;
+    clipNo += 1;
+    const li = document.createElement("li");
+    li.className = "clip";
+    li.innerHTML = `<span class="num">${String(clipNo).padStart(2, "0")}</span>` +
+      `<button type="button" class="icon-btn play"></button><span class="txt"></span>` +
+      `<span class="meta">${d.voiceName} · ${secs.toFixed(1)} s</span>` +
+      `<a class="icon-btn" href="${src}" download="rangsiman-${d.voiceName}-${clipNo}.wav" aria-label="ดาวน์โหลด WAV · Download WAV">${SAVE}</a>`;
+    li.querySelector(".txt").textContent = d.text;
+    li.querySelector(".txt").title = d.text;
+    const b = li.querySelector(".play");
+    setPlay(b, false);
+    b.onclick = () => playClip(src, b);
+    $("demo-session").prepend(li);
+    playClip(src, b);
   }
 
   $("demo-ui").addEventListener("submit", (e) => {
     e.preventDefault();
     const text = $("demo-text").value.trim();
-    if (!text || busy) return;
-    busy = true; $("demo-speak").disabled = true; $("demo-speak").textContent = "กำลังสร้าง… · Working…";
-    $("demo-info").textContent = "";
-    worker.postMessage({ type: "speak", id: ++nextId, text, voice: sel.value,
+    if (!text || busy || !ready) return;
+    busy = true; $("demo-speak").disabled = true; $("demo-speak-label").textContent = "กำลังสร้าง… · Working…";
+    $("demo-info").textContent = ""; $("demo-info").classList.remove("err"); reels(0.35);
+    pending[nextId + 1] = { text, voiceName: voice() };
+    worker.postMessage({ type: "speak", id: ++nextId, text, voice: voice(),
       speed: +$("demo-speed").value, steps: +$("demo-steps").value });
+  });
+  $("demo-text").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("demo-ui").requestSubmit(); }
   });
   // WebAssembly threads need cross-origin isolation; GitHub Pages cannot send the headers, so a tiny
   // service worker (coi-sw.js) adds them and the page reloads once. Browsers without COEP credentialless
