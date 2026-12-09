@@ -239,6 +239,7 @@ kbd { font: 500 .78rem var(--mono); border: 1px solid var(--shell-line); border-
 .brand-links a:hover { border-color: var(--ink); transform: translateY(-1px); }
 .brand-links img { display: block; height: 28px; width: auto; }
 .brand-links img.round { border-radius: 50%; }
+#histats_counter { margin-top: 16px; min-height: 1px; }
 .credits { color: var(--ink-3); font-size: .86rem; margin-top: 8px; max-width: 90ch; }
 
 /* ---------------------------------------------------------------- responsive */
