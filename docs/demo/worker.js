@@ -53,22 +53,36 @@ async function cachedFetch(url, label, kind = "arrayBuffer", cacheName = CACHE) 
 async function init(modelBase) {
   if (modelBase) BASE = modelBase; // local testing only
   const t0 = performance.now();
-  post("status", { key: "g2p" });
   // drop caches left by older G2P data versions
   for (const k of await caches.keys().catch(() => [])) {
     if (k.startsWith("rangsiman-tts-g2p") && k !== G2P_CACHE) await caches.delete(k).catch(() => {});
   }
-  const g2pFile = (name) => cachedFetch(new URL("g2p/data/" + (name === "carriers" ? "rangsiman_phonemes.json" : name),
-    import.meta.url).href, "g2p", "text", G2P_CACHE);
+  let g2pDone = 0;
+  const G2P_FILES = 8; // files initG2P asks for
+  post("status", { key: "g2p", done: 0, total: G2P_FILES });
+  const g2pFile = async (name) => {
+    const txt = await cachedFetch(new URL("g2p/data/" + (name === "carriers" ? "rangsiman_phonemes.json" : name),
+      import.meta.url).href, "g2p-file", "text", G2P_CACHE);
+    post("status", { key: "g2p", done: ++g2pDone, total: G2P_FILES });
+    return txt;
+  };
   await initG2P(g2pFile);
   phonemes("สวัสดี");
   post("status", { key: "model" });
   cfg = await cachedFetch(BASE + "/onnx/tts.json", "tts.json", "json");
   indexer = await cachedFetch(BASE + "/onnx/unicode_indexer.json", "indexer", "json");
+  // download everything first (step 2), then build the ONNX sessions (step 3)
+  const bufs = {};
   for (const m of MODELS) {
-    const buf = await cachedFetch(BASE + "/" + FILE(m), m);
-    sess[m] = await ort.InferenceSession.create(new Uint8Array(buf), { executionProviders: ["wasm"] });
+    bufs[m] = await cachedFetch(BASE + "/" + FILE(m), m);
+    post("progress", { label: m, got: bufs[m].byteLength, total: bufs[m].byteLength }); // also counts cached files
   }
+  for (const [i, m] of MODELS.entries()) {
+    post("status", { key: "prep", done: i, total: MODELS.length });
+    sess[m] = await ort.InferenceSession.create(new Uint8Array(bufs[m]), { executionProviders: ["wasm"] });
+    delete bufs[m];
+  }
+  post("status", { key: "prep", done: MODELS.length, total: MODELS.length });
   post("ready", { seconds: (performance.now() - t0) / 1000, threads: ort.env.wasm.numThreads, isolated: self.crossOriginIsolated });
 }
 

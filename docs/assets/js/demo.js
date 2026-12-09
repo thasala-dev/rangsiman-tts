@@ -10,8 +10,12 @@
     "ราคาสินค้าทั้งหมด 1,250 บาท จัดส่งภายใน 3 วันทำการ",
     "ขอบคุณที่ใช้บริการ กรุณารอสักครู่ เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด",
     "ป้าขายข้าวมันไก่อยู่ที่ตลาด ขายดีทุกวัน"];
-  const STATUS = { g2p: "กำลังโหลดพจนานุกรมคำอ่าน · Loading the Thai pronunciation dictionary…",
-    model: "กำลังโหลดโมเดล · Loading the model…" };
+  // loading runs in three steps; each shows its own progress, the bar shows the whole
+  const STEPS = { g2p: [1, "โหลดพจนานุกรมคำอ่าน · Loading the pronunciation dictionary"],
+    model: [2, "ดาวน์โหลดโมเดล · Downloading the model"],
+    prep: [3, "เตรียมโมเดล · Preparing the model"] };
+  const SPAN = { g2p: [0, 5], model: [5, 90], prep: [90, 100] }; // share of the bar per step
+  let part = 0, partText = "";
   let worker = null, nextId = 0, busy = false, stage = "g2p", ready = false;
   $("demo-ui").classList.add("idle");
   const pending = {};
@@ -75,22 +79,33 @@
     document.querySelectorAll(".clip .icon-btn.play").forEach((x) => setPlay(x, x === b));
   }
 
+  const TOTAL = Object.values(sizes).reduce((a, b) => a + b, 0);
   function setBar() {
-    const m = Object.keys(sizes).reduce((a, k) => a + Math.min(got[k] || 0, sizes[k]), 0) / 121.8e6;
-    const pct = stage === "g2p" ? 4 : 8 + 92 * m;
-    $("demo-bar").style.width = Math.min(100, pct) + "%";
+    if (stage === "model") {
+      const b = Object.keys(sizes).reduce((a, k) => a + Math.min(got[k] || 0, sizes[k]), 0);
+      part = b / TOTAL;
+      partText = `${(b / 1e6).toFixed(0)} / ${(TOTAL / 1e6).toFixed(0)} MB`;
+    }
+    const [n, label] = STEPS[stage], [lo, hi] = SPAN[stage];
+    const pct = Math.round(part * 100);
+    $("demo-status").textContent = `ขั้นที่ ${n}/3 · Step ${n} of 3 — ${label} ${pct}%` + (partText ? ` (${partText})` : "");
+    const all = lo + (hi - lo) * part;
+    $("demo-bar").style.width = Math.min(100, all) + "%";
+    $("demo-progress").setAttribute("aria-valuenow", Math.round(all));
   }
 
   function start() {
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker("demo/worker.js?v=2", { type: "module" });
+    worker = new Worker("demo/worker.js?v=3", { type: "module" });
     worker.onmessage = ({ data: d }) => {
-      if (d.type === "status") { stage = d.key; $("demo-status").textContent = STATUS[d.key]; setBar(); }
-      else if (d.type === "progress") {
-        if (sizes[d.label]) { got[d.label] = d.got; setBar();
-          const mb = Object.values(got).reduce((a, b) => a + b, 0) / 1e6;
-          $("demo-status").textContent = `${STATUS.model} ${mb.toFixed(0)} / 102 MB`; }
+      if (d.type === "status") {
+        stage = d.key;
+        part = d.total ? d.done / d.total : 0;
+        partText = d.total ? (stage === "g2p" ? `${d.done}/${d.total} ไฟล์ · files` : `${d.done}/${d.total}`) : "";
+        setBar();
+      } else if (d.type === "progress") {
+        if (sizes[d.label]) { got[d.label] = d.got; if (stage === "model") setBar(); }
       } else if (d.type === "ready") {
         $("demo-progress").hidden = true; $("demo-speak").hidden = false; reels(0);
         ready = true; $("demo-ui").classList.remove("idle");
