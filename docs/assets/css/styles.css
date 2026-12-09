@@ -88,6 +88,7 @@ h1 span { font-weight: 300; }
 .btn.sun:hover { background: #FF7A2B; box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .55); }
 .btn.big { font-size: 1.08rem; padding: .95em 1.5em; }
 .btn[disabled] { opacity: .55; cursor: progress; }
+.btn-logo { width: 1.45em; height: auto; margin-left: -.2em; flex: none; }
 .btn .dim { font-weight: 300; opacity: .7; font-size: .88em; }
 
 /* ---------------------------------------------------------------- deck (the demo) */
