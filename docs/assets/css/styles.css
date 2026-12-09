@@ -234,6 +234,11 @@ kbd { font: 500 .78rem var(--mono); border: 1px solid var(--shell-line); border-
 .license-cols h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 6px; }
 .license-cols p { color: var(--ink-2); margin-bottom: 8px; }
 .textlink { font-weight: 500; color: var(--sun-deep); }
+.brand-links { list-style: none; display: flex; gap: 10px; margin: 18px 0 0; padding: 0; }
+.brand-links a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; border: 1px solid rgba(26, 20, 16, .14); background: var(--paper); transition: border-color .2s, transform .25s var(--ease-out); }
+.brand-links a:hover { border-color: var(--ink); transform: translateY(-1px); }
+.brand-links img { display: block; height: 28px; width: auto; }
+.brand-links img.round { border-radius: 50%; }
 .credits { color: var(--ink-3); font-size: .86rem; margin-top: 8px; max-width: 90ch; }
 
 /* ---------------------------------------------------------------- responsive */
