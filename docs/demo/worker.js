@@ -1,31 +1,33 @@
 // Rangsiman TTS in the browser (CC0). Runs in a Web Worker:
-//   Thai text -> Pyodide (normalize + PyThaiTTS FastThaiG2P) -> phoneme carrier strings
+//   Thai text -> g2p/ (JavaScript port of normalize + PyThaiTTS FastThaiG2P, same output as the Python) -> phoneme
+//   carrier strings
 //   -> onnxruntime-web (duration predictor, text encoder, flow-matching steps, vocoder) -> 44.1 kHz audio.
 // The model files are fetched once from Hugging Face and kept in the Cache API under MODEL_VERSION;
 // bump MODEL_VERSION whenever the files on the Hub change so returning visitors download them again.
 
-const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const REPO = "https://huggingface.co/thasaladev/rangsiman-tts/resolve/";
 const REVISION = "main";
 const MODEL_VERSION = "v1.0-web1";
 const CACHE = "rangsiman-tts-" + MODEL_VERSION;
+// G2P data served with the site (docs/demo/g2p/data); bump when tools/export_web_g2p.py output changes
+const G2P_VERSION = "g2p1";
+const G2P_CACHE = "rangsiman-tts-" + G2P_VERSION;
 const MODELS = ["duration_predictor", "text_encoder", "vector_estimator", "vocoder"];
 // weight-only int8 vector estimator: ~2x faster in WebAssembly than the dynamic-int8 one, same accuracy
 const FILE = (m) => (m === "vector_estimator" ? "onnx_web/vector_estimator.onnx" : `onnx/${m}.onnx`);
-const PY_FILES = ["web_g2p.py", "rangsiman_g2p.py", "thai_frontend.py", "rangsiman_phonemes.json"];
 
-import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
+import { initG2P, phonemes } from "./g2p/g2p.js?v=1"; // bump ?v= on worker.js and here when the code changes
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs";
 ort.env.wasm.wasmPaths = ORT;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
 
-let py = null, sess = {}, cfg = null, indexer = null, BASE = REPO + REVISION;
+let sess = {}, cfg = null, indexer = null, BASE = REPO + REVISION;
 const styles = {};
 const post = (type, data = {}, transfer = []) => self.postMessage({ type, ...data }, transfer);
 
-async function cachedFetch(url, label, kind = "arrayBuffer") {
-  const cache = await caches.open(CACHE).catch(() => null);
+async function cachedFetch(url, label, kind = "arrayBuffer", cacheName = CACHE) {
+  const cache = await caches.open(cacheName).catch(() => null);
   let res = cache && (await cache.match(url));
   if (!res) {
     const r = await fetch(url);
@@ -51,22 +53,15 @@ async function cachedFetch(url, label, kind = "arrayBuffer") {
 async function init(modelBase) {
   if (modelBase) BASE = modelBase; // local testing only
   const t0 = performance.now();
-  post("status", { key: "py" });
-  py = await loadPyodide({ indexURL: PYODIDE });
-  await py.loadPackage(["micropip", "numpy", "tzdata"]);
-  post("status", { key: "pkgs" });
-  // pythaitts lists onnxruntime etc. for its own TTS models; the G2P only needs pythainlp
-  await py.runPythonAsync(`
-import micropip
-await micropip.install("pythainlp==5.4.1")
-await micropip.install("pythaitts==1.0.0", deps=False)
-`);
-  py.FS.mkdirTree("/rangsiman");
-  for (const f of PY_FILES) {
-    const txt = await (await fetch("py/" + f)).text();
-    py.FS.writeFile("/rangsiman/" + f, txt);
+  post("status", { key: "g2p" });
+  // drop caches left by older G2P data versions
+  for (const k of await caches.keys().catch(() => [])) {
+    if (k.startsWith("rangsiman-tts-g2p") && k !== G2P_CACHE) await caches.delete(k).catch(() => {});
   }
-  py.runPython("import sys; sys.path.insert(0, '/rangsiman'); import web_g2p; web_g2p.warm_up()");
+  const g2pFile = (name) => cachedFetch(new URL("g2p/data/" + (name === "carriers" ? "rangsiman_phonemes.json" : name),
+    import.meta.url).href, "g2p", "text", G2P_CACHE);
+  await initG2P(g2pFile);
+  phonemes("สวัสดี");
   post("status", { key: "model" });
   cfg = await cachedFetch(BASE + "/onnx/tts.json", "tts.json", "json");
   indexer = await cachedFetch(BASE + "/onnx/unicode_indexer.json", "indexer", "json");
@@ -143,7 +138,7 @@ async function synth(phrase, st, steps, speed) {
 async function speak({ id, text, voice, speed, steps }) {
   const t0 = performance.now();
   for (const k in T) T[k] = 0;
-  const phrases = py.globals.get("web_g2p").phonemes(text).toJs();
+  const phrases = phonemes(text);
   const tG2p = performance.now();
   const st = await style(voice);
   const sr = cfg.ae.sample_rate, gap = Math.round(0.3 * sr);

@@ -10,14 +10,11 @@
     "ราคาสินค้าทั้งหมด 1,250 บาท จัดส่งภายใน 3 วันทำการ",
     "ขอบคุณที่ใช้บริการ กรุณารอสักครู่ เจ้าหน้าที่จะติดต่อกลับโดยเร็วที่สุด",
     "ป้าขายข้าวมันไก่อยู่ที่ตลาด ขายดีทุกวัน"];
-  const STATUS = { py: "กำลังโหลด Python ในเบราว์เซอร์ · Loading Python (Pyodide)…",
-    pkgs: "กำลังติดตั้งตัวแปลงเสียงอ่าน · Installing PyThaiNLP + PyThaiTTS G2P…",
+  const STATUS = { g2p: "กำลังโหลดพจนานุกรมคำอ่าน · Loading the Thai pronunciation dictionary…",
     model: "กำลังโหลดโมเดล · Loading the model…" };
-  const WEIGHT = { py: 5, pkgs: 25, model: 30 };
-  let worker = null, nextId = 0, busy = false, stage = "py", ready = false;
+  let worker = null, nextId = 0, busy = false, stage = "g2p", ready = false;
   $("demo-ui").classList.add("idle");
   const pending = {};
-  const done = { py: 0, pkgs: 0, model: 0 };
   const sizes = { duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.4e6, vocoder: 25.7e6 };
   const got = {};
 
@@ -80,14 +77,14 @@
 
   function setBar() {
     const m = Object.keys(sizes).reduce((a, k) => a + Math.min(got[k] || 0, sizes[k]), 0) / 121.8e6;
-    const pct = stage === "py" ? 5 : stage === "pkgs" ? 30 : 40 + 60 * m;
+    const pct = stage === "g2p" ? 4 : 8 + 92 * m;
     $("demo-bar").style.width = Math.min(100, pct) + "%";
   }
 
   function start() {
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker("demo/worker.js", { type: "module" });
+    worker = new Worker("demo/worker.js?v=2", { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") { stage = d.key; $("demo-status").textContent = STATUS[d.key]; setBar(); }
       else if (d.type === "progress") {
