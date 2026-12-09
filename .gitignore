@@ -1,0 +1,13 @@
+# large / licensed artifacts: weights go to Hugging Face (thasaladev/rangsiman-tts), not git
+/data/
+/runs/
+/checkpoints/
+/export/
+thai_test/**/*.wav
+*.onnx
+*.pt
+*.npy
+__pycache__/
+.DS_Store
+/samples_preview/
+/.claude/

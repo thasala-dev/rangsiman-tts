@@ -1,0 +1,5 @@
+supertonic
+huggingface_hub
+pythainlp
+pythaitts
+numpy

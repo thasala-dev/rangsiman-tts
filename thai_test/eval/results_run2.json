@@ -1,0 +1,642 @@
+[
+ {
+  "i": 1,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Sa wat dee krap, yin dee tee daai roo jak",
+  "asr": "สวัสดีครับ ยินด้วยที่ได้โรยาก",
+  "cer": 0.296
+ },
+ {
+  "i": 1,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Sa wat dee krap, yin dee tee daai roo jak",
+  "asr": "สวัสดีครับ ยินดีที่ได้รู้อยาก",
+  "cer": 0.111
+ },
+ {
+  "i": 1,
+  "variant": "id",
+  "lang": "id",
+  "input": "Sa wat di krap, yin di ti dai ru cak",
+  "asr": "สวัสดีครับ อินดิติได้รุจัก",
+  "cer": 0.259
+ },
+ {
+  "i": 1,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Xạ oặt đi khrắp, din đi thì đài rú chặc",
+  "asr": "ส่าวัดดีครับ จิ้นดีที่ได้ดูชัก",
+  "cer": 0.296
+ },
+ {
+  "i": 2,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Wan nee aa gaat dee maak, rao pai tio ta lay gan ter",
+  "asr": "วันนี้อากาศดีมักราวไพที่โอตาแล้วค่ะ",
+  "cer": 0.421
+ },
+ {
+  "i": 2,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Wan nee aa gaat dee maak, rao pai tio ta lay gan ter",
+  "asr": "วันนี้อากาศดีมักรอบไว้ที่โอตลายกันเตอร์",
+  "cer": 0.395
+ },
+ {
+  "i": 2,
+  "variant": "id",
+  "lang": "id",
+  "input": "Wan ni a kat di mak, rau pai tiau ta le kan te",
+  "asr": "วันนี้อาคัทดิมัก ราวไพทย์ที่ตาลิกันที่",
+  "cer": 0.553
+ },
+ {
+  "i": 2,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Oăn ní a cạt đi mác, rau pay thiều thá lê căn thợ",
+  "asr": "ออนนี้อากาศDMAX จาวไปที่หิวทะเลกันเถอะ",
+  "cer": 0.342
+ },
+ {
+  "i": 3,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Maai mai mai mai, krai kaai kai gai",
+  "asr": "มาย ๆ มาย ๆ ไกร ๆ ไกร",
+  "cer": 0.731
+ },
+ {
+  "i": 3,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Maai mai mai mai, krai kaai kai gai",
+  "asr": "ไม่ ไม่ ไม่ ไม่ ไกร ไก ไก ไก",
+  "cer": 0.5
+ },
+ {
+  "i": 3,
+  "variant": "id",
+  "lang": "id",
+  "input": "Mai mai mai mai, krai kai kai kai",
+  "asr": "ไม่ๆๆ ใครใครๆ",
+  "cer": 0.769
+ },
+ {
+  "i": 3,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Mái mạy mày mày, khray khải khạy cạy",
+  "asr": "หมายใหม่ ๆ ใครขาย ๆ ไก่",
+  "cer": 0.5
+ },
+ {
+  "i": 4,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Kawp kun maak na ka, laeo pop gan mai",
+  "asr": "กับคุณมากนักข้า ลายอุปกันใหม่",
+  "cer": 0.462
+ },
+ {
+  "i": 4,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Kawp kun maak na ka, laeo pop gan mai",
+  "asr": "ขอบคุณมากนะคะ แล้วพบกันไหม",
+  "cer": 0.077
+ },
+ {
+  "i": 4,
+  "variant": "id",
+  "lang": "id",
+  "input": "Kop kun mak na ka, leu pop kan mai",
+  "asr": "ขอบคุณมากนะคะแล้วพบกันใหม่",
+  "cer": 0.0
+ },
+ {
+  "i": 4,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Khọp khun mác ná khá, léo pốp căn mạy",
+  "asr": "ขอบคุณมากนะคะ แล้วบบกันใหม่",
+  "cer": 0.038
+ },
+ {
+  "i": 5,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Raan gaa fae nee pert tang tae jet mong chao",
+  "asr": "รังกาฟานิพิธังไทยจัดมงเช้า",
+  "cer": 0.545
+ },
+ {
+  "i": 5,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Raan gaa fae nee pert tang tae jet mong chao",
+  "asr": "ร่างกับฟันนี่ประเทศไทยเจ็ตมองเชียว",
+  "cer": 0.697
+ },
+ {
+  "i": 5,
+  "variant": "id",
+  "lang": "id",
+  "input": "Ran ka fe ni pet tang te cet mong cau",
+  "asr": "ร้านกาฟินิ แปดตังเทเศษ มองเช้า",
+  "cer": 0.455
+ },
+ {
+  "i": 5,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Rán ca phe ní pợt tằng tẹ chệt mông cháu",
+  "asr": "จาน คา ฟี นý ปật ตัง แต่ ฉัด มง ช้าว",
+  "cer": 0.485
+ },
+ {
+  "i": 6,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Chan chawp gin kaao pat gung gap tom yam",
+  "asr": "ฉันชอบกินค่าวปัตกุ้งกับเธอเมียม",
+  "cer": 0.357
+ },
+ {
+  "i": 6,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Chan chawp gin kaao pat gung gap tom yam",
+  "asr": "เช่นชอบกินค่าวปัดกงกับทมยาม",
+  "cer": 0.429
+ },
+ {
+  "i": 6,
+  "variant": "id",
+  "lang": "id",
+  "input": "Can cop kin kau pat kung kap tom yam",
+  "asr": "จันจบกินเข้าปัดกุ้งกับตมยำ.",
+  "cer": 0.25
+ },
+ {
+  "i": 6,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Chẳn chóp kin khào pặt cùng cặp tồm dăm",
+  "asr": "ฉันชอบกิ้นขาวบัดกùngกับโตมจำ",
+  "cer": 0.321
+ },
+ {
+  "i": 7,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Rot fai faa saai see kio maa teung sa taa nee laeo",
+  "asr": "รถไฟฟ้าใส่เกี่ยวมะเท่งสตานีไลล์",
+  "cer": 0.452
+ },
+ {
+  "i": 7,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Rot fai faa saai see kio maa teung sa taa nee laeo",
+  "asr": "รถไฟฟ้าศัยสิ่งคิวมาเท่งสตานีไลล์",
+  "cer": 0.452
+ },
+ {
+  "i": 7,
+  "variant": "id",
+  "lang": "id",
+  "input": "Rot fai fa sai si kiau ma teung sa ta ni leu",
+  "asr": "รถฟ้ายฟ้าใส่สิเกียว มาเทวง สะตานิ แลว",
+  "cer": 0.516
+ },
+ {
+  "i": 7,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Rốt phay phá xải xỉ khiểu ma thửng xạ thả ni léo",
+  "asr": "รốtฟ้ายฝ้า สายสิ ขิล มา ทึง ส่า ทะ นี่ แล้ว",
+  "cer": 0.516
+ },
+ {
+  "i": 8,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Ga ru naa raw sak kroo, jaao naa tee gam lang truat sawp kaw moon",
+  "asr": "การุณาราวสักครู จาวนาติกำลังทรวจ สับคาวมุน",
+  "cer": 0.419
+ },
+ {
+  "i": 8,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Ga ru naa raw sak kroo, jaao naa tee gam lang truat sawp kaw moon",
+  "asr": "GarunarosaCrew จาวน A3 แหลงทวาทซัพ คาวมูน",
+  "cer": 0.837
+ },
+ {
+  "i": 8,
+  "variant": "id",
+  "lang": "id",
+  "input": "Ka ru na ro sak kru, cau na ti kam lang truat sop ko mun",
+  "asr": "การุณรอสะครู จาวนาติกามลังทรวศ สบคมุน",
+  "cer": 0.512
+ },
+ {
+  "i": 8,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Cạ rú na ro xặc khrù, chào nà thì căm lăng truột xọp khò mun",
+  "asr": "กะดูนาโรสักคู่ ชาวนาที่กำลังชวดสอบของมุน",
+  "cer": 0.442
+ },
+ {
+  "i": 9,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Prung nee fon ja tok nak nai paak taai",
+  "asr": "ปรงในฝนอย่าตกนักในปากใต้",
+  "cer": 0.5
+ },
+ {
+  "i": 9,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Prung nee fon ja tok nak nai paak taai",
+  "asr": "พรุ่งนี้ฝนยัดตกนักในปากไทย",
+  "cer": 0.346
+ },
+ {
+  "i": 9,
+  "variant": "id",
+  "lang": "id",
+  "input": "Prung ni fon ca tok nak nai pak tai",
+  "asr": "โปรดติดตามตอนต่อไป",
+  "cer": 0.923
+ },
+ {
+  "i": 9,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Prùng ní phổn chạ tộc nặc nay pác tài",
+  "asr": "ปุ่งนý ฝ่อน ช่า ตก หนัก ใน ปัก ตาย",
+  "cer": 0.577
+ },
+ {
+  "i": 10,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Dek dek, gam lang len fut bawn yoo tee sa naam",
+  "asr": "เด็ก ๆ กำลัง ลันฟท บาว นิวทิ สนาม",
+  "cer": 0.4
+ },
+ {
+  "i": 10,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Dek dek, gam lang len fut bawn yoo tee sa naam",
+  "asr": "เด็ก ๆ แก่ม ลัง ลัง ฟัต บอง ยู ทิ สะ นาม",
+  "cer": 0.433
+ },
+ {
+  "i": 10,
+  "variant": "id",
+  "lang": "id",
+  "input": "Dek dek, kam lang len fut bon yu ti sa nam",
+  "asr": "เด็ก ๆ คำลังเล่นฟัทบวนยุทิศา 6",
+  "cer": 0.467
+ },
+ {
+  "i": 10,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Đệc đệc, căm lăng lền phút bon dụ thì xạ nảm",
+  "asr": "เด็ก ๆ คำลัง lên ฟูตบอล รụ ที่ สะ นาม",
+  "cer": 0.367
+ },
+ {
+  "i": 11,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Raa kaa sin kaa chin nee neung pan sawng roy haa sip baat",
+  "asr": "ราคาสิ้นกาจิน นีนุ่มพันสองรอยฮา สิบบาท",
+  "cer": 0.293
+ },
+ {
+  "i": 11,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Raa kaa sin kaa chin nee neung pan sawng roy haa sip baat",
+  "asr": "ราค่าสิ้นกาจิน อินยุ่ง แผ่นสอง รอยฮา สิบบาท",
+  "cer": 0.439
+ },
+ {
+  "i": 11,
+  "variant": "id",
+  "lang": "id",
+  "input": "Ra ka sin ka cin ni neung pan song roi ha sip bat",
+  "asr": "ราคาสินกาจิน นินอง ปัน สอง รอย ฮา สิบ บาท",
+  "cer": 0.317
+ },
+ {
+  "i": 11,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Ra kha xỉn khá chín ní nựng păn xỏng rói hà xịp bạt",
+  "asr": "ราคาสิน ข้าชิ้นนี้ หนึ่งปันสอง ร้อยหาสิบบาท",
+  "cer": 0.073
+ },
+ {
+  "i": 12,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Pra tet tai mee jet sip jet jang wat",
+  "asr": "ประเทศไทยมีเย็ดสิบเย็นหวัด",
+  "cer": 0.207
+ },
+ {
+  "i": 12,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Pra tet tai mee jet sip jet jang wat",
+  "asr": "ประเทศไทยมียัดสิบยัดจังหวัด",
+  "cer": 0.207
+ },
+ {
+  "i": 12,
+  "variant": "id",
+  "lang": "id",
+  "input": "Pra tet tai mi cet sip cet cang wat",
+  "asr": "ประเทศไทยมิเจ็ด สิบ ๆ เจ็ดจังหวัด",
+  "cer": 0.034
+ },
+ {
+  "i": 12,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Prạ thết thay mi chệt xịp chệt chăng oặt",
+  "asr": "ประเทศท้ายมีจิตสีบ จิตจังหวัด",
+  "cer": 0.345
+ },
+ {
+  "i": 13,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Mae tam aa haan a roy tee sut nai lok",
+  "asr": "เมธามห้านรอยที่สุดในหลอก",
+  "cer": 0.462
+ },
+ {
+  "i": 13,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Mae tam aa haan a roy tee sut nai lok",
+  "asr": "ไม่เทมอหานอร่อยที่สัตนายหลัก",
+  "cer": 0.462
+ },
+ {
+  "i": 13,
+  "variant": "id",
+  "lang": "id",
+  "input": "Me tam a han a roi ti sut nai lok",
+  "asr": "เมตตามหันอร่อยที่สุดในหลอก",
+  "cer": 0.385
+ },
+ {
+  "i": 13,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Mè thăm a hản ạ rọi thì xụt nay lốc",
+  "asr": "แม่ธรรมอาหารหรอ ร้อยที่สุกในล๊อค",
+  "cer": 0.462
+ },
+ {
+  "i": 14,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Pan yaa pra dit gam lang plian plaeng lok kawng rao",
+  "asr": "ปัญญาประดิศกรรมลัง พลาอย่าง พลาเอ็ง หลอก ของราว",
+  "cer": 0.553
+ },
+ {
+  "i": 14,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Pan yaa pra dit gam lang plian plaeng lok kawng rao",
+  "asr": "ปัญญาประดิตเกมลัง พลายแน่พลัง หลอก คอง ราว",
+  "cer": 0.447
+ },
+ {
+  "i": 14,
+  "variant": "id",
+  "lang": "id",
+  "input": "Pan ya pra dit kam lang plian pleng lok kong rau",
+  "asr": "ปัญญาประดิตกำลังพลีอันพลังหลอกองราว",
+  "cer": 0.395
+ },
+ {
+  "i": 14,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Păn da prạ địt căm lăng pliện pleng lốc khỏng rau",
+  "asr": "ปังจาประดิตกำลังเพลียง แปลงล้ốcของราว",
+  "cer": 0.368
+ },
+ {
+  "i": 15,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Kao dern taang pai chiang mai meua waan nee",
+  "asr": "คาวเดิร์นต่างไพ้ เชียงมาย มีวาวันนี้",
+  "cer": 0.531
+ },
+ {
+  "i": 15,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Kao dern taang pai chiang mai meua waan nee",
+  "asr": "เขาเดินทางไปเชียงมายมิวาวานนี้",
+  "cer": 0.219
+ },
+ {
+  "i": 15,
+  "variant": "id",
+  "lang": "id",
+  "input": "Kau den tang pai ciang mai meua wan ni",
+  "asr": "ค่าวด้านต่างไปเชี่ยงมาย ๆ ว่าวันนี้",
+  "cer": 0.5
+ },
+ {
+  "i": 15,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Khảu đơn thang pay chiêng mạy mừa oan ní",
+  "asr": "ข่าวเดินทาง ไปเชี่ยงแม่เมืออันอี",
+  "cer": 0.344
+ },
+ {
+  "i": 16,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Nang seu lem nee naa son jai maak",
+  "asr": "นังเสียวล่มในน้าสนใจมาก",
+  "cer": 0.375
+ },
+ {
+  "i": 16,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Nang seu lem nee naa son jai maak",
+  "asr": "นังสิ่วลิม นีนา สัญญา มาก",
+  "cer": 0.458
+ },
+ {
+  "i": 16,
+  "variant": "id",
+  "lang": "id",
+  "input": "Nang seu lem ni na son cai mak",
+  "asr": "นางโซลัมนินาสวนชายมะ",
+  "cer": 0.667
+ },
+ {
+  "i": 16,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Nẳng xử lềm ní nà xổn chay mác",
+  "asr": "นังสือเล็มนี้น่ะสนเจ้ามาก",
+  "cer": 0.25
+ },
+ {
+  "i": 17,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Prot pit toh ra sap meu teu ra waang gaan sa daeng",
+  "asr": "ปรดบิตรอสับเมืองที่ราวานกันซะดัง",
+  "cer": 0.657
+ },
+ {
+  "i": 17,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Prot pit toh ra sap meu teu ra waang gaan sa daeng",
+  "asr": "โปรดปิดตัวรัสสัปมือทั่วรัว วันกันสадแดง",
+  "cer": 0.657
+ },
+ {
+  "i": 17,
+  "variant": "id",
+  "lang": "id",
+  "input": "Prot pit to ra sap meu teu ra wang kan sa deng",
+  "asr": "โปรดภิตตัวรัสสัพเมวเตียว ราวังคัน สадัง",
+  "cer": 0.771
+ },
+ {
+  "i": 17,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Prột pịt thô rá xặp mư thử rá oạng can xạ đeng",
+  "asr": "บộtพิโทร giá สับมือถือ giá หว่างการสะเด็ง",
+  "cer": 0.543
+ },
+ {
+  "i": 18,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Naam nai mae naam jaao pra yaa perm soong keun",
+  "asr": "น้ำในมัยนามจาวพระยะบรรมสงควร",
+  "cer": 0.562
+ },
+ {
+  "i": 18,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Naam nai mae naam jaao pra yaa perm soong keun",
+  "asr": "น้ำในมีน้ำจาวประยะพร้อมซุงคิวน",
+  "cer": 0.5
+ },
+ {
+  "i": 18,
+  "variant": "id",
+  "lang": "id",
+  "input": "Nam nai me nam cau pra ya pem sung keun",
+  "asr": "นำในไม่นำเจ้าพระเจ้าป้ำสุงก้าวน.",
+  "cer": 0.469
+ },
+ {
+  "i": 18,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Nám nay mè nám chào prá da pờm xủng khừn",
+  "asr": "น้ำใน แม น้ำ ชาว ปรา จา ปม สụง ขึ้น",
+  "cer": 0.406
+ },
+ {
+  "i": 19,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Kun tawng gaan kreuang deum a rai perm mai krap",
+  "asr": "คุณต้องกันเครวงเดอมอร่าย แปร์มไมครับ",
+  "cer": 0.459
+ },
+ {
+  "i": 19,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Kun tawng gaan kreuang deum a rai perm mai krap",
+  "asr": "คุณต้องการเครวงดิวม อร่ายพรรมไวครับ",
+  "cer": 0.351
+ },
+ {
+  "i": 19,
+  "variant": "id",
+  "lang": "id",
+  "input": "Kun tong kan kreuang deum a rai pem mai krap",
+  "asr": "คุณต้องการเครวงได้อุ่มอร้ายพร้อมไว้ครับ",
+  "cer": 0.432
+ },
+ {
+  "i": 19,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Khun tòng can khrường đựm ạ ray pờm mảy khrắp",
+  "asr": "คุณธรรม ข.ข.ธรรม อ.ใจ ป.หม.ข.",
+  "cer": 0.757
+ },
+ {
+  "i": 20,
+  "variant": "en_na",
+  "lang": "na",
+  "input": "Tuk kon chuai gan rak saa kwaam sa aat kawng hawng rian",
+  "asr": "ทุกคนช่วยกันรักษาความ สะอาดค้องหองรียาน",
+  "cer": 0.132
+ },
+ {
+  "i": 20,
+  "variant": "en_en",
+  "lang": "en",
+  "input": "Tuk kon chuai gan rak saa kwaam sa aat kawng hawng rian",
+  "asr": "ทุกคนช่วยเกินรักสะความ สะอาดค้องหองเรียน",
+  "cer": 0.184
+ },
+ {
+  "i": 20,
+  "variant": "id",
+  "lang": "id",
+  "input": "Tuk kon cuai kan rak sa kwam sa at kong hong rian",
+  "asr": "ทุกคนช่วยกันรักษาความ สาเอต โกง ฮอง รียาน",
+  "cer": 0.263
+ },
+ {
+  "i": 20,
+  "variant": "vi",
+  "lang": "vi",
+  "input": "Thúc khôn chuồi căn rắc xả khwam xạ ạt khỏng hòng riên",
+  "asr": "ทุกข้ônชùยกันรักสาขวามสา อัดของหรงเรียน",
+  "cer": 0.316
+ }
+]

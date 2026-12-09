@@ -1,0 +1,913 @@
+{
+ "A_roundtrip": [
+  {
+   "lang": "en",
+   "rel_err": 0.1675502061843872,
+   "cosine": 0.9870044589042664,
+   "mel_l1": 0.20249447226524353
+  },
+  {
+   "lang": "en",
+   "rel_err": 0.17919862270355225,
+   "cosine": 0.9843473434448242,
+   "mel_l1": 0.24241138994693756
+  },
+  {
+   "lang": "vi",
+   "rel_err": 0.26331618428230286,
+   "cosine": 0.9657524228096008,
+   "mel_l1": 0.2613091468811035
+  },
+  {
+   "lang": "ko",
+   "rel_err": 0.19979117810726166,
+   "cosine": 0.9811476469039917,
+   "mel_l1": 0.3027510941028595
+  },
+  {
+   "lang": "ja",
+   "rel_err": 0.1810499131679535,
+   "cosine": 0.9844145178794861,
+   "mel_l1": 0.20568786561489105
+  },
+  {
+   "lang": "id",
+   "rel_err": 0.177445188164711,
+   "cosine": 0.9846683144569397,
+   "mel_l1": 0.25151190161705017
+  }
+ ],
+ "B": {
+  "th": [
+   {
+    "ref": "ใครเป็นผู้รับ",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.167130708694458,
+    "mel_l1_lt8k": 0.8023286461830139,
+    "asr_orig": "ใครเป็นผู้รับ",
+    "asr_recon": "ใครเป็นผู้รับ"
+   },
+   {
+    "ref": "ใช่ ในห้องอาหาร",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.2563652992248535,
+    "mel_l1_lt8k": 0.8923795819282532,
+    "asr_orig": "ใช่ ในห้องอาหาร",
+    "asr_recon": "ใช่ ในห้องอาหาร"
+   },
+   {
+    "ref": "การที่จะทำเค้กแต่งงานชั้นเลิศคุณจะต้องใช้น้ำตาลไอซิ่ง",
+    "cer_orig": 0.05660377358490566,
+    "cer_recon": 0.05660377358490566,
+    "mel_l1": 1.2666722536087036,
+    "mel_l1_lt8k": 0.8376930356025696,
+    "asr_orig": "การที่จะทำเค้กแต่งงาน ฉันเลิศ คุณจะต้องใช้น้ำตาลไอซิ้ง",
+    "asr_recon": "การที่จะทำเค้กแต่งงาน ฉันเลิศ คุณจะต้องใช้น้ำตาลไอซิ้ง"
+   },
+   {
+    "ref": "คุณได้ยินที่เธอพูดแล้วนี่ ฉันว่าเธอพูดถูกนะ",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.235916256904602,
+    "mel_l1_lt8k": 0.8898600935935974,
+    "asr_orig": "คุณได้ยินที่เธอพูดแล้วนี่ฉันว่าเธอพูดถูกนะ",
+    "asr_recon": "คุณได้ยินที่เธอพูดแล้วนี่ฉันว่าเธอพูดถูกนะ"
+   },
+   {
+    "ref": "เขาหยุด แล้วคว้ามือออกมา เฉียดตัวฉันไปเส้นยาแเงผ่าแปด",
+    "cer_orig": 0.1568627450980392,
+    "cer_recon": 0.21568627450980393,
+    "mel_l1": 1.2683017253875732,
+    "mel_l1_lt8k": 0.9325791001319885,
+    "asr_orig": "เขาหยุด และขวามือออกมาเชียดตัวฉันไปเส้นยาแดงผ่าแปลก",
+    "asr_recon": "เขาหยุดและความอื้อออกมา เชียดตัวฉันไปเส้นยาแดงภาแปลก"
+   },
+   {
+    "ref": "กูเคยบอกมึงหลายทีแล้ว",
+    "cer_orig": 0.09523809523809523,
+    "cer_recon": 0.7142857142857143,
+    "mel_l1": 1.3909295797348022,
+    "mel_l1_lt8k": 1.0059008598327637,
+    "asr_orig": "กูเคยบอกมันหลายทีแล้ว",
+    "asr_recon": "โอเค ลองมารักทีก่อน"
+   },
+   {
+    "ref": "ลองชิมสลัดนี้ดูสิ",
+    "cer_orig": 0.35294117647058826,
+    "cer_recon": 0.5294117647058824,
+    "mel_l1": 1.3874982595443726,
+    "mel_l1_lt8k": 0.9260149002075195,
+    "asr_orig": "ลองจิ้มเถละ นี้ดูสิ",
+    "asr_recon": "ลองชิ้นเถละ...ไม่ดูสิ"
+   },
+   {
+    "ref": "ไม่ต้องกังวล ฉันมีไฟฉายอยู่ในมือ",
+    "cer_orig": 0.6451612903225806,
+    "cer_recon": 0.6129032258064516,
+    "mel_l1": 1.1444393396377563,
+    "mel_l1_lt8k": 0.7172281742095947,
+    "asr_orig": "ไม่ต้องกับวนอีกสิ่งนี้ไปใช้ในวัน",
+    "asr_recon": "ไม่ต้องกลับว่ามีฉัน ไม่ไหวฉัน"
+   },
+   {
+    "ref": "ฝนชอบมาตกตอนเลิกงาน",
+    "cer_orig": 0.47368421052631576,
+    "cer_recon": 0.631578947368421,
+    "mel_l1": 1.4205913543701172,
+    "mel_l1_lt8k": 0.9967194199562073,
+    "asr_orig": "ฝนช่อมมันตกต้นด้านงาน",
+    "asr_recon": "ฝนชะมัดตกต่อลังอ่อน"
+   },
+   {
+    "ref": "ไม่ล่ะ ฉันคิดว่าฉันจะเข้าไปตอนนี้เลย",
+    "cer_orig": 0.02857142857142857,
+    "cer_recon": 0.02857142857142857,
+    "mel_l1": 1.1592137813568115,
+    "mel_l1_lt8k": 0.7164589762687683,
+    "asr_orig": "ไม่ละ ฉันคิดว่าฉันจะเข้าไปตอนนี้เลย",
+    "asr_recon": "ไม่ละ ฉันคิดว่าฉันจะเข้าไปตอนนี้เลย"
+   },
+   {
+    "ref": "จิ้มขนมปังกรอบค้างลงในเครื่องดื่มที่มีแอลกอฮอล์",
+    "cer_orig": 0.10638297872340426,
+    "cer_recon": 0.19148936170212766,
+    "mel_l1": 1.2409371137619019,
+    "mel_l1_lt8k": 0.7204842567443848,
+    "asr_orig": "จิ้มขนมปังกรอบข้างลงในเครื่องดื่มที่มีแอนกราฮอร์",
+    "asr_recon": "จิ้มขนมปังกรอบทั้งลงในเครื่องดื่มที่มีแอนกระหอ"
+   },
+   {
+    "ref": "ฉันซื้อกางเกงยีนส์สีน้ำเงิน",
+    "cer_orig": 0.18518518518518517,
+    "cer_recon": 0.14814814814814814,
+    "mel_l1": 1.1535693407058716,
+    "mel_l1_lt8k": 0.7243267297744751,
+    "asr_orig": "ฉันซื้อกังแกงยีนสีนำเงิน",
+    "asr_recon": "ฉันซื้อกังแกงยีนสีน้ำเงิน"
+   },
+   {
+    "ref": "ประตูที่ใช้การไม่ได้บนเรือดำน้ำ",
+    "cer_orig": 0.0,
+    "cer_recon": 0.06451612903225806,
+    "mel_l1": 1.1929800510406494,
+    "mel_l1_lt8k": 0.7527355551719666,
+    "asr_orig": "ประตูที่ใช้การไม่ได้บนเรือดำน้ำ",
+    "asr_recon": "ประตูที่ใช้กันไม่ได้บนเรือดำน้ำ"
+   },
+   {
+    "ref": "ขนมไหว้พระจันทร์ รสดั้งเดิมคือโหงวยิ้ง เป็นธัญพืชห้าชนิด",
+    "cer_orig": 0.4074074074074074,
+    "cer_recon": 0.48148148148148145,
+    "mel_l1": 1.4832793474197388,
+    "mel_l1_lt8k": 0.9564868211746216,
+    "asr_orig": "ขนมว่าพระจัน รถนั่งเดิมคือโงหิง เป็นทันยภื้อด 5 ชนิด",
+    "asr_recon": "ขนมว่าประตัน รถตั้งเดิมถึงโอยิง เป็นทัญญาเพื่อ 5 ชนิด"
+   },
+   {
+    "ref": "การฆ่าล้างเผ่าพันธุ์เคยถูกกฎหมาย",
+    "cer_orig": 0.1875,
+    "cer_recon": 0.5,
+    "mel_l1": 1.3977346420288086,
+    "mel_l1_lt8k": 0.9795763492584229,
+    "asr_orig": "การค้าล้างเภาพันต์เคยถูกกฎหมาย",
+    "asr_recon": "การข้างหลังเพราะพัน เคยถูกกดไม้"
+   },
+   {
+    "ref": "เรามีอาหารที่ยอดเยี่ยมที่ปรุงรสด้วยพริก",
+    "cer_orig": 0.0,
+    "cer_recon": 0.05128205128205128,
+    "mel_l1": 1.4001113176345825,
+    "mel_l1_lt8k": 0.8249722719192505,
+    "asr_orig": "เรามีอาหารที่ยอดเยี่ยมที่ปรุงรสด้วยพริก",
+    "asr_recon": "เรามีอาหารที่ยอดเยี่ยมที่ปรุงอดด้วยพริก"
+   },
+   {
+    "ref": "ใส่รองเท้าให้ถูกระเบียง",
+    "cer_orig": 0.17391304347826086,
+    "cer_recon": 0.391304347826087,
+    "mel_l1": 1.298778772354126,
+    "mel_l1_lt8k": 0.8228129744529724,
+    "asr_orig": "ใส่ลองเท้าให้ถูกรับเดียง",
+    "asr_recon": "ใส่กระหลงเท้าให้ถูกละดี"
+   },
+   {
+    "ref": "เสียงของเขาฟังดูหยาบคายเล็กน้อย",
+    "cer_orig": 0.03225806451612903,
+    "cer_recon": 0.12903225806451613,
+    "mel_l1": 1.2244516611099243,
+    "mel_l1_lt8k": 0.7418856024742126,
+    "asr_orig": "เสียงของเขาฟังดูหยับคายเล็กน้อย",
+    "asr_recon": "เสียงของเขาฟังดูหยับคายลิ้กน้อย"
+   },
+   {
+    "ref": "ยามสาม",
+    "cer_orig": 0.5,
+    "cer_recon": 0.8333333333333334,
+    "mel_l1": 1.0498658418655396,
+    "mel_l1_lt8k": 0.6835589408874512,
+    "asr_orig": "ยาม 3",
+    "asr_recon": "ยามสะหลัง"
+   },
+   {
+    "ref": "ยี่สิบห้า",
+    "cer_orig": 1.0,
+    "cer_recon": 1.0,
+    "mel_l1": 1.1152280569076538,
+    "mel_l1_lt8k": 0.7251526117324829,
+    "asr_orig": "25",
+    "asr_recon": "25"
+   },
+   {
+    "ref": "หลังจากคิดพิจารณา เขาก็ชี้แจงประเด็นให้ภรรยาของเขา",
+    "cer_orig": 0.08163265306122448,
+    "cer_recon": 0.1836734693877551,
+    "mel_l1": 1.3473105430603027,
+    "mel_l1_lt8k": 0.9088049530982971,
+    "asr_orig": "หลังจากคิดพิจารณา เขาก็ชี้แจ้งประเด็นให้ประหยาของเขา",
+    "asr_recon": "หลังจากคิดพิจันอา เขาก็ชิดแจ้งประเด็นให้ประหยาของเขา"
+   },
+   {
+    "ref": "โดยส่วนตัวฉันคิดว่าเขาน่าจะเล่นได้อย่างปลอดภัย",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.2822664976119995,
+    "mel_l1_lt8k": 0.852541446685791,
+    "asr_orig": "โดยส่วนตัวฉันคิดว่า เขาน่าจะเล่นได้อย่างปลอดภัย",
+    "asr_recon": "โดยส่วนตัวฉันคิดว่า เขาน่าจะเล่นได้อย่างปลอดภัย"
+   },
+   {
+    "ref": "คุณแองเจล่า เขาพูดถูกนะครับ ท่าน",
+    "cer_orig": 0.26666666666666666,
+    "cer_recon": 0.1,
+    "mel_l1": 1.2382484674453735,
+    "mel_l1_lt8k": 0.886519193649292,
+    "asr_orig": "คุณ ANGELA เขาพูดถูกนะครับ ท่าน",
+    "asr_recon": "คุณอังเยล่า เขาพูดถูกนะครับท่าน"
+   },
+   {
+    "ref": "ผมพินิจจินตนาการของผมเอง",
+    "cer_orig": 0.20833333333333334,
+    "cer_recon": 0.2916666666666667,
+    "mel_l1": 1.2935748100280762,
+    "mel_l1_lt8k": 0.8450664281845093,
+    "asr_orig": "ผมพี่นิทจินตนากันของผมเอง",
+    "asr_recon": "ผมพิลิศจิ้นตลาดกำของผมเอง"
+   },
+   {
+    "ref": "เขานั่งที่โต๊ะ",
+    "cer_orig": 0.5714285714285714,
+    "cer_recon": 0.9285714285714286,
+    "mel_l1": 1.3336917161941528,
+    "mel_l1_lt8k": 0.9202554821968079,
+    "asr_orig": "ข่าวน้ำที่โต",
+    "asr_recon": "ขอบคุณครับ"
+   },
+   {
+    "ref": "ในบ้านมาสนองความใคร่แบบไม่เลือกหน้า",
+    "cer_orig": 0.17142857142857143,
+    "cer_recon": 0.34285714285714286,
+    "mel_l1": 1.1627171039581299,
+    "mel_l1_lt8k": 0.667277455329895,
+    "asr_orig": "ในป่ายมาสนองความใครแบบไม่เลือกน่า",
+    "asr_recon": "ได้ปลายมาสนองความค่ายแบบไม่เลือกน่า"
+   },
+   {
+    "ref": "ผู้มีมนุษยธรรมรักแนวทางของมนุษยชาติ",
+    "cer_orig": 0.02857142857142857,
+    "cer_recon": 0.02857142857142857,
+    "mel_l1": 1.4248660802841187,
+    "mel_l1_lt8k": 0.971323549747467,
+    "asr_orig": "ผู้มีมนุษย์ธรรมรักแนวทางของมนุษยชาติ",
+    "asr_recon": "ผู้มีมนุษย์ธรรมรักแนวทางของมนุษยชาติ"
+   },
+   {
+    "ref": "นี่คือเหตุผลที่มีพวกเครื่องถ้วยกาชงชามากมายข้างนอกนั่นเหรอ ? เธอถามขึ้น",
+    "cer_orig": 0.014705882352941176,
+    "cer_recon": 0.014705882352941176,
+    "mel_l1": 1.2482903003692627,
+    "mel_l1_lt8k": 0.829500675201416,
+    "asr_orig": "นี่คือเหตุผลที่มีพวกเครื่องถ้วยกาชงชามากมายข้างนอกนั้นเหรอ? เธอถามขึ้น",
+    "asr_recon": "นี่คือเหตุผลที่มีพวกเครื่องถ้วยกาชงชา มากมายข้างนอกนั้นเหรอ เธอถามขึ้น"
+   },
+   {
+    "ref": "เก้าอี้ไม่ถึงกับหัก แค่เสียเล็กน้อย",
+    "cer_orig": 0.08823529411764706,
+    "cer_recon": 0.47058823529411764,
+    "mel_l1": 1.2641099691390991,
+    "mel_l1_lt8k": 0.8324161767959595,
+    "asr_orig": "ก้าวอีไม่ถึงกับหักแค่เสียเล็กน้อย",
+    "asr_recon": "ก็ยิ่งไม่ถึงกับหัก แค่สิ่งนี้"
+   },
+   {
+    "ref": "เทคนิคพิเศษของภาพยนตร์เรื่องนี้มีความโดดเด่นอย่างแน่นอน",
+    "cer_orig": 0.16363636363636364,
+    "cer_recon": 0.3090909090909091,
+    "mel_l1": 1.7596595287322998,
+    "mel_l1_lt8k": 1.3641929626464844,
+    "asr_orig": "เทคนิกพิเศษของภาพยนเรื่องนี้ มีความโดดเตรียมอย่างแน่นอน",
+    "asr_recon": "แอคนิกของเราอยู่ในเรื่องนี้มีความโดดเต้นอย่างแน่นอน"
+   }
+  ],
+  "vi": [
+   {
+    "ref": "ạ. Dạ không ạ. Ngại quá",
+    "cer_orig": 0.625,
+    "cer_recon": 1.125,
+    "mel_l1": 1.2161486148834229,
+    "mel_l1_lt8k": 0.8162884712219238,
+    "asr_orig": "À, ra khẩu mạng, nhảy quá",
+    "asr_recon": "HẾT! ĐẠC HỤC HẾT! ĐẠC HỤC HẾT!"
+   },
+   {
+    "ref": "Hương thu còn thoảng đâu đây bên thềm",
+    "cer_orig": 0.0,
+    "cer_recon": 0.1,
+    "mel_l1": 1.2984538078308105,
+    "mel_l1_lt8k": 0.9513669610023499,
+    "asr_orig": "Hương thu còn thoảng đâu đây bên thềm",
+    "asr_recon": "Hương thu còn thoảng đâu đây bơn hờm"
+   },
+   {
+    "ref": "Gió đông lạnh heo may về khắp lối.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.46153846153846156,
+    "mel_l1": 1.346793293952942,
+    "mel_l1_lt8k": 0.9208139181137085,
+    "asr_orig": "Gió đông lạnh, heo may về khắp lối",
+    "asr_recon": "Dấu đông đệnh, hôm nay về không đối"
+   },
+   {
+    "ref": "Sao anh vội về ngay?",
+    "cer_orig": 0.0,
+    "cer_recon": 1.3333333333333333,
+    "mel_l1": 1.1687675714492798,
+    "mel_l1_lt8k": 0.7612976431846619,
+    "asr_orig": "Sao anh vội về ngay?",
+    "asr_recon": "xin chào và hẹn gặp lại với anh ấy"
+   },
+   {
+    "ref": "Chút se lạnh cũng thấy lòng man mác",
+    "cer_orig": 0.5357142857142857,
+    "cer_recon": 0.6071428571428571,
+    "mel_l1": 1.4354368448257446,
+    "mel_l1_lt8k": 0.9747584462165833,
+    "asr_orig": "Chút xin lỗi, cổ thể lòng mắt mắt",
+    "asr_recon": "Chú chỉ là con đời lòng mạng mạng"
+   },
+   {
+    "ref": "Khẽ thì thầm trao nụ hôn ngây dại",
+    "cer_orig": 0.15384615384615385,
+    "cer_recon": 1.0,
+    "mel_l1": 1.3536250591278076,
+    "mel_l1_lt8k": 1.0086421966552734,
+    "asr_orig": "Khẽ thịt thầm, trao nụ hôn ngay dạ.",
+    "asr_recon": ""
+   },
+   {
+    "ref": "Ngày em đi cất nhẹ gót quay về",
+    "cer_orig": 0.17391304347826086,
+    "cer_recon": 0.21739130434782608,
+    "mel_l1": 1.304732084274292,
+    "mel_l1_lt8k": 0.9232190251350403,
+    "asr_orig": "Ngày em đi, cức nhẹ cóc quay về",
+    "asr_recon": "Ngày em đi, gấp nhẹ cốc quay về"
+   },
+   {
+    "ref": "Anh đã biết tình kia là không thể",
+    "cer_orig": 0.8461538461538461,
+    "cer_recon": 1.3461538461538463,
+    "mel_l1": 1.4411848783493042,
+    "mel_l1_lt8k": 1.0567351579666138,
+    "asr_orig": "Hãy đăng ký kênh để ủng hộ kênh nhé!",
+    "asr_recon": "Hãy đăng ký kênh để xem những video mới nhất của mình."
+   },
+   {
+    "ref": "Vàng thêm nắng ấm một trời xuyến xao",
+    "cer_orig": 0.1724137931034483,
+    "cer_recon": 0.4482758620689655,
+    "mel_l1": 1.2292729616165161,
+    "mel_l1_lt8k": 0.8018196225166321,
+    "asr_orig": "vàng thêm nắng ấm mùa trời xuyến sang.",
+    "asr_recon": "vàng viên nắng ông muốn trời xuyên sang."
+   },
+   {
+    "ref": "mẹ lại cầm tay của em lẩm bẩm",
+    "cer_orig": 0.5454545454545454,
+    "cer_recon": 0.7727272727272727,
+    "mel_l1": 1.4788990020751953,
+    "mel_l1_lt8k": 1.19418203830719,
+    "asr_orig": "Mà là càng tây, cỡ em lắm bà.",
+    "asr_recon": "Mình lại càng... ...đây... ...càng... ...đêm..."
+   },
+   {
+    "ref": "Vừa muốn nói thì lại thừ người ra",
+    "cer_orig": 0.46153846153846156,
+    "cer_recon": 1.0,
+    "mel_l1": 1.483412504196167,
+    "mel_l1_lt8k": 1.1090140342712402,
+    "asr_orig": "Vương buồn nổi thì lại thương người ta",
+    "asr_recon": ""
+   },
+   {
+    "ref": "Bà bói liền đáp lại",
+    "cer_orig": 0.2,
+    "cer_recon": 0.9333333333333333,
+    "mel_l1": 1.180143117904663,
+    "mel_l1_lt8k": 0.9683245420455933,
+    "asr_orig": "Bảo bối liền đáp lại.",
+    "asr_recon": "Tạm biệt, tạm biệt"
+   },
+   {
+    "ref": "Tháng mười một chiếc khăn như bóng rợp",
+    "cer_orig": 0.3225806451612903,
+    "cer_recon": 1.4838709677419355,
+    "mel_l1": 1.5703812837600708,
+    "mel_l1_lt8k": 1.229609727859497,
+    "asr_orig": "Tháng 11 chiếc khăn như bóng gọt",
+    "asr_recon": "Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn"
+   },
+   {
+    "ref": "Ra đến chỗ để xe thì Phương chép miệng",
+    "cer_orig": 0.03333333333333333,
+    "cer_recon": 0.7,
+    "mel_l1": 1.3104510307312012,
+    "mel_l1_lt8k": 0.9611193537712097,
+    "asr_orig": "Ra đến chỗ để xem thì phương chép miệng",
+    "asr_recon": "Rồi đến đây để xem tìm tìm tìm tìm..."
+   },
+   {
+    "ref": "Tô thắm sắc cho vườn hoa sống động",
+    "cer_orig": 0.18518518518518517,
+    "cer_recon": 0.7407407407407407,
+    "mel_l1": 1.4068876504898071,
+    "mel_l1_lt8k": 1.1225706338882446,
+    "asr_orig": "Tô thắm sắc cho vừa hoa sóng rộng",
+    "asr_recon": "TÔ TÀM SẵP ĐIÙNG VÙ MÀ SẵN LÔ"
+   },
+   {
+    "ref": "Tháng mười rồi, đêm sẽ bỗng dài hơn?",
+    "cer_orig": 0.25925925925925924,
+    "cer_recon": 1.5,
+    "mel_l1": 1.6550301313400269,
+    "mel_l1_lt8k": 1.1762834787368774,
+    "asr_orig": "8 người rồi, đêm sẽ vẫn dài hơn",
+    "asr_recon": "Cảm ơn các bạn đã theo dõi và hẹn gặp lại trong video tiếp theo."
+   },
+   {
+    "ref": "Không heo may cũng chẳng cúc rợp chiều",
+    "cer_orig": 0.16129032258064516,
+    "cer_recon": 0.3870967741935484,
+    "mel_l1": 1.2184559106826782,
+    "mel_l1_lt8k": 0.8796245455741882,
+    "asr_orig": "Không heo may cũng chẳng cung rậm chiều",
+    "asr_recon": "Không hiểu mày cũng chẳng cũng đóng chiếu"
+   },
+   {
+    "ref": "Vợ tôi cũng bị một chiếc xe như vậy",
+    "cer_orig": 0.1111111111111111,
+    "cer_recon": 0.3333333333333333,
+    "mel_l1": 1.4436225891113281,
+    "mel_l1_lt8k": 1.0721510648727417,
+    "asr_orig": "Tụi tôi cũng bị một chiếc xe như vậy.",
+    "asr_recon": "Nó tối cùng với mỗi chiếc xe như vậy"
+   },
+   {
+    "ref": "Gió hãi hùng giật rú từng cơn",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.2633626461029053,
+    "mel_l1_lt8k": 0.8737058639526367,
+    "asr_orig": "Gió hãi hùng giật rú từng cơn",
+    "asr_recon": "Gió hãi hùng giật rú từng cơn"
+   },
+   {
+    "ref": "Để sớm mai sương giăng mành thổn thức",
+    "cer_orig": 0.1,
+    "cer_recon": 0.26666666666666666,
+    "mel_l1": 1.1416314840316772,
+    "mel_l1_lt8k": 0.8014448285102844,
+    "asr_orig": "để sớm mai sương răng mình thổn thức.",
+    "asr_recon": "Để sớm mai sớm răng mình thôn thức"
+   },
+   {
+    "ref": "Na ngoan của mẹ",
+    "cer_orig": 0.5833333333333334,
+    "cer_recon": 1.4166666666666667,
+    "mel_l1": 1.3315238952636719,
+    "mel_l1_lt8k": 0.8104113936424255,
+    "asr_orig": "NÀ HUÀNH CỦA MẠ",
+    "asr_recon": "Nào, hẹn gặp lại mọi người."
+   },
+   {
+    "ref": "Con quỷ không biết nói",
+    "cer_orig": 0.05555555555555555,
+    "cer_recon": 1.5,
+    "mel_l1": 1.4078574180603027,
+    "mel_l1_lt8k": 1.0905488729476929,
+    "asr_orig": "Con quỷ không biết nó",
+    "asr_recon": "Hãy đăng ký kênh để ủng hộ kênh của chúng tôi. Hãy đăng ký để ủng hộ kênh của chúng tôi."
+   },
+   {
+    "ref": "Trên thảm cỏ mấy hạt còn chưa nở",
+    "cer_orig": 0.08,
+    "cer_recon": 0.56,
+    "mel_l1": 1.4206573963165283,
+    "mel_l1_lt8k": 1.0574229955673218,
+    "asr_orig": "Trên thảm cỏ, mấy hạt còn chưa nữa.",
+    "asr_recon": "Trên thẳng có mấy hẹn con tui nuôi"
+   },
+   {
+    "ref": "Bất ngờ cánh cửa trên tầng đóng sập lại",
+    "cer_orig": 0.0,
+    "cer_recon": 0.22580645161290322,
+    "mel_l1": 1.297381043434143,
+    "mel_l1_lt8k": 0.8643011450767517,
+    "asr_orig": "bất ngờ cánh cửa trên tầng đóng sập lại.",
+    "asr_recon": "Bấp ngờ canh cửa trên tầng đóng sub like"
+   },
+   {
+    "ref": "Thảo cố hết sức đạp vào người của em để ra ngoài",
+    "cer_orig": 0.16216216216216217,
+    "cer_recon": 1.5,
+    "mel_l1": 1.377787470817566,
+    "mel_l1_lt8k": 1.1656891107559204,
+    "asr_orig": "Thảm cố hữu sức đập vào người của em để đi ra ngoài.",
+    "asr_recon": "Hãy đăng ký kênh để ủng hộ kênh của chúng tôi, và hãy đăng ký kênh để ủng hộ kênh của chúng tôi."
+   },
+   {
+    "ref": "Thu dùng dằng nên hoa mãi ngẩn ngơ",
+    "cer_orig": 0.14814814814814814,
+    "cer_recon": 0.1111111111111111,
+    "mel_l1": 1.1959229707717896,
+    "mel_l1_lt8k": 0.7481301426887512,
+    "asr_orig": "Thư dùng dặn nên hoa mãi ngẫn ngơ",
+    "asr_recon": "Thu dùng dặn nên hoa mãi ngẫn ngơ"
+   },
+   {
+    "ref": "Con của tao Ngoan hiền lắm dễ thương biết nghe lời",
+    "cer_orig": 0.1,
+    "cer_recon": 0.25,
+    "mel_l1": 1.439199447631836,
+    "mel_l1_lt8k": 1.0635584592819214,
+    "asr_orig": "Con của ta ngoan hiển lắm, dễ thương, biết nghe lạ",
+    "asr_recon": "Con của tao luôn hiểu là dễ thương biết nghe lạ"
+   },
+   {
+    "ref": "Chỉ cần mày với tao vẫn làm bạn là được",
+    "cer_orig": 0.03333333333333333,
+    "cer_recon": 0.23333333333333334,
+    "mel_l1": 1.5962246656417847,
+    "mel_l1_lt8k": 1.2123152017593384,
+    "asr_orig": "Chỉ cần mày với tao vẫn là bạn là được.",
+    "asr_recon": "Chỉ cần mày và tao còn là bang là được"
+   },
+   {
+    "ref": "Nghe bà ấy nói mà Cả nhà em đều sợ hãi",
+    "cer_orig": 0.0,
+    "cer_recon": 0.10714285714285714,
+    "mel_l1": 1.13938570022583,
+    "mel_l1_lt8k": 0.8681046366691589,
+    "asr_orig": "Nghe bà ấy nói mà cả nhà em đều sợ hãi.",
+    "asr_recon": "Nghe bà ấy nói mất cả nhà em đều sơ hãi"
+   },
+   {
+    "ref": "Tháng mười về tôi lại nhớ người ta",
+    "cer_orig": 0.14814814814814814,
+    "cer_recon": 0.14814814814814814,
+    "mel_l1": 1.3421274423599243,
+    "mel_l1_lt8k": 0.947381854057312,
+    "asr_orig": "Tháng 10 về tôi lại nhớ người ta",
+    "asr_recon": "Tháng 10 về tôi lại nhớ người ta"
+   }
+  ],
+  "en": [
+   {
+    "ref": "It is a busy market town that serves a large surrounding area.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.02,
+    "mel_l1": 1.2951565980911255,
+    "mel_l1_lt8k": 0.9226770997047424,
+    "asr_orig": "It is a busy market town that serves a large surrounding area.",
+    "asr_recon": "It's a busy market town that serves a large surrounding area."
+   },
+   {
+    "ref": "We are going to the football game tonight.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.08823529411764706,
+    "mel_l1": 1.3470083475112915,
+    "mel_l1_lt8k": 1.1452597379684448,
+    "asr_orig": "We are going to the football game tonight.",
+    "asr_recon": "You're going to the football game tonight."
+   },
+   {
+    "ref": "Elizabeth was about the same age as Maria.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.38235294117647056,
+    "mel_l1": 1.2776856422424316,
+    "mel_l1_lt8k": 0.9890227913856506,
+    "asr_orig": "Elizabeth was about the same age as Maria.",
+    "asr_recon": "In this event, I was on the same age as Maria."
+   },
+   {
+    "ref": "Do you mean it?",
+    "cer_orig": 0.0,
+    "cer_recon": 0.5454545454545454,
+    "mel_l1": 1.1760953664779663,
+    "mel_l1_lt8k": 1.1184741258621216,
+    "asr_orig": "Do you mean it?",
+    "asr_recon": "Oh No, I mean"
+   },
+   {
+    "ref": "How is Mozilla going to handle ambiguities like Queue and Cue?",
+    "cer_orig": 0.13725490196078433,
+    "cer_recon": 0.19607843137254902,
+    "mel_l1": 1.0727171897888184,
+    "mel_l1_lt8k": 0.8800554871559143,
+    "asr_orig": "How is Mozilla going to handle ambiguities like Q and Q?",
+    "asr_recon": "How is Mozilla going to handle ambiguities like Q&Q?"
+   },
+   {
+    "ref": "No one near the remote machine you could ring?",
+    "cer_orig": 0.0,
+    "cer_recon": 0.10810810810810811,
+    "mel_l1": 0.9008747935295105,
+    "mel_l1_lt8k": 0.8070106506347656,
+    "asr_orig": "No one near the remote machine you could ring.",
+    "asr_recon": "No one near the remote machine you can ring"
+   },
+   {
+    "ref": "This led to both the Red terror and the White terror.",
+    "cer_orig": 0.14285714285714285,
+    "cer_recon": 0.14285714285714285,
+    "mel_l1": 1.1850183010101318,
+    "mel_l1_lt8k": 0.8305733799934387,
+    "asr_orig": "This led to both the red tear and the white tear.",
+    "asr_recon": "This led to both the red tear and the white tear."
+   },
+   {
+    "ref": "The Sacramento valley rail station is just a short walk away.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.3078678846359253,
+    "mel_l1_lt8k": 1.059428334236145,
+    "asr_orig": "The Sacramento Valley Rail Station is just a short walk away.",
+    "asr_recon": "The Sacramento Valley Rail Station is just a short walk away."
+   },
+   {
+    "ref": "The most recent Presidents of the United States are Donald Trump, Barack Obama, and George W. Bush.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.06329113924050633,
+    "mel_l1": 1.4816213846206665,
+    "mel_l1_lt8k": 1.0829280614852905,
+    "asr_orig": "The most recent presidents of the United States are Donald Trump, Barack Obama, and George W. Bush.",
+    "asr_recon": "The most recent presidents of the United States are Donald Trump, Barack Obama, and George"
+   },
+   {
+    "ref": "There was nothing to hold him back except himself.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.0376017093658447,
+    "mel_l1_lt8k": 0.748947024345398,
+    "asr_orig": "There was nothing to hold him back except himself.",
+    "asr_recon": "There was nothing to hold him back except himself."
+   },
+   {
+    "ref": "These locomotives are serviced at Washwood Heath.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.3085699081420898,
+    "mel_l1_lt8k": 0.9185196161270142,
+    "asr_orig": "These locomotives are serviced at Washwood Heath.",
+    "asr_recon": "These locomotives are serviced at Washwood Heath."
+   },
+   {
+    "ref": "It might be in this writer's top ten!",
+    "cer_orig": 0.10714285714285714,
+    "cer_recon": 0.10714285714285714,
+    "mel_l1": 1.1272382736206055,
+    "mel_l1_lt8k": 0.7904807925224304,
+    "asr_orig": "It might be in this writer's top 10.",
+    "asr_recon": "It might be in this writer's top 10."
+   },
+   {
+    "ref": "We spoke often.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.16666666666666666,
+    "mel_l1": 0.975838303565979,
+    "mel_l1_lt8k": 0.839524507522583,
+    "asr_orig": "We spoke often.",
+    "asr_recon": "We spoke of them."
+   },
+   {
+    "ref": "Mrs. Lewis was selected as the new Commissioner.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 0.8773580193519592,
+    "mel_l1_lt8k": 0.749987781047821,
+    "asr_orig": "Mrs. Lewis was selected as the new commissioner.",
+    "asr_recon": "Mrs. Lewis was selected as the new commissioner."
+   },
+   {
+    "ref": "The Electrician looked puzzled.",
+    "cer_orig": 0.5925925925925926,
+    "cer_recon": 0.8888888888888888,
+    "mel_l1": 0.8208356499671936,
+    "mel_l1_lt8k": 0.6850019693374634,
+    "asr_orig": "with the integration loop puzzle.",
+    "asr_recon": "I'm feeling depression a little further."
+   },
+   {
+    "ref": "I guess, it's a Never-Ending story.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.162307858467102,
+    "mel_l1_lt8k": 0.9338724613189697,
+    "asr_orig": "I guess it's a never ending story.",
+    "asr_recon": "I guess it's a never-ending story."
+   },
+   {
+    "ref": "Good things come in small packages.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.1003514528274536,
+    "mel_l1_lt8k": 0.9764916896820068,
+    "asr_orig": "Good things come in small packages.",
+    "asr_recon": "Good things come in small packages."
+   },
+   {
+    "ref": "It is a member theater of the Union of the theatres of Europe.",
+    "cer_orig": 0.04081632653061224,
+    "cer_recon": 0.14285714285714285,
+    "mel_l1": 0.8554724454879761,
+    "mel_l1_lt8k": 0.7203966975212097,
+    "asr_orig": "It is a member theater of the Union of the Theaters of Europe.",
+    "asr_recon": "It is a member of the Union of the Theatres of Europe."
+   },
+   {
+    "ref": "I like apples, pears, and Pomegranate, but I do like strawberries or grapes.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.016666666666666666,
+    "mel_l1": 1.2608543634414673,
+    "mel_l1_lt8k": 0.9681393504142761,
+    "asr_orig": "I like apples, pears, and pomegranate, but I do like strawberries or grapes.",
+    "asr_recon": "I like apples, pears, and pomegranate, but I do like strawberries on grapes."
+   },
+   {
+    "ref": "The immersion in hot water also kills the Silkworm Pupa.",
+    "cer_orig": 0.043478260869565216,
+    "cer_recon": 0.021739130434782608,
+    "mel_l1": 0.8585536479949951,
+    "mel_l1_lt8k": 0.6636505126953125,
+    "asr_orig": "The immersion in hot water also kills the sick worm Hupa.",
+    "asr_recon": "The immersion in hot water also kills the sick worm pupa."
+   },
+   {
+    "ref": "That would be funny if he did.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 0.8195131421089172,
+    "mel_l1_lt8k": 0.6648576259613037,
+    "asr_orig": "That would be funny if he did.",
+    "asr_recon": "That would be funny if he did."
+   },
+   {
+    "ref": "Although she had flowers and applause, Mavis said she was not content.",
+    "cer_orig": 0.05263157894736842,
+    "cer_recon": 0.05263157894736842,
+    "mel_l1": 0.9860478639602661,
+    "mel_l1_lt8k": 0.7645586133003235,
+    "asr_orig": "Although she had flowers and applause, maybe said she was not content.",
+    "asr_recon": "Although she had flowers and applause, maybe said she was not content."
+   },
+   {
+    "ref": "When the user's identity has been accepted by the server, you will be notified.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.1833584308624268,
+    "mel_l1_lt8k": 0.8616112470626831,
+    "asr_orig": "When the user's identity has been accepted by the server, you will be notified.",
+    "asr_recon": "When the user's identity has been accepted by the server, you will be notified."
+   },
+   {
+    "ref": "Madin was a significant figure of post-war Birmingham architecture.",
+    "cer_orig": 0.03508771929824561,
+    "cer_recon": 0.03508771929824561,
+    "mel_l1": 1.0934484004974365,
+    "mel_l1_lt8k": 0.7648220658302307,
+    "asr_orig": "Madden was a significant figure of post-war Birmingham architecture.",
+    "asr_recon": "Madden was a significant figure of post-war Birmingham architecture."
+   },
+   {
+    "ref": "After playing tennis in virtual reality, he felt dizzy.",
+    "cer_orig": 0.044444444444444446,
+    "cer_recon": 0.2,
+    "mel_l1": 1.008105754852295,
+    "mel_l1_lt8k": 0.8954323530197144,
+    "asr_orig": "After playing tennis and virtual reality, he felt dizzy.",
+    "asr_recon": "after playing tennis and virtually outing he felt dizzy."
+   },
+   {
+    "ref": "Man in red Tshirt and baseball cap viewed from above he is has a pile of posters",
+    "cer_orig": 0.0625,
+    "cer_recon": 0.109375,
+    "mel_l1": 1.5523996353149414,
+    "mel_l1_lt8k": 1.0785293579101562,
+    "asr_orig": "man in red t-shirt and baseball cap viewed from above. He has a pile of posture.",
+    "asr_recon": "man in t-shirt and baseball cap viewed from above. He has a pile of postures."
+   },
+   {
+    "ref": "The two films were then released within one day of each other.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.08,
+    "mel_l1": 1.3585399389266968,
+    "mel_l1_lt8k": 1.044005274772644,
+    "asr_orig": "The two films were then released within one day of each other.",
+    "asr_recon": "The two films were then released within one and each other."
+   },
+   {
+    "ref": "At the hospital, I met a very nice nurse.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 0.7263566255569458,
+    "mel_l1_lt8k": 0.6316049695014954,
+    "asr_orig": "At the hospital, I met a very nice nurse.",
+    "asr_recon": "At the hospital, I met a very nice nurse."
+   },
+   {
+    "ref": "Yes",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.688681721687317,
+    "mel_l1_lt8k": 1.6586620807647705,
+    "asr_orig": "yes",
+    "asr_recon": "Yes"
+   },
+   {
+    "ref": "He received his pH.",
+    "cer_orig": 0.0,
+    "cer_recon": 0.0,
+    "mel_l1": 1.3482469320297241,
+    "mel_l1_lt8k": 1.024758219718933,
+    "asr_orig": "He received his PH.",
+    "asr_recon": "He received his PH."
+   }
+  ]
+ },
+ "latent_stats": {
+  "generator": {
+   "mean": 0.0038863152731209993,
+   "std": 0.3143816292285919
+  },
+  "th": {
+   "mean": 0.00046119288890622556,
+   "std": 0.25937214493751526,
+   "per_channel_std_corr_vs_gen": 0.7710504054633146,
+   "per_channel_mean_corr_vs_gen": 0.5409191137891312
+  },
+  "vi": {
+   "mean": 0.0008566651376895607,
+   "std": 0.271423876285553,
+   "per_channel_std_corr_vs_gen": 0.8924431688273701,
+   "per_channel_mean_corr_vs_gen": 0.6875913656476091
+  },
+  "en": {
+   "mean": -0.00024504424072802067,
+   "std": 0.25393906235694885,
+   "per_channel_std_corr_vs_gen": 0.8135793536016278,
+   "per_channel_mean_corr_vs_gen": 0.40462071253883414
+  }
+ },
+ "summary": {
+  "A_rel_err_mean": 0.19472521543502808,
+  "A_cosine_mean": 0.9812224507331848,
+  "A_mel_l1_mean": 0.24436097840468088,
+  "B": {
+   "th": {
+    "cer_orig": 0.19987827212396958,
+    "cer_recon": 0.30831178008316673,
+    "mel_l1": 1.2869576573371888,
+    "mel_l1_lt8k": 0.8575684408346812,
+    "delta_cer": 0.10843350795919715,
+    "delta_cer_median": 0.06929510155316607
+   },
+   "vi": {
+    "cer_orig": 0.20658248888668354,
+    "cer_recon": 0.6936271107112381,
+    "mel_l1": 1.3498253305753072,
+    "mel_l1_lt8k": 0.9810278455416361,
+    "delta_cer": 0.48704462182455455,
+    "delta_cer_median": 0.3687002652519894
+   },
+   "en": {
+    "cer_orig": 0.0419601941547871,
+    "cer_recon": 0.11224777510765295,
+    "mel_l1": 1.1397908528645833,
+    "mel_l1_lt8k": 0.9073094626267751,
+    "delta_cer": 0.07028758095286586,
+    "delta_cer_median": 0.0
+   }
+  }
+ }
+}
