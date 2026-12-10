@@ -1,7 +1,8 @@
 """Compress a Supertonic-3 / Rangsiman TTS ONNX folder to ~100 MB.
 
 Measured on the original Supertonic-3 (398 MB fp32 -> 102.2 MB):
-  - text_encoder / duration_predictor / vector_estimator: onnxruntime dynamic int8
+  - text_encoder / duration_predictor / vector_estimator: onnxruntime dynamic int8, per output channel
+    (v1.1: per-channel CER 0.078 vs 0.085 per-tensor, same size and speed)
     (CER unchanged, ~3x faster on CPU)
   - vocoder: weight-only int8 (per-output-channel, DequantizeLinear -> float Conv).
     Dynamic int8 on the vocoder destroys audio (CER 0.90), weight-only keeps it (SNR 20.6 dB).
@@ -53,7 +54,7 @@ def weight_only_int8(path, out, ops=("Conv", "MatMul", "Gemm"), min_size=1024):
 def main(src, dst):
     shutil.copytree(src, dst, dirs_exist_ok=True)
     for f in ("text_encoder", "duration_predictor", "vector_estimator"):
-        quantize_dynamic(f"{src}/onnx/{f}.onnx", f"{dst}/onnx/{f}.onnx", weight_type=QuantType.QInt8)
+        quantize_dynamic(f"{src}/onnx/{f}.onnx", f"{dst}/onnx/{f}.onnx", weight_type=QuantType.QInt8, per_channel=True)
     weight_only_int8(f"{src}/onnx/vocoder.onnx", f"{dst}/onnx/vocoder.onnx")
     tot = 0
     for f in ("text_encoder", "duration_predictor", "vector_estimator", "vocoder"):

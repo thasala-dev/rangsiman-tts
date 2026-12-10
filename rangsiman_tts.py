@@ -33,9 +33,11 @@ VOICES = [  # (name, Thai, Supertonic-3 id, gender)
     ("pim", "พิม", "F4", "F"), ("nam", "น้ำ", "F5", "F"),
     ("tawan", "ตะวัน", "M1", "M"), ("khun", "คุณ", "M2", "M"), ("krit", "กฤต", "M3", "M"),
     ("nont", "นนท์", "M4", "M"), ("chai", "ชัย", "M5", "M"),
+    ("fahsai", "ฟ้าใส", None, "F"),  # younger fah, made from fah's own voice (no Supertonic-3 id)
+    ("tawannoi", "ตะวันน้อย", None, "M"),  # younger tawan, made from tawan's own voice
 ]
 VOICE_ALIASES = {th: name for name, th, _, _ in VOICES}
-VOICE_ALIASES.update({sid: name for name, _, sid, _ in VOICES})
+VOICE_ALIASES.update({sid: name for name, _, sid, _ in VOICES if sid})
 _BREAK = re.compile(r"[\n.!?。…]+|[,;:]\s+|\s{2,}|ฯลฯ")
 
 
