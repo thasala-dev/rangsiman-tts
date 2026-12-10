@@ -3,8 +3,8 @@
   const $ = (id) => document.getElementById(id);
   if (!$("demo-ui")) return;
   const VOICES = [["mali", "มะลิ", "หญิง"], ["fah", "ฟ้า", "หญิง"], ["dao", "ดาว", "หญิง"], ["pim", "พิม", "หญิง"],
-    ["nam", "น้ำ", "หญิง"], ["tawan", "ตะวัน", "ชาย"], ["khun", "คุณ", "ชาย"], ["krit", "กฤต", "ชาย"],
-    ["nont", "นนท์", "ชาย"], ["chai", "ชัย", "ชาย"]];
+    ["nam", "น้ำ", "หญิง"], ["fahsai", "ฟ้าใส", "หญิง"], ["tawan", "ตะวัน", "ชาย"], ["khun", "คุณ", "ชาย"],
+    ["krit", "กฤต", "ชาย"], ["nont", "นนท์", "ชาย"], ["chai", "ชัย", "ชาย"], ["tawannoi", "ตะวันน้อย", "ชาย"]];
   const EXAMPLES = ["สวัสดีครับ ยินดีต้อนรับ นี่คือระบบแปลงข้อความเป็นเสียงพูดภาษาไทย",
     "วันนี้อากาศดีมาก เหมาะกับการออกไปเดินเล่นที่สวนสาธารณะ",
     "ราคาสินค้าทั้งหมด 1,250 บาท จัดส่งภายใน 3 วันทำการ",
@@ -23,8 +23,9 @@
   const got = {};
 
   // voices as the cassette tracklist: side A female, side B male
-  VOICES.forEach(([n, th, g], i) => {
-    const side = i < 5 ? "a" : "b", no = side.toUpperCase() + ((i % 5) + 1);
+  const perSide = { a: 0, b: 0 };
+  VOICES.forEach(([n, th, g]) => {
+    const side = g === "หญิง" ? "a" : "b", no = side.toUpperCase() + ++perSide[side];
     const d = document.createElement("div");
     d.className = "track";
     d.innerHTML = `<input type="radio" name="voice" id="v-${n}" value="${n}"${n === "fah" ? " checked" : ""}>` +
@@ -106,7 +107,7 @@
     $("demo-status").classList.remove("err");
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker("demo/worker.js?v=4", { type: "module" });
+    worker = new Worker("demo/worker.js?v=6", { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") {
         stage = d.key;

@@ -35,15 +35,16 @@
     // CER by voice, printed as the album tracklist: side A female, side B male
     const best = Math.min(...Object.values(d.cer_by_voice));
     const list = $('#bars');
-    let n = 0, prevG = null;
+    const n = { F: 0, M: 0 };
+    let prevG = null;
     d.voices.forEach(v => {
       const c = d.cer_by_voice[v.id];
       if (c == null) return;
-      n += 1;
+      n[v.gender] += 1;
       const cls = [v.gender === 'M' ? 'side-b' : 'side-a', c === best ? 'hi' : '', prevG && prevG !== v.gender ? 'side-break' : ''].join(' ');
       prevG = v.gender;
       list.insertAdjacentHTML('beforeend',
-        `<li class="${cls}"><span class="no">${v.gender === 'M' ? 'B' : 'A'}${(n - 1) % 5 + 1}</span>` +
+        `<li class="${cls}"><span class="no">${v.gender === 'M' ? 'B' : 'A'}${n[v.gender]}</span>` +
         `<span><span lang="th">${esc(v.th)}</span> <span class="en">${esc(v.name)}</span></span>` +
         `<span class="lead-dots" aria-hidden="true"></span><span class="val">${c.toFixed(3)}</span></li>`);
     });

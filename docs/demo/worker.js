@@ -7,8 +7,8 @@
 
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const REPO = "https://huggingface.co/thasaladev/rangsiman-tts/resolve/";
-const REVISION = "main";
-const MODEL_VERSION = "v1.0-web1";
+const REVISION = "v1.1"; // a tag on the Hub, so the files match MODEL_VERSION
+const MODEL_VERSION = "v1.1-web1";
 const CACHE = "rangsiman-tts-" + MODEL_VERSION;
 // ONNX Runtime's WebAssembly engine, fetched by us (with progress, cached) instead of silently on first use
 const ENGINE = ORT + "ort-wasm-simd-threaded.wasm";
@@ -90,9 +90,10 @@ async function load(url, kept, cacheName = CACHE) {
 async function init(modelBase) {
   if (modelBase) BASE = modelBase; // local testing only
   const t0 = performance.now();
-  // drop caches left by older G2P data versions
+  // drop caches left by older G2P data and model versions (a model is ~120 MB)
   for (const k of await caches.keys().catch(() => [])) {
-    if (k.startsWith("rangsiman-tts-g2p") && k !== G2P_CACHE) await caches.delete(k).catch(() => {});
+    const old = (k.startsWith("rangsiman-tts-g2p") && k !== G2P_CACHE) || (/^rangsiman-tts-v\d/.test(k) && k !== CACHE);
+    if (old) await caches.delete(k).catch(() => {});
   }
   let g2pDone = 0;
   const G2P_FILES = 8; // files initG2P asks for

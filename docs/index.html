@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rangsiman TTS · Thai text-to-speech that runs on your device</title>
-<meta name="description" content="Rangsiman TTS แปลงข้อความภาษาไทยเป็นเสียงพูด 10 เสียง รันบนเครื่องด้วย CPU ขนาดราว 100 MB ลองฟังได้ในเบราว์เซอร์ · Thai text-to-speech fine-tuned from Supertonic-3: Thai phonemes with tones, 10 voices, ~100 MB int8 ONNX, faster than real time on CPU.">
+<meta name="description" content="Rangsiman TTS แปลงข้อความภาษาไทยเป็นเสียงพูด 12 เสียง รันบนเครื่องด้วย CPU ขนาดราว 100 MB ลองฟังได้ในเบราว์เซอร์ · Thai text-to-speech fine-tuned from Supertonic-3: Thai phonemes with tones, 12 voices, ~100 MB int8 ONNX, faster than real time on CPU.">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F26A1B">
@@ -19,14 +19,14 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/">
 <meta property="og:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta property="og:description" content="Thai text-to-speech in 10 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta property="og:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
 <meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta name="twitter:description" content="Thai text-to-speech in 10 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta name="twitter:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
 <meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
 
 <script type="application/ld+json">
@@ -36,7 +36,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Rangsiman TTS",
-      "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 10 voices; the int8 ONNX model is about 100 MB and runs on CPU.",
+      "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 12 voices; the int8 ONNX model is about 100 MB and runs on CPU.",
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, macOS, Linux, Web browser",
       "inLanguage": ["th", "en"],
@@ -91,9 +91,9 @@
     <section class="cover" id="top" aria-labelledby="title">
       <div class="cover-copy">
         <h1 id="title" lang="en">Rangsiman <span>TTS</span></h1>
-        <p class="hook">เสียงพูดภาษาไทย 10 เสียง รันบนเครื่องของคุณ ไม่ต้องใช้ GPU<br>
-          <span lang="en">Thai text-to-speech that runs on your own device. 10 voices, about 100 MB, CPU only.</span></p>
-        <p class="catalog"><span>G2P + วรรณยุกต์ <i aria-hidden="true">/</i></span> <span>10 voices <i aria-hidden="true">/</i></span> <span>~100 MB int8 <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>+ 31 languages of Supertonic&#8209;3 <i aria-hidden="true">/</i></span> <span>Non-commercial</span></p>
+        <p class="hook">เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องของคุณ ไม่ต้องใช้ GPU<br>
+          <span lang="en">Thai text-to-speech that runs on your own device. 12 voices, about 100 MB, CPU only.</span></p>
+        <p class="catalog"><span>G2P + วรรณยุกต์ <i aria-hidden="true">/</i></span> <span>12 voices <i aria-hidden="true">/</i></span> <span>~100 MB int8 <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>+ 31 languages of Supertonic&#8209;3 <i aria-hidden="true">/</i></span> <span>Non-commercial</span></p>
         <div class="cover-links">
           <a class="btn line" href="https://huggingface.co/thasaladev/rangsiman-tts"><img src="assets/img/hf-logo.svg" alt="" width="24" height="22" class="btn-logo">โมเดลบน Hugging Face</a>
           <a class="btn line" href="#install">ติดตั้ง · Install</a>
@@ -161,7 +161,7 @@
         </article>
         <article>
           <h3>เสียงเดิมของ Supertonic&#8209;3<span lang="en">Its voices, kept</span></h3>
-          <p>Thai is spoken in 10 named voices built on Supertonic&#8209;3's presets. During training the model rehearsed on latents the original Supertonic&#8209;3 generated with those voices, which kept them intact.</p>
+          <p>Thai is spoken in 10 named voices built on Supertonic&#8209;3's presets, plus two younger voices made from fah and tawan (ฟ้าใส, ตะวันน้อย). During training the model rehearsed on latents the original Supertonic&#8209;3 generated with those voices, which kept them intact.</p>
         </article>
         <article>
           <h3>เล็กและเร็ว<span lang="en">Small and fast</span></h3>
@@ -201,6 +201,8 @@
         <li><b>Stage B.</b> Unfreeze the text encoder, the duration predictor, and attention and norms in the vector field (14.8M params). Train on TSync2.</li>
         <li><b>Stage C.</b> Train on mixed data: TSync2, Porjai (21.7 h, many speakers), and rehearsal latents from the original model's 10 voices.</li>
         <li><b>Stage D · G2P.</b> Thai text goes through FastThaiG2P (PyThaiTTS) and becomes 50 phoneme and tone units, each mapped to an unused symbol in Supertonic-3's character table. Tone accuracy rose from 0.38 to 0.57 compared with letter input.</li>
+        <li><b>Stage F · v1.1.</b> Add Common Voice 17.0 Thai (28,422 clips, about 26 h, many speakers) and train 6,000 more steps on Porjai + Common Voice, TSync2 and rehearsal latents.</li>
+        <li><b>Younger voices.</b> With the network frozen, learn a style from fah's and tawan's own speech shifted up 3 semitones (pitch and formants), then mix it with the original style to keep it clear: ฟ้าใส fahsai and ตะวันน้อย tawannoi. No other person's voice is used.</li>
         <li><b>Export.</b> Trained weights are written back into the original ONNX files, so the graph and I/O are unchanged. Weights are then compressed to int8.</li>
       </ol>
     </section>
@@ -232,7 +234,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
 # RangsimanTTS(lang="th") does this for you. With plain supertonic.TTS use:
 # tts.synthesize(thai_to_phonemes(text), voice_style=..., lang="na", speed=1.0)</code></pre>
         <pre class="code" data-panel="local" hidden><code>tts = TTS(model_dir="path/to/rangsiman-tts", auto_download=False)
-# voices: mali fah dao pim nam (F) · tawan khun krit nont chai (M)
+# voices: mali fah dao pim nam fahsai (F) · tawan khun krit nont chai tawannoi (M)
 # also by Thai name ("มะลิ") or Supertonic-3 ID ("F1"); TH1 (TSync2), TH2 (Porjai)
 # Thai: RangsimanTTS(...).synthesize(text, ..., lang="th")  (G2P + speed 1.0 built in)
 # other languages keep their Supertonic-3 codes (en, ko, vi, ...)</code></pre>
@@ -253,7 +255,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
           <a class="textlink" href="https://github.com/thasala-dev/rangsiman-tts/blob/main/LICENSE-CODE.md">Details</a>
         </div>
       </div>
-      <p class="credits"><b>Data credits.</b> TSync2 corpus © NECTEC (CC BY-NC-SA 3.0). Porjai Thai voice dataset (central) © CMKL University (CC BY-SA 4.0). Base model: Supertonic-3 by Supertone Inc. (OpenRAIL-M). G2P: FastThaiG2P from <a href="https://github.com/PyThaiNLP/pythaitts">PyThaiTTS</a> (Apache-2.0).</p>
+      <p class="credits"><b>Data credits.</b> TSync2 corpus © NECTEC (CC BY-NC-SA 3.0). Porjai Thai voice dataset (central) © CMKL University (CC BY-SA 4.0). Common Voice 17.0 Thai, Mozilla Foundation (CC0 1.0). Base model: Supertonic-3 by Supertone Inc. (OpenRAIL-M). G2P: FastThaiG2P from <a href="https://github.com/PyThaiNLP/pythaitts">PyThaiTTS</a> (Apache-2.0).</p>
       <p class="credits">Rangsiman TTS is a community project, not affiliated with or endorsed by Supertone Inc.</p>
       <ul class="brand-links">
         <li><a href="https://github.com/thasala-dev/rangsiman-tts" aria-label="Rangsiman TTS on GitHub" title="GitHub"><img src="assets/img/github-mark.svg" alt="" width="28" height="28"></a></li>
@@ -288,7 +290,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
   </symbol>
 </svg>
 
-<script src="assets/js/main.js?v=7"></script>
-<script src="assets/js/demo.js?v=11"></script>
+<script src="assets/js/main.js?v=8"></script>
+<script src="assets/js/demo.js?v=13"></script>
 </body>
 </html>
