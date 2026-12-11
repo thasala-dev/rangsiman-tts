@@ -61,7 +61,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=7">
+<link rel="stylesheet" href="assets/css/styles.css?v=8">
 </head>
 <body>
 <a class="skip" href="#deck">ข้ามไปที่เดโม · Skip to demo</a>
@@ -80,6 +80,7 @@
       <a href="#results">ผลวัด · Results</a>
       <a href="#how">วิธีทำ · How</a>
       <a href="#install">ติดตั้ง · Install</a>
+      <a href="#moss">MOSS TTS</a>
       <a href="#license">สัญญาอนุญาต · License</a>
       <span class="spine-sep" aria-hidden="true"></span>
       <a class="ext" href="https://huggingface.co/thasaladev/rangsiman-tts">Hugging Face</a>
@@ -239,6 +240,40 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
 # Thai: RangsimanTTS(...).synthesize(text, ..., lang="th")  (G2P + speed 1.0 built in)
 # other languages keep their Supertonic-3 codes (en, ko, vi, ...)</code></pre>
       </div>
+    </section>
+
+    <section class="panel moss" id="moss" aria-labelledby="moss-title">
+      <h2 id="moss-title" class="panel-title">หน้า B · Side B<span class="moss-sub" lang="en">Rangsiman MOSS TTS</span></h2>
+      <p class="moss-status"><span class="pill-b">กำลังพัฒนา · In development</span> ยังไม่มีไฟล์โมเดลให้ดาวน์โหลด · No model files yet</p>
+      <p class="lead">โมเดลพี่น้องตัวใหม่ พูดภาษาไทย อังกฤษ และอาหรับในโมเดลเดียว เล็กพอจะรันในเบราว์เซอร์และบนมือถือ<br>
+        <span lang="en">A new sister model: Thai, English and Arabic in one small model, built to run in the browser, on phones and on CPU.</span></p>
+      <div class="notes-cols">
+        <article>
+          <h3>สามภาษาในประโยคเดียว<span lang="en">Three languages, one sentence</span></h3>
+          <p>Thai first, with English and Arabic words read in their own language inside a Thai sentence, for example “วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد”. Numbers, dates and prices are spelled out before speaking.</p>
+        </article>
+        <article>
+          <h3>เรียนจาก MOSS&#8209;TTS<span lang="en">Distilled from MOSS&#8209;TTS</span></h3>
+          <p>A compact non-autoregressive student learns from OpenMOSS's MOSS-TTS v1.5, which speaks 31 languages including Thai. The teacher's speech is checked with speech recognition and only clips that match the text are kept.</p>
+        </article>
+        <article>
+          <h3>เล็กและพกพาได้<span lang="en">Small and portable</span></h3>
+          <p>One ONNX graph for ONNX Runtime on CPU, Web (WASM and WebGPU), Android, iOS and desktop. The planned build is under 30 MB with int8 weights. No voice cloning.</p>
+        </article>
+      </div>
+      <h3 class="moss-h3">เสียง · Voices</h3>
+      <table class="tbl moss-voices">
+        <thead><tr><th scope="col">ID</th><th scope="col">Voice</th><th scope="col">Style</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0</td><td>rin ริน</td><td>Female, soft and calm</td></tr>
+          <tr><td class="num">1</td><td>mint มินต์</td><td>Female, bright presenter</td></tr>
+          <tr><td class="num">2</td><td>kanya กัญญา</td><td>Female, mature and warm</td></tr>
+          <tr><td class="num">3</td><td>kawin กวิน</td><td>Male, warm</td></tr>
+          <tr><td class="num">4</td><td>korn กร</td><td>Male, young and upbeat</td></tr>
+          <tr><td class="num">5</td><td>phupha ภูผา</td><td>Male, deep newsreader</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">All six voices are synthetic. They were designed from text descriptions with MOSS-VoiceGenerator, so no real person's voice is used. The license will be decided once every model, dataset and library in the chain has been checked; Model card: <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> (no weights yet) · code: <a class="textlink" href="https://github.com/thasala-dev/rangsiman-moss-tts">GitHub</a> (Apache-2.0). Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.</p>
     </section>
 
     <section class="panel small-print" id="license" aria-labelledby="license-title">
