@@ -138,6 +138,8 @@ Warm offset print: an orange field, brown-black ink, cream paper, one blue secon
 ### Named Rules
 **The Two Inks Rule.** Orange means side A, blue means side B. Blue never appears for anything that is not side B.
 
+**The Label Ink Rule (family site).** Each release has a catalog number (RTS-01, RTS-02, …) and one label ink, used for its spine band on the catalog shelf, its column head in the comparison table, and its model page's cover: RTS-01 sun `#F26A1B` (ink text), RTS-02 moss `#2E6B46` (paper text; `#24553A` for links on paper, `#DDEBE1` for highlighted rows). A new release picks an ink that is neither sun nor side-B blue. Side A orange and side B blue keep meaning female and male voices inside every model page. The spine and the sun hub stay the same on every page.
+
 **The Ink-On-Sun Rule.** Text on the orange cover is ink. The one exception is display-size cream "TTS" on the og card.
 
 ## Typography
@@ -180,6 +182,8 @@ The paper is flat. Depth belongs to the deck alone: a long soft drop below the s
 Pills for every pressable control (buttons, example chips, tabs, copy). Rounded rectangles for things that sit inside the deck: track buttons (10px), the label card (12px), code (14px). The deck shell is rounded on top only (22px, 18px on phones) so it reads as a cassette rising out of the cover. Panels are square and divided by 2px dashed crease rules; the results list uses dotted leaders between name and value, like a printed tracklist. Round 38px icon buttons for clip play and download.
 
 ## Components
+
+Family components (2026-12): **Catalog shelf** (`.shelf-wrap`, `.release`): the dark case set into the cover holds one label-paper strip per release, with an ink band carrying the vertical catalog number, title, status pill (dashed outline = preview), spec cells, and actions; a release slides 6px right on hover/focus. Shelf and comparison table are generated from `docs/assets/data/models.json` by `tools/build_catalog.py`. **Sample deck** (RTS-02): the deck shell with reels, language pills, sentence cards (label paper) and the A/B voice tracklist, playing pre-rendered clips. Arabic text uses Noto Sans Arabic, the only exception to the One Face Rule, because Kanit has no Arabic glyphs.
 
 ### Buttons
 - **Shape:** full pill (999px), Kanit 500, 2px border slot, press scales to 0.98.

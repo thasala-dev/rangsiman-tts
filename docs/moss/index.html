@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rangsiman MOSS TTS v0.2 preview (RTS-02) · Thai, English and Arabic text-to-speech</title>
+<meta name="description" content="Rangsiman MOSS TTS พูดภาษาไทย อังกฤษ และอาหรับในโมเดลเดียว 6 เสียง ขนาด 24–29 MB รันบน CPU เบราว์เซอร์ และมือถือ Apache-2.0 · Thai, English and Arabic text-to-speech in one 24–29 MB ONNX model, distilled from MOSS-TTS v1.5. 6 synthetic voices, Apache-2.0.">
+<link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/moss/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2E6B46">
+<meta name="author" content="thasala-dev">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rangsiman TTS">
+<meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/moss/">
+<meta property="og:title" content="Rangsiman MOSS TTS · ไทย อังกฤษ อาหรับ ในโมเดลเดียว">
+<meta property="og:description" content="Thai, English and Arabic text-to-speech in one 24–29 MB ONNX model. 6 synthetic voices, Apache-2.0. v0.2 preview.">
+<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rangsiman MOSS TTS",
+  "softwareVersion": "0.2-preview",
+  "description": "Thai, English and Arabic text-to-speech in one ONNX model (int8 28.8 MB), distilled from MOSS-TTS v1.5. Six synthetic voices, no voice cloning.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux, Android, iOS, Web browser",
+  "inLanguage": ["th", "en", "ar"],
+  "url": "https://thasala-dev.github.io/rangsiman-tts/moss/",
+  "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-moss-tts",
+  "isAccessibleForFree": true,
+  "license": "https://www.apache.org/licenses/LICENSE-2.0"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/styles.css?v=9">
+</head>
+<body class="moss-page">
+<a class="skip" href="#listen">ข้ามไปที่เสียงตัวอย่าง · Skip to the samples</a>
+
+<div class="jcard">
+  <header class="spine">
+    <a class="spine-brand" href="../" aria-label="Rangsiman TTS, all models">
+      <img src="../assets/img/logo.svg" alt="" width="44" height="44" class="hub-logo">
+      <span class="spine-title" lang="en">Rangsiman <b>TTS</b></span>
+    </a>
+    <button class="spine-menu" aria-label="Menu" aria-expanded="false" aria-controls="spine-nav">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="spine-nav" id="spine-nav" aria-label="Sections">
+      <a class="home" href="../">ทุกโมเดล · All models</a>
+      <span class="spine-sep" aria-hidden="true"></span>
+      <a href="#listen">ฟัง · Listen</a>
+      <a href="#results">ผลวัด · Results</a>
+      <a href="#how">วิธีทำ · How</a>
+      <a href="#install">ติดตั้ง · Install</a>
+      <a href="#license">สัญญาอนุญาต · License</a>
+      <span class="spine-sep" aria-hidden="true"></span>
+      <a class="ext" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a>
+      <a class="ext" href="https://github.com/thasala-dev/rangsiman-moss-tts">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cover" id="top" aria-labelledby="title">
+      <div class="cover-copy">
+        <h1 id="title" lang="en">Rangsiman <span>MOSS TTS</span></h1>
+        <p class="hook">ไทย อังกฤษ และอาหรับในโมเดลเดียว เล็กพอรันในเบราว์เซอร์และบนมือถือ<br>
+          <span lang="en">Thai, English and Arabic in one small model, including Thai sentences with English or Arabic words. For CPU, browser and phone.</span></p>
+        <p class="catalog"><span class="catno">RTS-02 <i aria-hidden="true">/</i></span> <span>v0.2 preview <i aria-hidden="true">/</i></span> <span>th · en · ar <i aria-hidden="true">/</i></span> <span>6 voices <i aria-hidden="true">/</i></span> <span>28.8 MB int8 <i aria-hidden="true">/</i></span> <span>Apache-2.0</span></p>
+        <div class="cover-links">
+          <a class="btn line" href="https://huggingface.co/thasaladev/rangsiman-moss-tts"><img src="../assets/img/hf-logo.svg" alt="" width="24" height="22" class="btn-logo">โมเดลบน Hugging Face</a>
+          <a class="btn line" href="#install">ติดตั้ง · Install</a>
+        </div>
+        <p class="cover-note"><b>รุ่นทดลอง</b> ภาษาอังกฤษและวลีอาหรับสั้น ๆ ฟังชัดแล้ว ภาษาไทยยังชัดเพียงบางส่วน รุ่น v0.3 ที่อ่านภาษาไทยจากเสียงอ่านกำลังเทรนอยู่ · <span lang="en"><b>Preview.</b> English and short Arabic phrases are clear; Thai is only partly intelligible. v0.3, which reads Thai from pronunciations, is in training.</span></p>
+      </div>
+
+      <div class="deck" id="listen" aria-labelledby="deck-title">
+        <div class="deck-shell" tabindex="-1">
+          <div class="deck-top">
+            <h2 id="deck-title" class="deck-title">ฟังตัวอย่าง · Listen</h2>
+            <p class="deck-status" id="moss-status" role="status" aria-live="polite">เสียงที่สร้างไว้ล่วงหน้าด้วย v0.2 · Pre-rendered with v0.2 (step 160k). Live in-browser synthesis comes with the JavaScript text frontend.</p>
+          </div>
+          <div class="reels" aria-hidden="true">
+            <svg class="reel" viewBox="0 0 64 64"><use href="#hub"/></svg>
+            <span class="tape"></span>
+            <svg class="reel" viewBox="0 0 64 64"><use href="#hub"/></svg>
+          </div>
+
+          <form class="listen-ui" id="moss-ui">
+            <fieldset class="lang-tabs" id="moss-langs">
+              <legend>ภาษา · Language</legend>
+            </fieldset>
+            <fieldset class="sentences" id="moss-lines">
+              <legend>ประโยค · Sentence</legend>
+            </fieldset>
+            <fieldset class="tracklist">
+              <legend>เลือกเสียง · Voice</legend>
+              <div class="side" id="side-a"><span class="side-name">Side A · หญิง</span></div>
+              <div class="side" id="side-b"><span class="side-name">Side B · ชาย</span></div>
+            </fieldset>
+            <div class="transport">
+              <button class="btn sun big" id="moss-play" type="submit">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path id="moss-play-icon" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+                <span id="moss-play-label">เล่น · Play</span></button>
+              <p class="now" id="moss-now"></p>
+            </div>
+          </form>
+          <audio id="moss-audio" preload="none"></audio>
+        </div>
+        <p class="deck-legal">เสียงทั้ง 6 เป็นเสียงสังเคราะห์ ไม่ได้มาจากบุคคลจริง ห้ามใช้เลียนเสียงบุคคลจริงหรือหลอกลวง · All six voices are synthetic. Do not use the model to impersonate real people or to deceive.</p>
+      </div>
+    </section>
+
+    <section class="panel notes" aria-labelledby="notes-title">
+      <h2 id="notes-title" class="panel-title">บันทึกปก · Liner notes</h2>
+      <div class="notes-cols">
+        <article>
+          <h3>สามภาษาในประโยคเดียว<span lang="en">Three languages, one sentence</span></h3>
+          <p>Thai first, with English and Arabic words read in their own language inside a Thai sentence, for example “วันนี้เราจะพูดถึงคำว่า Tawhid หรือ <span lang="ar">التوحيد</span>”. Numbers, dates and prices are spelled out before speaking.</p>
+        </article>
+        <article>
+          <h3>เรียนจาก MOSS&#8209;TTS<span lang="en">Distilled from MOSS&#8209;TTS</span></h3>
+          <p>A compact non-autoregressive student learns from OpenMOSS's MOSS-TTS v1.5, which speaks 31 languages including Thai. The teacher's speech is checked with speech recognition and only clips that match the text are kept.</p>
+        </article>
+        <article>
+          <h3>เล็กและพกพาได้<span lang="en">Small and portable</span></h3>
+          <p>One ONNX graph for ONNX Runtime on CPU, Web (WASM and WebGPU), Android, iOS and desktop: 28.8 MB with int8 weights, 24.2 MB for the browser, 14× faster than real time on one CPU thread. No voice cloning.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" id="results" aria-labelledby="results-title">
+      <h2 id="results-title" class="panel-title">ผลการวัด · Results</h2>
+      <p class="lead">Character error rate (CER) of Whisper large-v3-turbo on 89 held-out sentences never used in training, each read in one voice. Lower is better.</p>
+      <div class="results-grid">
+        <div>
+          <h3>CER ต่อภาษา · CER by language</h3>
+          <table class="tbl">
+            <thead><tr><th scope="col">Model</th><th scope="col" class="num">ไทย Thai (65)</th><th scope="col" class="num">English (17)</th><th scope="col" class="num">العربية Arabic (7)</th></tr></thead>
+            <tbody>
+              <tr><td>v0.1</td><td class="num">0.40</td><td class="num">0.16</td><td class="num">0.37</td></tr>
+              <tr class="best"><td>v0.2 preview (released)</td><td class="num">0.36</td><td class="num">0.21</td><td class="num">0.45</td></tr>
+              <tr><td>v0.3 at step 165k (in training)</td><td class="num">0.27</td><td class="num">0.18</td><td class="num">0.50</td></tr>
+              <tr><td>Teacher clips kept for training</td><td class="num">≤ 0.12</td><td class="num">≤ 0.06</td><td class="num">≤ 0.12</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>ขนาดและความเร็ว · Size and speed</h3>
+          <table class="tbl">
+            <thead><tr><th scope="col">Build</th><th scope="col">For</th><th scope="col" class="num">Size</th></tr></thead>
+            <tbody>
+              <tr class="best"><td>model.int8.onnx</td><td>CPU, Android, iOS, desktop</td><td class="num">28.8 MB</td></tr>
+              <tr><td>model.w8.onnx</td><td>Browser (WASM)</td><td class="num">24.2 MB</td></tr>
+              <tr><td>model.fp16.onnx</td><td>WebGPU, GPU</td><td class="num">47.3 MB</td></tr>
+              <tr><td>model.onnx</td><td>fp32 reference</td><td class="num">93.7 MB</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">Real-time factor with int8 on an Apple M4 Pro: 0.07 on 1 thread, 0.024 on 4 threads (lower is faster). On an 11-sentence check, int8, w8 and fp16 stay within the noise of fp32.</p>
+        </div>
+      </div>
+      <p class="fine">The Arabic set has only 7 sentences, so its numbers move a lot between checkpoints. Sentence-final particles follow the text, not the voice: write ค่ะ or ครับ yourself. Month names are often misread.</p>
+    </section>
+
+    <section class="panel" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="panel-title">ทำงานอย่างไร · How it was made</h2>
+      <ol class="steps">
+        <li><b>Voices.</b> Six voices were designed from text descriptions with MOSS-VoiceGenerator: rin, mint and kanya (female), kawin, korn and phupha (male). No real person's voice was recorded or cloned.</li>
+        <li><b>Text.</b> Sentences come from Common Voice's CC0 sentence collection, plus number, date and code-switch templates written for this project.</li>
+        <li><b>Teacher.</b> MOSS-TTS-Local-Transformer-v1.5 reads every sentence in the six voices.</li>
+        <li><b>Filter.</b> Whisper transcribes each clip. A clip is kept only if its CER is at most 0.12 for Thai and Arabic, or 0.06 for English. The kept set is 13.05 h: Thai 10.45 h, English 1.34 h, Arabic 1.25 h.</li>
+        <li><b>Student.</b> A VITS-family model with a per-token language embedding and a 6-entry speaker table, 23.3 M parameters at inference. v0.1 trained 100k steps on 5.4 h; v0.2 trained 60k more on 13.05 h.</li>
+        <li><b>Export.</b> One ONNX graph, opset 17, in four builds: fp32, fp16, int8, and w8 (int8 weights, float compute) for the browser.</li>
+        <li><b>Next · v0.3.</b> Thai words go in as pronunciations from a 61,515-word lexicon built with TLTK, and unknown words fall back to letters. At step 165k, early in training, held-out Thai CER is 0.27.</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="install" aria-labelledby="install-title">
+      <h2 id="install-title" class="panel-title">ติดตั้ง · Install</h2>
+      <p class="lead">The text frontend (normalization, Thai word segmentation, numbers and per-token language ids) is in Python for now, in the GitHub repository. A JavaScript port is planned.</p>
+      <div class="code-wrap" style="margin-top: 14px">
+        <button class="copy" type="button" data-copy-target>คัดลอก · Copy</button>
+        <pre class="code" data-panel="py"><code>git clone https://github.com/thasala-dev/rangsiman-moss-tts && cd rangsiman-moss-tts
+pip install onnxruntime numpy soundfile pythainlp
+huggingface-cli download thasaladev/rangsiman-moss-tts --local-dir models/rangsiman-moss-tts
+
+python inference/python/synthesize.py --model-dir models/rangsiman-moss-tts \
+    --text "สวัสดีครับ วันนี้เราจะคุยเรื่อง AI กัน" --speaker kawin --out hello.wav</code></pre>
+      </div>
+      <table class="tbl" style="margin-top: 22px">
+        <thead><tr><th scope="col">ONNX input</th><th scope="col">Shape</th><th scope="col">Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>input_ids</code></td><td>[1, T] int64</td><td>Frontend symbol ids (<code>symbols.json</code>)</td></tr>
+          <tr><td><code>lang_ids</code></td><td>[1, T] int64</td><td>0 = th, 1 = en, 2 = ar, per token</td></tr>
+          <tr><td><code>scales</code></td><td>[2] float32</td><td>(noise_scale, length_scale); default (0.667, 1.0); speed = 1 / length_scale</td></tr>
+          <tr><td><code>speaker_id</code></td><td>[1] int64</td><td>0 rin · 1 mint · 2 kanya · 3 kawin · 4 korn · 5 phupha</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">Output: <code>audio</code> [1, S] float32, 24 kHz mono. For <code>model.w8.onnx</code>, set the session option <code>session.disable_quant_qdq=1</code>.</p>
+    </section>
+
+    <section class="panel small-print" id="license" aria-labelledby="license-title">
+      <h2 id="license-title" class="panel-title">สัญญาอนุญาต · License</h2>
+      <div class="license-cols">
+        <div>
+          <h3>Model weights · Apache-2.0</h3>
+          <p>Commercial use is allowed under Apache-2.0 with the NOTICE file. Every input to the weights we checked is Apache-2.0, MIT or CC0. Remaining risks: the teacher's own training data is outside our control, and a synthetic voice could resemble a real person by chance. This is an engineering check, not legal advice.</p>
+          <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts/blob/main/LICENSE">License</a> · <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts/blob/main/NOTICE">NOTICE</a>
+        </div>
+        <div>
+          <h3>Code · Apache-2.0</h3>
+          <p>The data pipeline, training, export and frontend code are in the GitHub repository, with the full license audit in <code>docs/LICENSE_AUDIT.md</code>.</p>
+          <a class="textlink" href="https://github.com/thasala-dev/rangsiman-moss-tts/blob/main/docs/LICENSE_AUDIT.md">License audit</a>
+        </div>
+      </div>
+      <p class="credits"><b>Credits.</b> Teacher MOSS-TTS-Local-Transformer-v1.5, MOSS-Audio-Tokenizer and MOSS-VoiceGenerator by the OpenMOSS team (Apache-2.0). Sentences from the Mozilla Common Voice sentence collector (CC0-1.0). Clips filtered with OpenAI Whisper large-v3-turbo (MIT), which is not part of the model. Thai segmentation with PyThaiNLP (Apache-2.0).</p>
+      <p class="credits">Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.</p>
+      <ul class="brand-links">
+        <li><a href="https://github.com/thasala-dev/rangsiman-moss-tts" aria-label="Rangsiman MOSS TTS on GitHub" title="GitHub"><img src="../assets/img/github-mark.svg" alt="" width="28" height="28"></a></li>
+        <li><a href="https://huggingface.co/thasaladev/rangsiman-moss-tts" aria-label="Rangsiman MOSS TTS on Hugging Face" title="Hugging Face"><img src="../assets/img/hf-logo.svg" alt="" width="30" height="28"></a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hub" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>
+    <g stroke="#F26A1B" stroke-width="2.6" stroke-linecap="round"><line x1="32" y1="13.5" x2="32" y2="7"/><line x1="50.5" y1="32" x2="55" y2="32"/><line x1="32" y1="50.5" x2="32" y2="57"/><line x1="13.5" y1="32" x2="9" y2="32"/><line x1="45.1" y1="18.9" x2="49.3" y2="14.7"/><line x1="45.1" y1="45.1" x2="48" y2="48"/><line x1="18.9" y1="45.1" x2="15.4" y2="48.6"/><line x1="18.9" y1="18.9" x2="16.1" y2="16.1"/></g>
+    <circle cx="32" cy="32" r="15.5" fill="#F26A1B"/>
+    <circle cx="32" cy="32" r="8.2" fill="#FFFDF8"/>
+    <g fill="#F26A1B"><rect x="35.5" y="30.9" width="2.2" height="2.2" rx=".5"/><rect x="32.6" y="35.9" width="2.2" height="2.2" rx=".5"/><rect x="26.8" y="35.9" width="2.2" height="2.2" rx=".5"/><rect x="26.3" y="30.9" width="2.2" height="2.2" rx=".5"/><rect x="29.2" y="25.9" width="2.2" height="2.2" rx=".5"/><rect x="35" y="25.9" width="2.2" height="2.2" rx=".5"/></g>
+    <circle cx="32" cy="32" r="2.2" fill="#1A1410"/>
+  </symbol>
+</svg>
+
+<script src="../assets/js/family.js?v=1"></script>
+<script src="../assets/js/moss.js?v=1"></script>
+</body>
+</html>

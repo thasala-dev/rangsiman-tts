@@ -1,5 +1,6 @@
 // Rangsiman TTS project page. Data comes from assets/data/site.json (written by tools/build_site.py).
 (() => {
+  const SITE = new URL('../../', document.currentScript.src);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -25,7 +26,7 @@
     setTimeout(() => (copy.textContent = label), 1400);
   });
 
-  fetch('assets/data/site.json').then(r => r.json()).then(render).catch(() => {
+  fetch(new URL('assets/data/site.json', SITE)).then(r => r.json()).then(render).catch(() => {
     $('#bars').insertAdjacentHTML('beforeend', '<li class="msg">โหลดผลไม่ได้ · Could not load results. <a href="https://huggingface.co/thasaladev/rangsiman-tts">See the model card</a>.</li>');
   });
 

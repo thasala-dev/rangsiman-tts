@@ -1,4 +1,6 @@
 // In-browser demo UI for Rangsiman TTS. The work happens in demo/worker.js.
+// Paths resolve from the site root (two levels above this script), so the page can live in any folder.
+const SITE = new URL("../../", document.currentScript.src);
 (() => {
   const $ = (id) => document.getElementById(id);
   if (!$("demo-ui")) return;
@@ -107,7 +109,7 @@
     $("demo-status").classList.remove("err");
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker("demo/worker.js?v=6", { type: "module" });
+    worker = new Worker(new URL("demo/worker.js?v=6", SITE), { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") {
         stage = d.key;
@@ -187,7 +189,7 @@
       try {
         sessionStorage.setItem("coi-tried", "1");
         localStorage.setItem("rangsiman-demo", "1");
-        await navigator.serviceWorker.register("coi-sw.js");
+        await navigator.serviceWorker.register(new URL("coi-sw.js", SITE));
         await navigator.serviceWorker.ready;
         location.reload();
         return;

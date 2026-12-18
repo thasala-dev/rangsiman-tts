@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangsiman TTS · Thai text-to-speech that runs on your device</title>
-<meta name="description" content="Rangsiman TTS แปลงข้อความภาษาไทยเป็นเสียงพูด 12 เสียง รันบนเครื่องด้วย CPU ขนาดราว 100 MB ลองฟังได้ในเบราว์เซอร์ · Thai text-to-speech fine-tuned from Supertonic-3: Thai phonemes with tones, 12 voices, ~100 MB int8 ONNX, faster than real time on CPU.">
+<title>Rangsiman TTS · Thai text-to-speech models that run on your device</title>
+<meta name="description" content="Rangsiman TTS คือชุดโมเดลแปลงข้อความภาษาไทยเป็นเสียงพูดที่รันบนเครื่อง ทั้ง CPU เบราว์เซอร์ และมือถือ · A family of on-device Thai text-to-speech models: RTS-01 Rangsiman TTS v1.1 and RTS-02 Rangsiman MOSS TTS (Thai, English, Arabic).">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F26A1B">
@@ -18,53 +18,44 @@
 <meta property="og:locale" content="th_TH">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/">
-<meta property="og:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta property="og:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta property="og:title" content="Rangsiman TTS · โมเดลเสียงพูดภาษาไทย รันบนเครื่องคุณ">
+<meta property="og:description" content="A family of on-device Thai text-to-speech models. Compare them, listen, and pick one.">
 <meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta name="twitter:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta name="twitter:title" content="Rangsiman TTS · โมเดลเสียงพูดภาษาไทย รันบนเครื่องคุณ">
+<meta name="twitter:description" content="A family of on-device Thai text-to-speech models. Compare them, listen, and pick one.">
 <meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "Rangsiman TTS",
-      "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 12 voices; the int8 ONNX model is about 100 MB and runs on CPU.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Windows, macOS, Linux, Web browser",
-      "inLanguage": ["th", "en"],
-      "url": "https://thasala-dev.github.io/rangsiman-tts/",
-      "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-tts",
-      "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png",
-      "isAccessibleForFree": true,
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "license": "https://huggingface.co/thasaladev/rangsiman-tts/blob/main/LICENSE"
-    },
-    {
-      "@type": "SoftwareSourceCode",
-      "name": "Rangsiman TTS code",
-      "codeRepository": "https://github.com/thasala-dev/rangsiman-tts",
-      "programmingLanguage": ["Python", "JavaScript"],
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
-    }
+  "@type": "ItemList",
+  "name": "Rangsiman TTS models",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "url": "https://thasala-dev.github.io/rangsiman-tts/tts/", "name": "Rangsiman TTS v1.1 (RTS-01)"},
+    {"@type": "ListItem", "position": 2, "url": "https://thasala-dev.github.io/rangsiman-tts/moss/", "name": "Rangsiman MOSS TTS v0.2 preview (RTS-02)"}
   ]
 }
+</script>
+<script>
+  // old single-page links (#demo, #install, #moss ...) now live on the model pages
+  (function () {
+    var h = location.hash.slice(1);
+    if (h === "moss") location.replace("moss/");
+    else if (["top", "demo", "deck", "results", "how", "install", "license"].indexOf(h) >= 0) location.replace("tts/#" + h);
+  })();
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=8">
+<link rel="stylesheet" href="assets/css/styles.css?v=9">
 </head>
-<body>
-<a class="skip" href="#deck">ข้ามไปที่เดโม · Skip to demo</a>
+<body class="home">
+<a class="skip" href="#shelf">ข้ามไปที่รายการโมเดล · Skip to the models</a>
 
 <div class="jcard">
   <header class="spine">
@@ -76,15 +67,12 @@
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <nav class="spine-nav" id="spine-nav" aria-label="Sections">
-      <a href="#demo">เดโม · Demo</a>
-      <a href="#results">ผลวัด · Results</a>
-      <a href="#how">วิธีทำ · How</a>
-      <a href="#install">ติดตั้ง · Install</a>
-      <a href="#moss">MOSS TTS</a>
-      <a href="#license">สัญญาอนุญาต · License</a>
+      <a href="#shelf">โมเดล · Models</a>
+      <a href="#choose">เลือกรุ่น · Compare</a>
+      <a href="#label">เกี่ยวกับ · About</a>
       <span class="spine-sep" aria-hidden="true"></span>
-      <a class="ext" href="https://huggingface.co/thasaladev/rangsiman-tts">Hugging Face</a>
-      <a class="ext" href="https://github.com/thasala-dev/rangsiman-tts">GitHub</a>
+      <a class="ext" href="https://huggingface.co/thasaladev">Hugging Face</a>
+      <a class="ext" href="https://github.com/thasala-dev">GitHub</a>
     </nav>
   </header>
 
@@ -92,213 +80,116 @@
     <section class="cover" id="top" aria-labelledby="title">
       <div class="cover-copy">
         <h1 id="title" lang="en">Rangsiman <span>TTS</span></h1>
-        <p class="hook">เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องของคุณ ไม่ต้องใช้ GPU<br>
-          <span lang="en">Thai text-to-speech that runs on your own device. 12 voices, about 100 MB, CPU only.</span></p>
-        <p class="catalog"><span>G2P + วรรณยุกต์ <i aria-hidden="true">/</i></span> <span>12 voices <i aria-hidden="true">/</i></span> <span>~100 MB int8 <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>+ 31 languages of Supertonic&#8209;3 <i aria-hidden="true">/</i></span> <span>Non-commercial</span></p>
-        <div class="cover-links">
-          <a class="btn line" href="https://huggingface.co/thasaladev/rangsiman-tts"><img src="assets/img/hf-logo.svg" alt="" width="24" height="22" class="btn-logo">โมเดลบน Hugging Face</a>
-          <a class="btn line" href="#install">ติดตั้ง · Install</a>
-        </div>
+        <p class="hook">ชุดโมเดลแปลงข้อความภาษาไทยเป็นเสียงพูด ที่รันบนเครื่องของคุณเอง<br>
+          <span lang="en">A family of Thai text-to-speech models that run on your own device: CPU, browser and phone, with no cloud API.</span></p>
+        <p class="catalog"><span>2 รุ่น · 2 models <i aria-hidden="true">/</i></span> <span>ภาษาไทยก่อน · Thai first <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>Open weights</span></p>
       </div>
 
-      <div class="deck" id="demo" aria-labelledby="deck-title">
-        <div class="deck-shell" id="deck" tabindex="-1">
-          <div class="deck-top">
-            <h2 id="deck-title" class="deck-title">ลองฟัง · Try it</h2>
-            <p class="deck-status" id="demo-status" role="status" aria-live="polite">รันในเบราว์เซอร์ของคุณ ไม่ส่งข้อความออกไป · Runs in your browser; no text leaves it.</p>
-          </div>
-          <div class="reels" aria-hidden="true">
-            <svg class="reel" viewBox="0 0 64 64"><use href="#hub"/></svg>
-            <span class="tape"></span>
-            <svg class="reel" viewBox="0 0 64 64"><use href="#hub"/></svg>
-          </div>
-
-          <form class="deck-ui" id="demo-ui">
-            <label class="label-card" for="demo-text">
-              <span class="label-head">ข้อความ · Text <span class="count" id="demo-count">0/400</span></span>
-              <textarea id="demo-text" maxlength="400" rows="3">สวัสดีครับ ยินดีต้อนรับ นี่คือระบบแปลงข้อความเป็นเสียงพูดภาษาไทย</textarea>
-            </label>
-            <div class="examples" id="demo-examples" aria-label="ตัวอย่างข้อความ · Example sentences"></div>
-
-            <fieldset class="tracklist">
-              <legend>เลือกเสียง · Voice</legend>
-              <div class="side" id="side-a"><span class="side-name">Side A · หญิง</span></div>
-              <div class="side" id="side-b"><span class="side-name">Side B · ชาย</span></div>
-            </fieldset>
-
-            <div class="knobs">
-              <label>ความเร็ว · Speed <output id="demo-speed-v">1.00</output>
-                <input type="range" id="demo-speed" min="0.8" max="1.3" step="0.05" value="1"></label>
-              <label>คุณภาพ · Steps <output id="demo-steps-v">8</output>
-                <input type="range" id="demo-steps" min="4" max="16" step="1" value="8"></label>
-            </div>
-
-            <div class="transport">
-              <button class="btn sun big" id="demo-load" type="button">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                โหลดเดโม · Load demo <span class="dim">~120 MB</span></button>
-              <button class="btn sun big" id="demo-speak" type="submit" hidden>
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-                <span id="demo-speak-label">พูด · Speak</span></button>
-              <span class="kbd-hint" id="demo-hint">ดาวน์โหลดครั้งเดียวแล้วเก็บไว้ในเครื่อง แนะนำ Wi-Fi · Downloaded once, then cached. Wi-Fi recommended.</span>
-              <div class="deck-progress" id="demo-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="ความคืบหน้าการโหลด · Loading progress" hidden>
-                <div class="meter"><span id="demo-bar"></span></div>
-              </div>
-            </div>
-            <p class="deck-info" id="demo-info"></p>
-            <ol class="session" id="demo-session" aria-label="เสียงที่สร้างแล้ว · Your clips"></ol>
-          </form>
+      <div class="shelf-wrap" id="shelf" aria-labelledby="shelf-title">
+        <h2 id="shelf-title" class="shelf-title">โมเดลทั้งหมด · All models</h2>
+        <ol class="shelf">
+<!-- shelf -->
+      <li class="release" style="--tape-ink: #F26A1B; --tape-on-ink: #1A1410">
+        <a class="tape-band" href="tts/" aria-label="RTS-01: Rangsiman TTS v1.1">
+          <span class="tape-catno">RTS-01</span>
+        </a>
+        <div class="tape-title">
+          <h3><a href="tts/">Rangsiman TTS</a> <span class="tape-version">v1.1</span></h3>
+          <p class="tape-status is-released">เผยแพร่แล้ว · Released</p>
+          <p class="tape-summary">เสียงไทยชัดที่สุดของค่าย อ่านภาษาไทยจากหน่วยเสียงและวรรณยุกต์ ลองสดในเบราว์เซอร์ได้<span lang="en">The clearest Thai in the family. Reads Thai as phonemes with tones. Try it live in your browser.</span></p>
         </div>
-        <p class="deck-legal">ใช้เพื่อการวิจัยและไม่ใช่เชิงพาณิชย์ ห้ามใช้เลียนเสียงบุคคลจริงหรือหลอกลวง · Non-commercial use only; do not use it to impersonate real people.</p>
+        <dl class="tape-specs">
+          <div><dt>ภาษา · Languages</dt><dd>ไทย<span class="en" lang="en">Thai (+ Supertonic-3 languages)</span></dd></div>
+          <div><dt>เสียง · Voices</dt><dd class="num">12</dd></div>
+          <div><dt>ขนาด · Size</dt><dd class="num">102 MB<span class="en">int8</span></dd></div>
+          <div><dt>Thai CER</dt><dd class="num">0.078<span class="en">Whisper-medium, 20 Thai test sentences</span></dd></div>
+          <div><dt>สัญญาอนุญาต · License</dt><dd>OpenRAIL-M<span class="en">เชิงพาณิชย์ · Commercial: No (non-commercial)</span></dd></div>
+        </dl>
+        <div class="tape-actions">
+          
+          <a class="btn ink" href="tts/">เปิด · Open <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn line" href="tts/#demo">ลองเดโมสด · Live demo</a>
+        </div>
+      </li>
+      <li class="release" style="--tape-ink: #2E6B46; --tape-on-ink: #FFFDF8">
+        <a class="tape-band" href="moss/" aria-label="RTS-02: Rangsiman MOSS TTS v0.2 preview">
+          <span class="tape-catno">RTS-02</span>
+        </a>
+        <div class="tape-title">
+          <h3><a href="moss/">Rangsiman MOSS TTS</a> <span class="tape-version">v0.2 preview</span></h3>
+          <p class="tape-status is-preview">รุ่นทดลอง · Preview</p>
+          <p class="tape-summary">ไทย อังกฤษ และอาหรับในโมเดลเดียว ไฟล์เล็กสำหรับเว็บและมือถือ ใช้เชิงพาณิชย์ได้ ภาษาไทยยังไม่ชัดเท่า RTS-01<span lang="en">Thai, English and Arabic in one small model for web and mobile, under Apache-2.0. Thai is not yet as clear as RTS-01; v0.3 is in training.</span></p>
+        </div>
+        <dl class="tape-specs">
+          <div><dt>ภาษา · Languages</dt><dd>ไทย อังกฤษ อาหรับ<span class="en" lang="en">th, en, ar</span></dd></div>
+          <div><dt>เสียง · Voices</dt><dd class="num">6</dd></div>
+          <div><dt>ขนาด · Size</dt><dd class="num">28.8 MB<span class="en">int8 · 24.2 MB for the browser</span></dd></div>
+          <div><dt>Thai CER</dt><dd class="num">0.36<span class="en">Whisper large-v3-turbo, 65 held-out Thai sentences</span></dd></div>
+          <div><dt>สัญญาอนุญาต · License</dt><dd>Apache-2.0<span class="en">เชิงพาณิชย์ · Commercial: Yes</span></dd></div>
+        </dl>
+        <div class="tape-actions">
+          <button class="tape-play" type="button" data-src="moss/samples/v0.2/kawin_mix_01.m4a" aria-label="เล่นตัวอย่างเสียง RTS-02 · Play a Rangsiman MOSS TTS sample: วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد กันนะ"><svg class="tape-reel" viewBox="0 0 64 64" aria-hidden="true"><use href="#hub"/></svg><svg class="tape-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
+          <a class="btn ink" href="moss/">เปิด · Open <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn line" href="moss/#listen">ฟังตัวอย่าง · Listen</a>
+        </div>
+      </li>
+<!-- /shelf -->
+        </ol>
+        <audio id="tape-audio" preload="none"></audio>
       </div>
     </section>
 
-    <section class="panel notes" aria-labelledby="notes-title">
-      <h2 id="notes-title" class="panel-title">บันทึกปก · Liner notes</h2>
+    <section class="panel" id="choose" aria-labelledby="choose-title">
+      <h2 id="choose-title" class="panel-title">เลือกรุ่นไหนดี · Which one?</h2>
+      <p class="lead">ทั้งสองรุ่นรันบน ONNX Runtime ได้ทั้ง CPU เบราว์เซอร์ และมือถือ ต่างกันที่ภาษา สัญญาอนุญาต ขนาด และความชัดของภาษาไทย<br>
+        <span lang="en">Both run on ONNX Runtime on CPU, in the browser and on phones. They differ in languages, license, size and how clear their Thai is.</span></p>
+      <div class="compare-wrap">
+<!-- compare -->
+        <table class="tbl compare" style="--n: 2">
+          <thead><tr><td></td><th scope="col" style="--tape-ink: #F26A1B"><a href="tts/"><span class="catno">RTS-01</span> Rangsiman TTS</a></th><th scope="col" style="--tape-ink: #2E6B46"><a href="moss/"><span class="catno">RTS-02</span> Rangsiman MOSS TTS</a></th></tr></thead>
+          <tbody>
+          <tr><th scope="row">สถานะ<span class="en" lang="en">Status</span></th><td>เผยแพร่แล้ว<span class="en" lang="en">Released</span></td><td>รุ่นทดลอง<span class="en" lang="en">Preview</span></td></tr>
+          <tr><th scope="row">ภาษา<span class="en" lang="en">Languages</span></th><td>ไทย<span class="en" lang="en">Thai (+ Supertonic-3 languages)</span></td><td>ไทย อังกฤษ อาหรับ<span class="en" lang="en">th, en, ar</span></td></tr>
+          <tr><th scope="row">เสียง<span class="en" lang="en">Voices</span></th><td>12</td><td>6</td></tr>
+          <tr><th scope="row">ขนาด<span class="en" lang="en">Size</span></th><td>102 MB<span class="en" lang="en">int8</span></td><td>28.8 MB<span class="en" lang="en">int8 · 24.2 MB for the browser</span></td></tr>
+          <tr><th scope="row">Thai CER</th><td>0.078<span class="en" lang="en">Whisper-medium, 20 Thai test sentences</span></td><td>0.36<span class="en" lang="en">Whisper large-v3-turbo, 65 held-out Thai sentences</span></td></tr>
+          <tr><th scope="row">สัญญาอนุญาต<span class="en" lang="en">License</span></th><td>OpenRAIL-M</td><td>Apache-2.0</td></tr>
+          <tr><th scope="row">ใช้เชิงพาณิชย์<span class="en" lang="en">Commercial use</span></th><td>ไม่ได้<span class="en" lang="en">No (non-commercial)</span></td><td>ได้<span class="en" lang="en">Yes</span></td></tr>
+          <tr><th scope="row">ที่มา<span class="en" lang="en">Built from</span></th><td>Supertonic-3 (Supertone), fine-tuned</td><td>Distilled from MOSS-TTS v1.5 (OpenMOSS)</td></tr>
+          <tr><th scope="row">เลือกรุ่นนี้ถ้า<span class="en" lang="en">Pick it if</span></th><td>ต้องการภาษาไทยที่ชัดที่สุดตอนนี้ และใช้งานแบบไม่เชิงพาณิชย์<span class="en" lang="en">You need the clearest Thai today, for non-commercial use.</span></td><td>ต้องใช้เชิงพาณิชย์ ต้องการไทยปนอังกฤษหรืออาหรับ หรือต้องการไฟล์เล็ก<span class="en" lang="en">You need commercial use, Thai mixed with English or Arabic, or a small download.</span></td></tr>
+          </tbody>
+        </table>
+<!-- /compare -->
+      </div>
+      <p class="fine">ค่า CER ของแต่ละรุ่นวัดด้วยวิธีและชุดประโยคต่างกัน จึงเทียบกันตรง ๆ ไม่ได้ ดูรายละเอียดในหน้าของแต่ละรุ่น · Each model's CER was measured with a different recognizer and sentence set, so the numbers are not directly comparable. Lower is clearer; see each model's page for the method.</p>
+    </section>
+
+    <section class="panel" id="label" aria-labelledby="label-title">
+      <h2 id="label-title" class="panel-title">เกี่ยวกับ Rangsiman · About</h2>
       <div class="notes-cols">
         <article>
-          <h3>อ่านภาษาไทยจากหน่วยเสียง<span lang="en">Reads Thai as phonemes</span></h3>
-          <p>The model was fine-tuned on Thai. A bundled G2P turns Thai text into 50 phoneme and tone units, which the model reads directly. The text encoder, duration predictor and the attention layers of the generator were trained on them.</p>
+          <h3>รังสิมันต์ แปลว่าแสงตะวัน<span lang="en">Rangsiman means rays of light</span></h3>
+          <p>Every model in the family speaks Thai first, is small enough for a laptop CPU, a browser tab or a phone, and ships as ONNX with open weights. Each release gets a catalog number, like a tape on a label's shelf.</p>
         </article>
         <article>
-          <h3>เสียงเดิมของ Supertonic&#8209;3<span lang="en">Its voices, kept</span></h3>
-          <p>Thai is spoken in 10 named voices built on Supertonic&#8209;3's presets, plus two younger voices made from fah and tawan (ฟ้าใส, ตะวันน้อย). During training the model rehearsed on latents the original Supertonic&#8209;3 generated with those voices, which kept them intact.</p>
+          <h3>ตัวเลขที่วัดจริง<span lang="en">Measured, not promised</span></h3>
+          <p>Intelligibility is reported as Whisper character error rate, with the recognizer and the sentence set named next to the number. Sizes are the real file sizes. Limits sit next to the claims.</p>
         </article>
         <article>
-          <h3>เล็กและเร็ว<span lang="en">Small and fast</span></h3>
-          <p>The same ONNX graph and runtime as Supertonic&#8209;3. With int8 weights the whole model is about 100 MB and runs faster than real time on a laptop CPU.</p>
+          <h3>สัญญาอนุญาตแยกตามรุ่น<span lang="en">Each model has its own license</span></h3>
+          <p>RTS-01 inherits OpenRAIL-M and non-commercial training data, so it is non-commercial. RTS-02 is Apache-2.0. All voices are presets; no model clones a real person's voice. Do not use them to impersonate anyone.</p>
         </article>
       </div>
     </section>
 
-    <section class="panel" id="results" aria-labelledby="results-title">
-      <h2 id="results-title" class="panel-title">ผลการวัด · Results</h2>
-      <p class="lead">Intelligibility is the character error rate (CER) of Whisper-medium with Thai forced, on 20 Thai test sentences, int8 model at speed 1.0. Lower is better.</p>
-      <div class="results-grid">
-        <div class="results-tracks">
-          <h3>CER ต่อเสียง · CER by voice</h3>
-          <ol class="cer-list" id="bars"></ol>
-        </div>
-        <div class="results-tables">
-          <h3>เทียบโมเดล · Thai CER comparison</h3>
-          <table class="tbl" id="progress">
-            <thead><tr><th scope="col">Model</th><th scope="col" class="num">Mean CER</th></tr></thead><tbody></tbody>
-          </table>
-          <h3>ขนาดและความเร็ว · Size and speed</h3>
-          <table class="tbl" id="size">
-            <thead><tr><th scope="col">Build</th><th scope="col" class="num">Size</th><th scope="col" class="num">Time / sentence (CPU)</th></tr></thead><tbody></tbody>
-          </table>
-        </div>
-      </div>
-      <p class="fine">Tones have not yet been rated by native listeners. CER measures intelligibility, not naturalness.</p>
-    </section>
-
-    <section class="panel" id="how" aria-labelledby="how-title">
-      <h2 id="how-title" class="panel-title">ทำงานอย่างไร · How it was made</h2>
-      <ol class="steps">
-        <li><b>Convert.</b> Supertonic-3's ONNX graphs are converted to trainable PyTorch, and the original tensor names are recovered by content hash.</li>
-        <li><b>Encode.</b> Thai speech is encoded into the 144-channel latent space that Supertonic-3's vocoder consumes, using the community speech encoder. The vocoder stays frozen.</li>
-        <li><b>Stage A.</b> Learn Thai character embeddings, which were untrained in the original.</li>
-        <li><b>Stage B.</b> Unfreeze the text encoder, the duration predictor, and attention and norms in the vector field (14.8M params). Train on TSync2.</li>
-        <li><b>Stage C.</b> Train on mixed data: TSync2, Porjai (21.7 h, many speakers), and rehearsal latents from the original model's 10 voices.</li>
-        <li><b>Stage D · G2P.</b> Thai text goes through FastThaiG2P (PyThaiTTS) and becomes 50 phoneme and tone units, each mapped to an unused symbol in Supertonic-3's character table. Tone accuracy rose from 0.38 to 0.57 compared with letter input.</li>
-        <li><b>Stage F · v1.1.</b> Add Common Voice 17.0 Thai (28,422 clips, about 26 h, many speakers) and train 6,000 more steps on Porjai + Common Voice, TSync2 and rehearsal latents.</li>
-        <li><b>Younger voices.</b> With the network frozen, learn a style from fah's and tawan's own speech shifted up 3 semitones (pitch and formants), then mix it with the original style to keep it clear: ฟ้าใส fahsai and ตะวันน้อย tawannoi. No other person's voice is used.</li>
-        <li><b>Export.</b> Trained weights are written back into the original ONNX files, so the graph and I/O are unchanged. Weights are then compressed to int8.</li>
-      </ol>
-    </section>
-
-    <section class="panel" id="install" aria-labelledby="install-title">
-      <h2 id="install-title" class="panel-title">ติดตั้ง · Install</h2>
-      <div class="tabs" role="tablist" aria-label="Install examples">
-        <button role="tab" aria-selected="true" class="on" data-tab="py">Python</button><button role="tab" aria-selected="false" data-tab="norm">G2P</button><button role="tab" aria-selected="false" data-tab="local">Local folder</button>
-      </div>
-      <div class="code-wrap">
-        <button class="copy" type="button" data-copy-target>คัดลอก · Copy</button>
-        <pre class="code" data-panel="py"><code>pip install supertonic huggingface_hub pythainlp pythaitts
-
-import sys
-from huggingface_hub import snapshot_download
-
-model_dir = snapshot_download("thasaladev/rangsiman-tts")
-sys.path.insert(0, model_dir)            # Thai front-end ships with the model
-from rangsiman_tts import RangsimanTTS   # supertonic.TTS + lang="th"
-
-tts = RangsimanTTS(model_dir=model_dir)
-wav, dur = tts.synthesize("สวัสดีครับ วันนี้อากาศดีมาก",
-                          voice_style=tts.get_voice_style("fah"), lang="th")
-tts.save_audio(wav, "hello.wav")</code></pre>
-        <pre class="code" data-panel="norm" hidden><code># thai_to_phonemes(): numbers/abbreviations -> Thai words -> IPA (FastThaiG2P) -> model symbols
-from rangsiman_g2p import thai_to_phonemes, phonemes_to_ipa
-p = thai_to_phonemes("ราคา 1,250 บาท")
-print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
-# RangsimanTTS(lang="th") does this for you. With plain supertonic.TTS use:
-# tts.synthesize(thai_to_phonemes(text), voice_style=..., lang="na", speed=1.0)</code></pre>
-        <pre class="code" data-panel="local" hidden><code>tts = TTS(model_dir="path/to/rangsiman-tts", auto_download=False)
-# voices: mali fah dao pim nam fahsai (F) · tawan khun krit nont chai tawannoi (M)
-# also by Thai name ("มะลิ") or Supertonic-3 ID ("F1"); TH1 (TSync2), TH2 (Porjai)
-# Thai: RangsimanTTS(...).synthesize(text, ..., lang="th")  (G2P + speed 1.0 built in)
-# other languages keep their Supertonic-3 codes (en, ko, vi, ...)</code></pre>
-      </div>
-    </section>
-
-    <section class="panel moss" id="moss" aria-labelledby="moss-title">
-      <h2 id="moss-title" class="panel-title">หน้า B · Side B<span class="moss-sub" lang="en">Rangsiman MOSS TTS</span></h2>
-      <p class="moss-status"><span class="pill-b">รุ่นทดลอง · v0.2 preview</span> ดาวน์โหลดได้ที่ <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> <span lang="en">English and short Arabic phrases are clear; Thai is still only partly intelligible. v0.3, which reads Thai from pronunciations, is in training.</span></p>
-      <p class="lead">โมเดลพี่น้องตัวใหม่ พูดภาษาไทย อังกฤษ และอาหรับในโมเดลเดียว เล็กพอจะรันในเบราว์เซอร์และบนมือถือ<br>
-        <span lang="en">A new sister model: Thai, English and Arabic in one small model, built to run in the browser, on phones and on CPU.</span></p>
-      <div class="notes-cols">
-        <article>
-          <h3>สามภาษาในประโยคเดียว<span lang="en">Three languages, one sentence</span></h3>
-          <p>Thai first, with English and Arabic words read in their own language inside a Thai sentence, for example “วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد”. Numbers, dates and prices are spelled out before speaking.</p>
-        </article>
-        <article>
-          <h3>เรียนจาก MOSS&#8209;TTS<span lang="en">Distilled from MOSS&#8209;TTS</span></h3>
-          <p>A compact non-autoregressive student learns from OpenMOSS's MOSS-TTS v1.5, which speaks 31 languages including Thai. The teacher's speech is checked with speech recognition and only clips that match the text are kept.</p>
-        </article>
-        <article>
-          <h3>เล็กและพกพาได้<span lang="en">Small and portable</span></h3>
-          <p>One ONNX graph for ONNX Runtime on CPU, Web (WASM and WebGPU), Android, iOS and desktop. The v0.2 build is 28.8 MB with int8 weights (24.2 MB for the browser) and runs 14× faster than real time on one CPU thread. No voice cloning.</p>
-        </article>
-      </div>
-      <h3 class="moss-h3">เสียง · Voices</h3>
-      <table class="tbl moss-voices">
-        <thead><tr><th scope="col">ID</th><th scope="col">Voice</th><th scope="col">Style</th></tr></thead>
-        <tbody>
-          <tr><td class="num">0</td><td>rin ริน</td><td>Female, soft and calm</td></tr>
-          <tr><td class="num">1</td><td>mint มินต์</td><td>Female, bright presenter</td></tr>
-          <tr><td class="num">2</td><td>kanya กัญญา</td><td>Female, mature and warm</td></tr>
-          <tr><td class="num">3</td><td>kawin กวิน</td><td>Male, warm</td></tr>
-          <tr><td class="num">4</td><td>korn กร</td><td>Male, young and upbeat</td></tr>
-          <tr><td class="num">5</td><td>phupha ภูผา</td><td>Male, deep newsreader</td></tr>
-        </tbody>
-      </table>
-      <p class="fine">All six voices are synthetic. They were designed from text descriptions with MOSS-VoiceGenerator, so no real person's voice is used. Model and code are Apache-2.0; every model and dataset in the training chain was checked and is Apache-2.0, MIT or CC0. Model, samples and evaluation: <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> · code: <a class="textlink" href="https://github.com/thasala-dev/rangsiman-moss-tts">GitHub</a> (Apache-2.0). Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.</p>
-    </section>
-
-    <section class="panel small-print" id="license" aria-labelledby="license-title">
-      <h2 id="license-title" class="panel-title">สัญญาอนุญาต · License</h2>
-      <div class="license-cols">
-        <div>
-          <h3>Model weights · BigScience OpenRAIL-M</h3>
-          <p>The weights are a derivative of Supertone/supertonic-3, so the original license and its use restrictions apply. Because TSync2 data is non-commercial, the model is released for <b>non-commercial use only</b>.</p>
-          <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-tts/blob/main/LICENSE">License text</a>
-        </div>
-        <div>
-          <h3>Code · CC0 1.0</h3>
-          <p>The training, export and frontend code in the GitHub repository is dedicated to the public domain.</p>
-          <a class="textlink" href="https://github.com/thasala-dev/rangsiman-tts/blob/main/LICENSE-CODE.md">Details</a>
-        </div>
-      </div>
-      <p class="credits"><b>Data credits.</b> TSync2 corpus © NECTEC (CC BY-NC-SA 3.0). Porjai Thai voice dataset (central) © CMKL University (CC BY-SA 4.0). Common Voice 17.0 Thai, Mozilla Foundation (CC0 1.0). Base model: Supertonic-3 by Supertone Inc. (OpenRAIL-M). G2P: FastThaiG2P from <a href="https://github.com/PyThaiNLP/pythaitts">PyThaiTTS</a> (Apache-2.0).</p>
-      <p class="credits">Rangsiman TTS is a community project, not affiliated with or endorsed by Supertone Inc.</p>
+    <section class="panel small-print" aria-labelledby="credits-title">
+      <h2 id="credits-title" class="panel-title">ข้อมูลเพิ่มเติม · Small print</h2>
+      <p class="credits">Rangsiman TTS is a community project by thasala-dev. RTS-01 is fine-tuned from Supertonic-3 by Supertone Inc.; RTS-02 is distilled from MOSS-TTS v1.5 by the OpenMOSS team. Neither is affiliated with or endorsed by Supertone or OpenMOSS. Licenses and data credits are on each model's page.</p>
       <ul class="brand-links">
-        <li><a href="https://github.com/thasala-dev/rangsiman-tts" aria-label="Rangsiman TTS on GitHub" title="GitHub"><img src="assets/img/github-mark.svg" alt="" width="28" height="28"></a></li>
-        <li><a href="https://huggingface.co/thasaladev/rangsiman-tts" aria-label="Rangsiman TTS on Hugging Face" title="Hugging Face"><img src="assets/img/hf-logo.svg" alt="" width="30" height="28"></a></li>
-        <li><a href="https://huggingface.co/Supertone/supertonic-3" aria-label="Supertonic-3, the base model by Supertone" title="Supertonic-3 (Supertone)"><img src="assets/img/supertone.webp" alt="" width="28" height="28" class="round"></a></li>
+        <li><a href="https://github.com/thasala-dev" aria-label="thasala-dev on GitHub" title="GitHub"><img src="assets/img/github-mark.svg" alt="" width="28" height="28"></a></li>
+        <li><a href="https://huggingface.co/thasaladev" aria-label="thasaladev on Hugging Face" title="Hugging Face"><img src="assets/img/hf-logo.svg" alt="" width="30" height="28"></a></li>
       </ul>
       <!-- Histats.com  (div with counter) --><div id="histats_counter"></div>
-      <!-- Histats.com  START  (aync)-->
       <script type="text/javascript">var _Hasync= _Hasync|| [];
       _Hasync.push(['Histats.start', '1,5068348,4,137,112,33,00011111']);
       _Hasync.push(['Histats.fasi', '1']);
@@ -308,8 +199,6 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
       hs.src = ('//s10.histats.com/js15_as.js');
       (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
       })();</script>
-      <noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5068348&101" alt="free web tracker" border="0"></a></noscript>
-      <!-- Histats.com  END  -->
     </section>
   </main>
 </div>
@@ -325,7 +214,6 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
   </symbol>
 </svg>
 
-<script src="assets/js/main.js?v=8"></script>
-<script src="assets/js/demo.js?v=13"></script>
+<script src="assets/js/family.js?v=1"></script>
 </body>
 </html>
