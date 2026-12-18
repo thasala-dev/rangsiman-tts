@@ -81,6 +81,20 @@ def compare(models: list[dict]) -> str:
             + "\n".join(body) + "\n          </tbody>\n        </table>")
 
 
+def mini(m: dict) -> str:
+    langs = m["languages"].split(" · ")[-1]
+    return f'''          <li><a class="mini" href="{e(m["page"])}" style="--tape-ink: {e(m["ink"])}; --tape-on-ink: {e(m["ink_text"])}">
+            <span class="mini-band">{e(m["catno"])}</span>
+            <span class="mini-body">
+              <span class="mini-name">{e(m["name"])} <span class="tape-version">{e(m["version"])}</span></span>
+              <span class="mini-status is-{e(m["status"])}">{e(m["status_label"])}</span>
+              <span class="mini-langs">{e(langs)}</span>
+              <span class="mini-specs"><span>{e(m["voices"])} voices</span><span>{e(m["size"])}</span><span>{e(m["license"])}</span></span>
+            </span>
+            <svg class="mini-go" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a></li>'''
+
+
 def put(page: str, marker: str, block: str) -> str:
     pat = re.compile(rf"(<!-- {marker} -->).*?(<!-- /{marker} -->)", re.S)
     if not pat.search(page):
@@ -94,6 +108,7 @@ def main() -> None:
     page = p.read_text(encoding="utf-8")
     page = put(page, "shelf", "\n".join(spine(m) for m in models))
     page = put(page, "compare", compare(models))
+    page = put(page, "cover-models", "\n".join(mini(m) for m in models))
     p.write_text(page, encoding="utf-8")
     print(f"{len(models)} models -> {p}")
 
