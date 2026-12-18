@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangsiman MOSS TTS v0.2 preview (RTS-02) · Thai, English and Arabic text-to-speech</title>
-<meta name="description" content="Rangsiman MOSS TTS พูดภาษาไทย อังกฤษ และอาหรับในโมเดลเดียว 6 เสียง ขนาด 24–29 MB รันบน CPU เบราว์เซอร์ และมือถือ Apache-2.0 · Thai, English and Arabic text-to-speech in one 24–29 MB ONNX model, distilled from MOSS-TTS v1.5. 6 synthetic voices, Apache-2.0.">
+<title>Rangsiman MOSS TTS · Text-to-Speech ไทย อังกฤษ อาหรับ 28.8 MB, Apache-2.0 (RTS-02)</title>
+<meta name="description" content="แปลงข้อความเป็นเสียงพูดภาษาไทย อังกฤษ และอาหรับในโมเดล ONNX เดียว 6 เสียง ขนาด 28.8 MB รันบน CPU เว็บ และมือถือ ใช้เชิงพาณิชย์ได้ (Apache-2.0)">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/moss/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#2E6B46">
@@ -15,33 +15,101 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rangsiman TTS">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/moss/">
 <meta property="og:title" content="Rangsiman MOSS TTS · ไทย อังกฤษ อาหรับ ในโมเดลเดียว">
-<meta property="og:description" content="Thai, English and Arabic text-to-speech in one 24–29 MB ONNX model. 6 synthetic voices, Apache-2.0. v0.2 preview.">
-<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta property="og:description" content="Thai, English and Arabic text-to-speech in one 28.8 MB ONNX model. 6 synthetic voices, Apache-2.0. v0.2 preview.">
+<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og-moss.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rangsiman MOSS TTS: a moss-green cover with the sun logo, Thai, English, Arabic, 28.8 MB, Apache-2.0">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rangsiman MOSS TTS · ไทย อังกฤษ อาหรับ ในโมเดลเดียว">
+<meta name="twitter:description" content="Thai, English and Arabic text-to-speech in one 28.8 MB ONNX model. 6 synthetic voices, Apache-2.0. v0.2 preview.">
+<meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og-moss.png">
+<meta name="twitter:image:alt" content="Rangsiman MOSS TTS: a moss-green cover with the sun logo, Thai, English, Arabic, 28.8 MB, Apache-2.0">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Rangsiman MOSS TTS",
-  "softwareVersion": "0.2-preview",
-  "description": "Thai, English and Arabic text-to-speech in one ONNX model (int8 28.8 MB), distilled from MOSS-TTS v1.5. Six synthetic voices, no voice cloning.",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows, macOS, Linux, Android, iOS, Web browser",
-  "inLanguage": ["th", "en", "ar"],
-  "url": "https://thasala-dev.github.io/rangsiman-tts/moss/",
-  "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-moss-tts",
-  "isAccessibleForFree": true,
-  "license": "https://www.apache.org/licenses/LICENSE-2.0"
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Rangsiman MOSS TTS",
+   "alternateName": "RTS-02",
+   "softwareVersion": "0.2-preview",
+   "description": "Thai, English and Arabic text-to-speech in one ONNX model (int8 28.8 MB), distilled from MOSS-TTS v1.5. Six synthetic voices, no voice cloning.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux, Android, iOS, Web browser",
+   "inLanguage": [
+    "th",
+    "en",
+    "ar"
+   ],
+   "url": "https://thasala-dev.github.io/rangsiman-tts/moss/",
+   "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-moss-tts",
+   "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og-moss.png",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "license": "https://www.apache.org/licenses/LICENSE-2.0",
+   "author": {
+    "@id": "https://thasala-dev.github.io/rangsiman-tts/#org"
+   },
+   "sameAs": [
+    "https://huggingface.co/thasaladev/rangsiman-moss-tts",
+    "https://github.com/thasala-dev/rangsiman-moss-tts"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Rangsiman MOSS TTS code",
+   "codeRepository": "https://github.com/thasala-dev/rangsiman-moss-tts",
+   "programmingLanguage": [
+    "Python"
+   ],
+   "license": "https://www.apache.org/licenses/LICENSE-2.0"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://thasala-dev.github.io/rangsiman-tts/#org",
+   "name": "thasala-dev",
+   "url": "https://thasala-dev.github.io/rangsiman-tts/",
+   "logo": "https://thasala-dev.github.io/rangsiman-tts/assets/img/apple-touch-icon.png",
+   "sameAs": [
+    "https://github.com/thasala-dev",
+    "https://huggingface.co/thasaladev"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Rangsiman TTS",
+     "item": "https://thasala-dev.github.io/rangsiman-tts/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rangsiman MOSS TTS",
+     "item": "https://thasala-dev.github.io/rangsiman-tts/moss/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&family=Noto+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=9">
+<link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body class="moss-page">
 <a class="skip" href="#listen">ข้ามไปที่เสียงตัวอย่าง · Skip to the samples</a>

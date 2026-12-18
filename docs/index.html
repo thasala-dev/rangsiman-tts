@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangsiman TTS · Thai text-to-speech models that run on your device</title>
-<meta name="description" content="Rangsiman TTS คือชุดโมเดลแปลงข้อความภาษาไทยเป็นเสียงพูดที่รันบนเครื่อง ทั้ง CPU เบราว์เซอร์ และมือถือ · A family of on-device Thai text-to-speech models: RTS-01 Rangsiman TTS v1.1 and RTS-02 Rangsiman MOSS TTS (Thai, English, Arabic).">
+<title>Rangsiman TTS · โมเดลแปลงข้อความเป็นเสียงพูดภาษาไทย รันบนเครื่อง (Thai TTS)</title>
+<meta name="description" content="รวมโมเดล Text-to-Speech ภาษาไทยที่รันบนเครื่อง: Rangsiman TTS v1.1 และ Rangsiman MOSS TTS (ไทย อังกฤษ อาหรับ) ไฟล์ ONNX ใช้ได้บน CPU เว็บ และมือถือ">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F26A1B">
@@ -19,25 +19,65 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/">
 <meta property="og:title" content="Rangsiman TTS · โมเดลเสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta property="og:description" content="A family of on-device Thai text-to-speech models. Compare them, listen, and pick one.">
-<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta property="og:description" content="On-device Thai text-to-speech models: Rangsiman TTS v1.1 and Rangsiman MOSS TTS (Thai, English, Arabic). Compare, listen and download.">
+<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og-family.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
+<meta property="og:image:alt" content="Rangsiman TTS: two releases, RTS-01 Rangsiman TTS v1.1 and RTS-02 MOSS TTS v0.2, on an orange cover with the sun logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rangsiman TTS · โมเดลเสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta name="twitter:description" content="A family of on-device Thai text-to-speech models. Compare them, listen, and pick one.">
-<meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta name="twitter:description" content="On-device Thai text-to-speech models: Rangsiman TTS v1.1 and Rangsiman MOSS TTS (Thai, English, Arabic). Compare, listen and download.">
+<meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og-family.png">
+<meta name="twitter:image:alt" content="Rangsiman TTS: two releases, RTS-01 Rangsiman TTS v1.1 and RTS-02 MOSS TTS v0.2, on an orange cover with the sun logo">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Rangsiman TTS models",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "url": "https://thasala-dev.github.io/rangsiman-tts/tts/", "name": "Rangsiman TTS v1.1 (RTS-01)"},
-    {"@type": "ListItem", "position": 2, "url": "https://thasala-dev.github.io/rangsiman-tts/moss/", "name": "Rangsiman MOSS TTS v0.2 preview (RTS-02)"}
-  ]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://thasala-dev.github.io/rangsiman-tts/#site",
+   "name": "Rangsiman TTS",
+   "alternateName": "รังสิมันต์ TTS",
+   "url": "https://thasala-dev.github.io/rangsiman-tts/",
+   "inLanguage": [
+    "th",
+    "en"
+   ],
+   "publisher": {
+    "@id": "https://thasala-dev.github.io/rangsiman-tts/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://thasala-dev.github.io/rangsiman-tts/#org",
+   "name": "thasala-dev",
+   "url": "https://thasala-dev.github.io/rangsiman-tts/",
+   "logo": "https://thasala-dev.github.io/rangsiman-tts/assets/img/apple-touch-icon.png",
+   "sameAs": [
+    "https://github.com/thasala-dev",
+    "https://huggingface.co/thasaladev"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Rangsiman TTS models",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://thasala-dev.github.io/rangsiman-tts/tts/",
+     "name": "Rangsiman TTS v1.1 (RTS-01)"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://thasala-dev.github.io/rangsiman-tts/moss/",
+     "name": "Rangsiman MOSS TTS v0.2 preview (RTS-02)"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <script>

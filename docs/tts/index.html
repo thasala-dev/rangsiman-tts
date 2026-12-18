@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangsiman TTS v1.1 (RTS-01) · Thai text-to-speech that runs on your device</title>
-<meta name="description" content="Rangsiman TTS แปลงข้อความภาษาไทยเป็นเสียงพูด 12 เสียง รันบนเครื่องด้วย CPU ขนาดราว 100 MB ลองฟังได้ในเบราว์เซอร์ · Thai text-to-speech fine-tuned from Supertonic-3: Thai phonemes with tones, 12 voices, ~100 MB int8 ONNX, faster than real time on CPU.">
+<title>Rangsiman TTS v1.1 · แปลงข้อความเป็นเสียงพูดภาษาไทย 12 เสียง รันบน CPU (RTS-01)</title>
+<meta name="description" content="Text-to-Speech ภาษาไทย 12 เสียง อ่านจากหน่วยเสียงและวรรณยุกต์ ขนาด 102 MB รันบน CPU เร็วกว่าเวลาจริง ลองฟังสดในเบราว์เซอร์ได้ ใช้งานแบบไม่เชิงพาณิชย์">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/tts/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F26A1B">
@@ -18,50 +18,98 @@
 <meta property="og:locale" content="th_TH">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/tts/">
-<meta property="og:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta property="og:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta property="og:title" content="Rangsiman TTS v1.1 · เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องคุณ">
+<meta property="og:description" content="Thai text-to-speech in 12 voices, 102 MB int8 ONNX, faster than real time on CPU. Try it live in your browser.">
 <meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rangsiman TTS · เสียงพูดภาษาไทย รันบนเครื่องคุณ">
-<meta name="twitter:description" content="Thai text-to-speech in 12 voices, ~100 MB, on CPU. Try it in your browser.">
+<meta name="twitter:title" content="Rangsiman TTS v1.1 · เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องคุณ">
+<meta name="twitter:description" content="Thai text-to-speech in 12 voices, 102 MB int8 ONNX, faster than real time on CPU. Try it live in your browser.">
 <meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta name="twitter:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Rangsiman TTS",
+   "alternateName": "RTS-01",
+   "softwareVersion": "1.1",
+   "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 12 voices; the int8 ONNX model is 102 MB and runs on CPU.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux, Web browser",
+   "inLanguage": [
+    "th",
+    "en"
+   ],
+   "url": "https://thasala-dev.github.io/rangsiman-tts/tts/",
+   "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-tts",
+   "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "license": "https://huggingface.co/thasaladev/rangsiman-tts/blob/main/LICENSE",
+   "author": {
+    "@id": "https://thasala-dev.github.io/rangsiman-tts/#org"
+   },
+   "sameAs": [
+    "https://huggingface.co/thasaladev/rangsiman-tts",
+    "https://github.com/thasala-dev/rangsiman-tts"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Rangsiman TTS code",
+   "codeRepository": "https://github.com/thasala-dev/rangsiman-tts",
+   "programmingLanguage": [
+    "Python",
+    "JavaScript"
+   ],
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://thasala-dev.github.io/rangsiman-tts/#org",
+   "name": "thasala-dev",
+   "url": "https://thasala-dev.github.io/rangsiman-tts/",
+   "logo": "https://thasala-dev.github.io/rangsiman-tts/assets/img/apple-touch-icon.png",
+   "sameAs": [
+    "https://github.com/thasala-dev",
+    "https://huggingface.co/thasaladev"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
     {
-      "@type": "SoftwareApplication",
-      "name": "Rangsiman TTS",
-      "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 12 voices; the int8 ONNX model is about 100 MB and runs on CPU.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Windows, macOS, Linux, Web browser",
-      "inLanguage": ["th", "en"],
-      "url": "https://thasala-dev.github.io/rangsiman-tts/tts/",
-      "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-tts",
-      "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png",
-      "isAccessibleForFree": true,
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-      "license": "https://huggingface.co/thasaladev/rangsiman-tts/blob/main/LICENSE"
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Rangsiman TTS",
+     "item": "https://thasala-dev.github.io/rangsiman-tts/"
     },
     {
-      "@type": "SoftwareSourceCode",
-      "name": "Rangsiman TTS code",
-      "codeRepository": "https://github.com/thasala-dev/rangsiman-tts",
-      "programmingLanguage": ["Python", "JavaScript"],
-      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Rangsiman TTS v1.1",
+     "item": "https://thasala-dev.github.io/rangsiman-tts/tts/"
     }
-  ]
+   ]
+  }
+ ]
 }
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/styles.css?v=9">
+<link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#deck">ข้ามไปที่เดโม · Skip to demo</a>
