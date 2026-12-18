@@ -244,7 +244,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
 
     <section class="panel moss" id="moss" aria-labelledby="moss-title">
       <h2 id="moss-title" class="panel-title">หน้า B · Side B<span class="moss-sub" lang="en">Rangsiman MOSS TTS</span></h2>
-      <p class="moss-status"><span class="pill-b">กำลังพัฒนา · In development</span> ยังไม่มีไฟล์โมเดลให้ดาวน์โหลด · No model files yet</p>
+      <p class="moss-status"><span class="pill-b">รุ่นทดลอง · v0.2 preview</span> ดาวน์โหลดได้ที่ <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> <span lang="en">English and short Arabic phrases are clear; Thai is still only partly intelligible. v0.3, which reads Thai from pronunciations, is in training.</span></p>
       <p class="lead">โมเดลพี่น้องตัวใหม่ พูดภาษาไทย อังกฤษ และอาหรับในโมเดลเดียว เล็กพอจะรันในเบราว์เซอร์และบนมือถือ<br>
         <span lang="en">A new sister model: Thai, English and Arabic in one small model, built to run in the browser, on phones and on CPU.</span></p>
       <div class="notes-cols">
@@ -258,7 +258,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
         </article>
         <article>
           <h3>เล็กและพกพาได้<span lang="en">Small and portable</span></h3>
-          <p>One ONNX graph for ONNX Runtime on CPU, Web (WASM and WebGPU), Android, iOS and desktop. The planned build is under 30 MB with int8 weights. No voice cloning.</p>
+          <p>One ONNX graph for ONNX Runtime on CPU, Web (WASM and WebGPU), Android, iOS and desktop. The v0.2 build is 28.8 MB with int8 weights (24.2 MB for the browser) and runs 14× faster than real time on one CPU thread. No voice cloning.</p>
         </article>
       </div>
       <h3 class="moss-h3">เสียง · Voices</h3>
@@ -273,7 +273,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
           <tr><td class="num">5</td><td>phupha ภูผา</td><td>Male, deep newsreader</td></tr>
         </tbody>
       </table>
-      <p class="fine">All six voices are synthetic. They were designed from text descriptions with MOSS-VoiceGenerator, so no real person's voice is used. The license will be decided once every model, dataset and library in the chain has been checked; Model card: <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> (no weights yet) · code: <a class="textlink" href="https://github.com/thasala-dev/rangsiman-moss-tts">GitHub</a> (Apache-2.0). Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.</p>
+      <p class="fine">All six voices are synthetic. They were designed from text descriptions with MOSS-VoiceGenerator, so no real person's voice is used. Model and code are Apache-2.0; every model and dataset in the training chain was checked and is Apache-2.0, MIT or CC0. Model, samples and evaluation: <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-moss-tts">Hugging Face</a> · code: <a class="textlink" href="https://github.com/thasala-dev/rangsiman-moss-tts">GitHub</a> (Apache-2.0). Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.</p>
     </section>
 
     <section class="panel small-print" id="license" aria-labelledby="license-title">
