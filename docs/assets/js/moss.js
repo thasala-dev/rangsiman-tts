@@ -2,7 +2,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const SITE = new URL('../../', document.currentScript.src);
-  const BASE = new URL('moss/samples/v0.2/', SITE);
+  const BASE = new URL('moss/samples/v0.3/', SITE);
   const VOICES = [
     { id: 'rin', th: 'ริน', side: 'a', style: 'soft, calm' },
     { id: 'mint', th: 'มินต์', side: 'a', style: 'bright presenter' },
