@@ -16,6 +16,23 @@ tags:
 - onnx
 ---
 
+<p align="center">
+  <img src="https://huggingface.co/thasaladev/rangsiman-tts/resolve/main/assets/banner.png" alt="Rangsiman TTS: on-device Thai text-to-speech" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/thasaladev/rangsiman-tts"><img alt="version: v1.1" src="https://img.shields.io/badge/version-v1.1-F26A1B?style=flat-square"></a>
+  <a href="#license"><img alt="license: OpenRAIL-M · non-commercial" src="https://img.shields.io/badge/license-OpenRAIL--M%20%C2%B7%20non--commercial-B3261E?style=flat-square"></a>
+  <a href="https://huggingface.co/Supertone/supertonic-3"><img alt="base: Supertonic-3" src="https://img.shields.io/badge/base-Supertonic--3-57534E?style=flat-square&logo=huggingface&logoColor=white"></a>
+  <a href="#quick-start"><img alt="ONNX: int8" src="https://img.shields.io/badge/ONNX-int8-57534E?style=flat-square&logo=onnx&logoColor=white"></a>
+  <a href="#evaluation"><img alt="Thai CER: 0.078" src="https://img.shields.io/badge/Thai%20CER-0.078-F26A1B?style=flat-square"></a>
+</p>
+<p align="center">
+  <a href="https://thasala-dev.github.io/rangsiman-tts/tts/#demo"><img alt="Demo: Try in browser" src="https://img.shields.io/badge/Demo-Try%20in%20browser-F26A1B?style=flat-square"></a>
+  <a href="https://github.com/thasala-dev/rangsiman-tts"><img alt="GitHub: Code" src="https://img.shields.io/badge/GitHub-Code-57534E?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://huggingface.co/thasaladev/rangsiman-moss-tts"><img alt="Sister model: Rangsiman MOSS TTS" src="https://img.shields.io/badge/Sister%20model-Rangsiman%20MOSS%20TTS-2E6B46?style=flat-square&logo=huggingface&logoColor=white"></a>
+</p>
+
 # Rangsiman TTS
 
 Rangsiman TTS is a Thai fine-tune of [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3), an on-device ONNX text-to-speech model. It reads Thai as phonemes with tones and comes with twelve named Thai voices. The ONNX graph, inputs, outputs and runtime are the same as Supertonic-3, so the stock `supertonic` package loads it unchanged.
@@ -30,8 +47,6 @@ Rangsiman TTS is a Thai fine-tune of [Supertone/supertonic-3](https://huggingfac
 | **CPU speed** | 0.19 s per sentence, real-time factor 0.064 (Apple M4 Pro) |
 | **Runtime** | ONNX Runtime (Python, Web) |
 | **License** | BigScience OpenRAIL-M, **non-commercial use only** |
-
-**Links:** [Project page and in-browser demo](https://thasala-dev.github.io/rangsiman-tts/tts/) · [Code](https://github.com/thasala-dev/rangsiman-tts) · Sister model: [Rangsiman MOSS TTS](https://huggingface.co/thasaladev/rangsiman-moss-tts) (Thai, English, Arabic; Apache-2.0)
 
 > **Non-commercial use only.** Part of the training data, the TSync2 corpus, is licensed CC BY-NC-SA, so this model may not be used commercially. See [License](#license).
 
