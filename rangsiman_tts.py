@@ -61,7 +61,7 @@ def thai_phrases(text, max_chars=120):
 
 
 def voice_file_name(voice):
-    """'มะลิ', 'MALI', 'mali' or 'F1' -> 'mali'. Unknown names (TH1, TH2, custom files) pass through."""
+    """'มะลิ', 'MALI', 'mali' or 'F1' -> 'mali'. Other names (custom files) pass through."""
     v = voice.strip()
     return VOICE_ALIASES.get(v) or VOICE_ALIASES.get(v.upper()) or (v.lower() if v.lower() in
                                                                       {n for n, *_ in VOICES} else v)

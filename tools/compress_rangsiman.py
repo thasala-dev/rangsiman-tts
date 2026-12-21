@@ -7,7 +7,10 @@ Measured on the original Supertonic-3 (398 MB fp32 -> 102.2 MB):
   - vocoder: weight-only int8 (per-output-channel, DequantizeLinear -> float Conv).
     Dynamic int8 on the vocoder destroys audio (CER 0.90), weight-only keeps it (SNR 20.6 dB).
 
-usage: python tools/compress_rangsiman.py SRC_MODEL_DIR DST_MODEL_DIR
+  --vf-weight-only: vector_estimator weight-only int8 too. For the commercial-use edition, whose accuracy drops
+    with dynamic int8 (CER 0.144 vs 0.115 weight-only on 80 sentences); same size, slower on CPU.
+
+usage: python tools/compress_rangsiman.py SRC_MODEL_DIR DST_MODEL_DIR [--vf-weight-only]
 """
 import os
 import shutil
@@ -51,9 +54,12 @@ def weight_only_int8(path, out, ops=("Conv", "MatMul", "Gemm"), min_size=1024):
     onnx.save(m, out)
 
 
-def main(src, dst):
+def main(src, dst, vf_weight_only=False):
     shutil.copytree(src, dst, dirs_exist_ok=True)
     for f in ("text_encoder", "duration_predictor", "vector_estimator"):
+        if f == "vector_estimator" and vf_weight_only:
+            weight_only_int8(f"{src}/onnx/{f}.onnx", f"{dst}/onnx/{f}.onnx")
+            continue
         quantize_dynamic(f"{src}/onnx/{f}.onnx", f"{dst}/onnx/{f}.onnx", weight_type=QuantType.QInt8, per_channel=True)
     weight_only_int8(f"{src}/onnx/vocoder.onnx", f"{dst}/onnx/vocoder.onnx")
     tot = 0
@@ -65,4 +71,5 @@ def main(src, dst):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
+    main(*args[:2], vf_weight_only="--vf-weight-only" in sys.argv)

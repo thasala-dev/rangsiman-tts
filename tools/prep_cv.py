@@ -37,6 +37,17 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import rangsiman_g2p as R  # noqa: E402
 from thai_frontend import normalize_thai  # noqa: E402
 
+_KEY = re.compile(r"[\s.,!?ๆ\"'“”\-]")
+
+
+def test_sentences():
+    """Evaluation sentences, which must never be trained on (several of the 80 come from Common Voice)."""
+    out = set()
+    for f in glob.glob(os.path.join(ROOT, "thai_test/sentences*.txt")):
+        out |= {_KEY.sub("", normalize_thai(ln)) for ln in open(f, encoding="utf-8") if ln.strip()}
+    return out
+
+
 BAD_IPA = re.compile(r"[฀-๿0-9]")
 SR = 44100
 
@@ -79,6 +90,7 @@ def main():
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--n-val", type=int, default=50)
     ap.add_argument("--merge", action="store_true")
+    ap.add_argument("--device", default="cpu", help="encoder device (cuda for the DGX)")
     a = ap.parse_args()
     os.makedirs(f"{a.out}/latents", exist_ok=True)
 
@@ -86,6 +98,10 @@ def main():
         rows = []
         for i in range(a.nshards):
             rows += [json.loads(l) for l in open(f"{a.out}/rows_{i}.jsonl", encoding="utf-8")]
+        held = test_sentences()
+        n_all = len(rows)
+        rows = [r for r in rows if _KEY.sub("", r["thai"]) not in held]
+        print(f"removed {n_all - len(rows)} clips whose sentence is in thai_test/")
         rng = random.Random(0)
         rng.shuffle(rows)
         non_teen = [r for r in rows if r["age"] != "teens"]
@@ -105,6 +121,9 @@ def main():
     chosen = select(files, a)
     mine = [m for k, m in enumerate(chosen) if k % a.nshards == a.shard]
     enc, pre = load_encoder(a.encoder, a.osttts_src)
+    if a.device != "cpu":
+        enc_d = enc.to(a.device)
+        enc = lambda m: enc_d(m.to(a.device)).cpu()  # noqa: E731
     codes = R.carriers()
     out_rows = open(f"{a.out}/rows_{a.shard}.jsonl", "a", encoding="utf-8")
     done = {os.path.basename(p)[:-4] for p in os.listdir(f"{a.out}/latents")}

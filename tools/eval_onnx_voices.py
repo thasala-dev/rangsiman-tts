@@ -32,10 +32,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--voices", nargs="+", default=VOICES)
     ap.add_argument("--speed", type=float, default=None, help="runtime speed (default: supertonic's 1.05)")
+    ap.add_argument("--sents", default=os.path.join(ROOT, "thai_test/sentences.txt"))
     ap.add_argument("--phonemes", action="store_true", help="feed rangsiman_g2p phoneme carriers (stage D)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    sents = [l.strip() for l in open(os.path.join(ROOT, "thai_test/sentences.txt"), encoding="utf-8") if l.strip()]
+    sents = [l.strip() for l in open(a.sents, encoding="utf-8") if l.strip()]
     tts = TTS(model_dir=a.model, auto_download=False)
     from faster_whisper import WhisperModel
     asr = WhisperModel("medium", device="cpu", compute_type="int8")
@@ -58,7 +59,9 @@ def main():
             audio_s += len(w) / 44100
             f = f"{a.out}/{v}_{i:02d}.wav"
             sf.write(f, w, 44100)
-            hyp = "".join(x.text for x in asr.transcribe(f, beam_size=5, language="th")[0])
+            from scipy.signal import resample_poly  # numpy input: newer PyAV breaks faster-whisper file decoding
+            w16 = resample_poly(w.astype(np.float32), 16000, 44100).astype(np.float32)
+            hyp = "".join(x.text for x in asr.transcribe(w16, beam_size=5, language="th")[0])
             cers.append(min(jiwer.cer(clean(s), clean(hyp)), 1.5) if clean(hyp) else 1.0)
         res[v] = round(float(np.mean(cers)), 3)
         print(f"{v} CER={res[v]:.3f}", flush=True)

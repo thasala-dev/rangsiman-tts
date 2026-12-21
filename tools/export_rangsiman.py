@@ -76,6 +76,10 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "export/rangsiman-tts"))
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints/s3_torch"))
     ap.add_argument("--eval-md", default=None, help="markdown file with evaluation results for the model card")
+    ap.add_argument("--card", default=os.path.join(ROOT, "MODEL_CARD.md"), help="model card template")
+    ap.add_argument("--commercial", action="store_true",
+                    help="commercial-use edition: only the ten preset voices. Leaves out TH1/TH2 (corpus styles) and "
+                         "fahsai/tawannoi (learned on v1.1, which was trained on non-commercial TSync2)")
     a = ap.parse_args()
 
     new, state = load_model(a.state, a.ckpt, "cpu")
@@ -94,18 +98,25 @@ def main():
     def voice(ttl, dp):
         return {"style_ttl": {"data": ttl.numpy().tolist(), "dims": list(ttl.shape), "type": "float32"},
                 "style_dp": {"data": dp.numpy().tolist(), "dims": list(dp.shape), "type": "float32"}}
-    json.dump(voice(state["style_ttl"], state["style_dp"]), open(f"{a.out}/voice_styles/TH1.json", "w"))
-    if "x_style_ttl" in state:
+    if not a.commercial:
+        json.dump(voice(state["style_ttl"], state["style_dp"]), open(f"{a.out}/voice_styles/TH1.json", "w"))
+    if not a.commercial and "x_style_ttl" in state:
         json.dump(voice(state["x_style_ttl"], state["x_style_dp"]), open(f"{a.out}/voice_styles/TH2.json", "w"))
     # named voices: voice_styles/<name>.json next to Supertonic-3's F1..M5 (identical vectors)
     sys.path.insert(0, ROOT)
     from rangsiman_tts import VOICES
-    for name, _, sid, _ in VOICES:
+    voices = [v for v in VOICES if v[2]]  # fahsai/tawannoi have no Supertonic-3 id; they are added by hand (v1.1)
+    for name, _, sid, _ in voices:
         shutil.copy(f"{a.out}/voice_styles/{sid}.json", f"{a.out}/voice_styles/{name}.json")
     phon = bool(state.get("phoneme_rows"))
     if phon:  # stage D: Thai is fed as G2P phoneme carriers, ship the front-end next to the model
         for f in ("rangsiman_tts.py", "rangsiman_g2p.py", "rangsiman_phonemes.json", "thai_frontend.py"):
             shutil.copy(os.path.join(ROOT, f), f"{a.out}/{f}")
+        if a.commercial:  # the shipped runtime must not list voices that are not in the package
+            p = f"{a.out}/rangsiman_tts.py"
+            src = open(p, encoding="utf-8").read().splitlines(keepends=True)
+            open(p, "w", encoding="utf-8").writelines(
+                ln for ln in src if not ln.startswith(('    ("fahsai"', '    ("tawannoi"')))
     json.dump({"name": NAME, "base_model": "Supertone/supertonic-3", "checkpoint": os.path.relpath(a.state, ROOT),
                "thai_lang_tag": "na", "recommended": ({"lang": "th", "speed": 1.0,
                                 "note": "lang='th' via rangsiman_tts.RangsimanTTS; with plain supertonic.TTS use "
@@ -114,16 +125,16 @@ def main():
                "thai_input": ("use rangsiman_tts.RangsimanTTS(...).synthesize(text, ..., lang='th'), or pass "
                               "rangsiman_g2p.thai_to_phonemes(text) with lang='na' (needs pythainlp + pythaitts)")
                if phon else "thai letters",
-               "voices": {**{name: {"thai": th, "supertonic3_id": sid, "gender": g} for name, th, sid, g in VOICES},
-                          "TH1": "TSync2 corpus voice (non-commercial data)",
-                          "TH2": "Porjai corpus average voice"}},
+               "voices": {**{name: {"thai": th, "supertonic3_id": sid, "gender": g} for name, th, sid, g in voices},
+                          **({} if a.commercial else {"TH1": "TSync2 corpus voice (non-commercial data)",
+                                                      "TH2": "Porjai corpus average voice"})}},
               open(f"{a.out}/rangsiman.json", "w"), ensure_ascii=False, indent=1)
     json.dump({"model_name": NAME, "model_type": "onnx", "base_model": "Supertone/supertonic-3",
                "description": "Stub config for Hugging Face. The actual model is located at onnx/ "
                               "(load with supertonic.TTS(model_dir=...))."},
               open(f"{a.out}/config.json", "w"), indent=2)
     # model card replaces Supertonic-3's README; LICENSE (OpenRAIL-M) is kept as-is
-    card = open(os.path.join(ROOT, "MODEL_CARD.md"), encoding="utf-8").read()
+    card = open(a.card, encoding="utf-8").read()
     ev = open(a.eval_md, encoding="utf-8").read().strip() if a.eval_md else "(pending)"
     open(f"{a.out}/README.md", "w", encoding="utf-8").write(card.replace("{{EVAL}}", ev))
     shutil.copy(os.path.join(MODEL_DIR, "README.md"), f"{a.out}/SUPERTONIC3_README.md")

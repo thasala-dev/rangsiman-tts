@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--ckpt", default=os.path.join(ROOT, "checkpoints/s3_torch"))
     ap.add_argument("--voices", nargs="+", default=["trained"] + VOICES)
     ap.add_argument("--n", type=int, default=10)
+    ap.add_argument("--sents", default=os.path.join(ROOT, "thai_test/sentences.txt"))
     ap.add_argument("--phonemes", action="store_true", help="feed rangsiman_g2p phoneme carriers (stage D)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     a = ap.parse_args()
@@ -71,7 +72,7 @@ def main():
     model, state = load_model(a.state, a.ckpt, a.device)
     proc = UnicodeProcessor(f"{MODEL_DIR}/onnx/unicode_indexer.json")
     voc = ort.InferenceSession(f"{MODEL_DIR}/onnx/vocoder.onnx")
-    sents = [l.strip() for l in open(os.path.join(ROOT, "thai_test/sentences.txt"), encoding="utf-8") if l.strip()][:a.n]
+    sents = [l.strip() for l in open(a.sents, encoding="utf-8") if l.strip()][:a.n]
     texts = [normalize_thai(s) for s in sents]
     if a.phonemes:
         from rangsiman_g2p import thai_to_phonemes
@@ -89,7 +90,9 @@ def main():
         for i, (s, w) in enumerate(zip(sents, wavs), 1):
             f = f"{a.out}/{v}_{i:02d}.wav"
             sf.write(f, w, SR)
-            hyp = "".join(x.text for x in asr.transcribe(f, beam_size=5, language="th")[0]).strip()
+            from scipy.signal import resample_poly
+            w16 = resample_poly(np.asarray(w, np.float32), 16000, SR).astype(np.float32)
+            hyp = "".join(x.text for x in asr.transcribe(w16, beam_size=5, language="th")[0]).strip()
             cers.append(min(jiwer.cer(clean(s), clean(hyp)), 1.5) if clean(hyp) else 1.0)
         summary[v] = round(float(np.mean(cers)), 3)
         print(f"{v:8s} CER={summary[v]:.3f}", flush=True)

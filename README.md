@@ -54,6 +54,8 @@ Details, measurements and decisions are recorded in [THAI_FINETUNE_PLAN.md](THAI
 
 The retired v1.0 and v1.1 also used TSync2 (CC BY-NC-SA 3.0) and Porjai (CC BY-SA 4.0), so those versions remain non-commercial. Some scripts and notes in this repository still describe them.
 
+To retrain the current version, see `tools/train_v2_commercial.sh`; its model card is `MODEL_CARD_COMMERCIAL.md`.
+
 ## License
 
 - **Code in this repository:** CC0 1.0. See [LICENSE-CODE.md](LICENSE-CODE.md).

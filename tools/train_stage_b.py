@@ -117,6 +117,9 @@ def main():
                     help="rangsiman_phonemes.json: train phoneme-carrier rows (stage D, G2P input)")
     ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
     a = ap.parse_args()
+    if a.device.startswith("cuda") and os.environ.get("RTS_GPU_GB"):  # shared DGX: hard cap on our GPU memory
+        torch.cuda.set_per_process_memory_fraction(
+            float(os.environ["RTS_GPU_GB"]) * 2**30 / torch.cuda.get_device_properties(0).total_memory)
     os.makedirs(f"{a.out}/samples", exist_ok=True)
     torch.manual_seed(0)
     random.seed(0)
