@@ -221,7 +221,7 @@
 
     <section class="panel" id="results" aria-labelledby="results-title">
       <h2 id="results-title" class="panel-title">ผลการวัด · Results</h2>
-      <p class="lead">Intelligibility is the character error rate (CER) of Whisper-medium with Thai forced, on 80 Thai test sentences, int8 model at speed 1.0. Lower is better. Recommended voices: มะลิ mali, ฟ้า fah and ตะวัน tawan.</p>
+      <p class="lead">Intelligibility is the character error rate (CER) of Whisper-medium with Thai forced, on 69 Thai sentences that are not in the training data, int8 model at speed 1.0. Lower is better. Recommended voices: มะลิ mali, ฟ้า fah and ตะวัน tawan.</p>
       <div class="results-grid">
         <div class="results-tracks">
           <h3>CER ต่อเสียง · CER by voice</h3>
@@ -238,7 +238,7 @@
           </table>
         </div>
       </div>
-      <p class="fine">This is a preview: it makes more pronunciation errors than the retired v1.1. Tones have not been measured or rated by native listeners. CER measures intelligibility, not naturalness.</p>
+      <p class="fine">This is a preview: it makes more pronunciation errors than the retired v1.1. Tones have not been measured or rated by native listeners. CER measures intelligibility, not naturalness. These figures were corrected on 21 December 2026: 11 of the original 80 test sentences turned out to be in the training data and are now left out (0.116 became 0.119). <a href="../#versus">Compare with MakHamTTS</a>.</p>
     </section>
 
     <section class="panel" id="how" aria-labelledby="how-title">

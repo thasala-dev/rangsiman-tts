@@ -32,7 +32,7 @@ Thai goes in as phonemes with tones: a bundled G2P (PyThaiTTS FastThaiG2P) turns
 - `lang="th"` through `rangsiman_tts.RangsimanTTS`; Thai speed 1.0.
 - Weights (v2.0-preview) are OpenRAIL-M: commercial use allowed, use restrictions apply; code is CC0. v1.0 and v1.1 are retired and non-commercial. The page must keep the use-restriction and no-impersonation notice next to the demo.
 - No native-listener tone rating yet; CER measures intelligibility, not naturalness. Do not claim naturalness scores.
-- v2.0-preview is less accurate than the retired v1.1 (CER 0.116 vs 0.088, 80 sentences); say so next to the results.
+- v2.0-preview is less accurate than the retired v1.1 (CER 0.119 vs 0.091, the 69 test sentences not in its training data); say so next to the results.
 
 ## Brand Commitments
 

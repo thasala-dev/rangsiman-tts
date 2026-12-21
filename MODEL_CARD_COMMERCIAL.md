@@ -26,11 +26,11 @@ A Thai text-to-speech model that may be used commercially, subject to the use re
 | **Base model** | Supertone/supertonic-3 |
 | **Language** | Thai |
 | **Voices** | 10 (5 female, 5 male) |
-| **Thai CER** | 0.116 average over 10 voices, 80 sentences |
+| **Thai CER** | 0.119 average over 10 voices, 69 sentences |
 | **Size** | 102.5 MB, int8 ONNX |
 | **License** | BigScience OpenRAIL-M: **commercial use allowed**, use restrictions apply |
 
-> **Preview.** This version makes more pronunciation errors than the retired v1.1 (CER 0.116 against 0.088) and runs slower on CPU, in exchange for training data that allows commercial use.
+> **Preview.** This version makes more pronunciation errors than the retired v1.1 (CER 0.119 against 0.091) and runs slower on CPU, in exchange for training data that allows commercial use.
 
 ## Quick start
 
@@ -59,21 +59,21 @@ tts.save_audio(wav, "out.wav")
 
 ## Voices and evaluation
 
-Whisper-medium character error rate (CER, lower is better) on the same 80 Thai sentences, int8 ONNX, `speed=1.0`. 60 of the sentences are held-out Common Voice sentences, so these numbers are not comparable with the 20-sentence results on the v1.1 card.
+Whisper-medium character error rate (CER, lower is better) on the same 69 Thai sentences, int8 ONNX, `speed=1.0`. 49 of them come from Common Voice, and none is in the training data. Figures were corrected on 21 December 2026: 11 of the original 80 sentences turned out to be in the training data and are now left out (the mean was 0.116). These numbers are not comparable with the 20-sentence results on the v1.1 card.
 
 | Voice | ID | Gender | This version | v1.1 |
 |---|---|---|---|---|
-| mali มะลิ | F1 | Female | **0.068** | 0.061 |
-| fah ฟ้า | F2 | Female | **0.078** | 0.058 |
-| dao ดาว | F3 | Female | 0.128 | 0.196 |
-| pim พิม | F4 | Female | 0.117 | 0.069 |
-| nam น้ำ | F5 | Female | 0.105 | 0.073 |
-| tawan ตะวัน | M1 | Male | **0.076** | 0.062 |
-| khun คุณ | M2 | Male | 0.151 | 0.097 |
-| krit กฤต | M3 | Male | 0.178 | 0.082 |
-| nont นนท์ | M4 | Male | 0.119 | 0.079 |
-| chai ชัย | M5 | Male | 0.137 | 0.107 |
-| **Mean** | | | **0.116** | **0.088** |
+| mali มะลิ | F1 | Female | **0.070** | 0.062 |
+| fah ฟ้า | F2 | Female | **0.079** | 0.060 |
+| dao ดาว | F3 | Female | 0.122 | 0.200 |
+| pim พิม | F4 | Female | 0.122 | 0.071 |
+| nam น้ำ | F5 | Female | 0.111 | 0.077 |
+| tawan ตะวัน | M1 | Male | **0.077** | 0.067 |
+| khun คุณ | M2 | Male | 0.163 | 0.101 |
+| krit กฤต | M3 | Male | 0.183 | 0.082 |
+| nont นนท์ | M4 | Male | 0.125 | 0.079 |
+| chai ชัย | M5 | Male | 0.139 | 0.111 |
+| **Mean** | | | **0.119** | **0.091** |
 
 Recommended voices: **mali, fah and tawan**. krit and khun are the weakest.
 

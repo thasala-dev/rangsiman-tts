@@ -92,7 +92,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/styles.css?v=10">
+<link rel="stylesheet" href="assets/css/styles.css?v=11">
 </head>
 <body class="home">
 <a class="skip" href="#shelf">ข้ามไปที่รายการโมเดล · Skip to the models</a>
@@ -109,6 +109,7 @@
     <nav class="spine-nav" id="spine-nav" aria-label="Sections">
       <a href="#shelf">โมเดล · Models</a>
       <a href="#choose">เลือกรุ่น · Compare</a>
+      <a href="#versus">เทียบโมเดลอื่น · Versus</a>
       <a href="#label">เกี่ยวกับ · About</a>
       <span class="spine-sep" aria-hidden="true"></span>
       <a class="ext" href="https://huggingface.co/thasaladev">Hugging Face</a>
@@ -168,7 +169,7 @@
           <div><dt>ภาษา · Languages</dt><dd>ไทย<span class="en" lang="en">Thai</span></dd></div>
           <div><dt>เสียง · Voices</dt><dd class="num">10</dd></div>
           <div><dt>ขนาด · Size</dt><dd class="num">102 MB<span class="en">int8</span></dd></div>
-          <div><dt>Thai CER</dt><dd class="num">0.116<span class="en">Whisper-medium, 80 Thai test sentences</span></dd></div>
+          <div><dt>Thai CER</dt><dd class="num">0.119<span class="en">Whisper-medium, 69 Thai sentences not in the training data</span></dd></div>
           <div><dt>สัญญาอนุญาต · License</dt><dd>OpenRAIL-M<span class="en">เชิงพาณิชย์ · Commercial: Yes, with use restrictions</span></dd></div>
         </dl>
         <div class="tape-actions">
@@ -218,7 +219,7 @@
           <tr><th scope="row">ภาษา<span class="en" lang="en">Languages</span></th><td>ไทย<span class="en" lang="en">Thai</span></td><td>ไทย อังกฤษ อาหรับ<span class="en" lang="en">th, en, ar</span></td></tr>
           <tr><th scope="row">เสียง<span class="en" lang="en">Voices</span></th><td>10</td><td>6</td></tr>
           <tr><th scope="row">ขนาด<span class="en" lang="en">Size</span></th><td>102 MB<span class="en" lang="en">int8</span></td><td>24.2 MB<span class="en" lang="en">w8 · 28.9 MB int8 for the fastest CPU</span></td></tr>
-          <tr><th scope="row">Thai CER</th><td>0.116<span class="en" lang="en">Whisper-medium, 80 Thai test sentences</span></td><td>0.20<span class="en" lang="en">Whisper large-v3-turbo, 65 held-out Thai sentences</span></td></tr>
+          <tr><th scope="row">Thai CER</th><td>0.119<span class="en" lang="en">Whisper-medium, 69 Thai sentences not in the training data</span></td><td>0.20<span class="en" lang="en">Whisper large-v3-turbo, 65 held-out Thai sentences</span></td></tr>
           <tr><th scope="row">สัญญาอนุญาต<span class="en" lang="en">License</span></th><td>OpenRAIL-M</td><td>Apache-2.0</td></tr>
           <tr><th scope="row">ใช้เชิงพาณิชย์<span class="en" lang="en">Commercial use</span></th><td>ได้ ตามเงื่อนไข<span class="en" lang="en">Yes, with use restrictions</span></td><td>ได้<span class="en" lang="en">Yes</span></td></tr>
           <tr><th scope="row">ที่มา<span class="en" lang="en">Built from</span></th><td>Supertonic-3 (Supertone), fine-tuned</td><td>Distilled from MOSS-TTS v1.5 (OpenMOSS)</td></tr>
@@ -228,6 +229,43 @@
 <!-- /compare -->
       </div>
       <p class="fine">ค่า CER ของแต่ละรุ่นวัดด้วยวิธีและชุดประโยคต่างกัน จึงเทียบกันตรง ๆ ไม่ได้ ดูรายละเอียดในหน้าของแต่ละรุ่น · Each model's CER was measured with a different recognizer and sentence set, so the numbers are not directly comparable. Lower is clearer; see each model's page for the method.</p>
+    </section>
+
+    <section class="panel" id="versus" aria-labelledby="versus-title">
+      <h2 id="versus-title" class="panel-title">เทียบกับโมเดลไทยอื่น · Against other open Thai models</h2>
+      <p class="lead">MakHam (มะขาม) ของ PyThaiNLP อ่านไทยชัดกว่าเราทั้งสองขนาดในตอนนี้ เราวัดด้วยประโยคและตัววัดชุดเดียวกัน เพื่อให้เห็นว่ายังห่างอยู่เท่าไร
+        <span lang="en">MakHam by PyThaiNLP currently reads Thai more clearly than our models at both sizes. We ran every model on the same sentences with the same recognizer to show how far we still have to go.</span></p>
+      <div class="compare-wrap">
+<!-- versus -->
+        <h3 class="versus-title">ขนาดกลาง หลายเสียง<span class="en" lang="en">Mid size, several voices</span></h3>
+        <table class="tbl compare" style="--n: 2">
+          <thead><tr><td></td><th scope="col" style="--tape-ink: #F26A1B"><a href="tts/"><span class="catno">RTS-01</span> Rangsiman TTS</a></th><th scope="col" style="--tape-ink: #8A8078"><a href="https://huggingface.co/pythainlp/MakHamTTS"><span class="catno">PyThaiNLP</span> MakHamTTS</a></th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Thai CER<span class="en" lang="en">Same test, lower is clearer</span></th><td>0.119</td><td>0.053</td></tr>
+          <tr><th scope="row">CER ของประโยคที่ไม่มีรุ่นไหนเคยเทรน<span class="en" lang="en">Sentences no model trained on</span></th><td>0.141</td><td>0.059</td></tr>
+          <tr><th scope="row">ขนาด<span class="en" lang="en">Size</span></th><td>102 MB<span class="en" lang="en">int8</span></td><td>326 MB<span class="en" lang="en">fp32</span></td></tr>
+          <tr><th scope="row">เวลาต่อประโยค<span class="en" lang="en">Time per sentence</span></th><td>0.62 s<span class="en" lang="en">RTF 0.19</span></td><td>0.38 s<span class="en" lang="en">RTF 0.16</span></td></tr>
+          <tr><th scope="row">เสียง<span class="en" lang="en">Voices</span></th><td>10</td><td>2</td></tr>
+          <tr><th scope="row">ภาษา<span class="en" lang="en">Languages</span></th><td>ไทย<span class="en" lang="en">Thai</span></td><td>ไทย<span class="en" lang="en">Thai</span></td></tr>
+          <tr><th scope="row">สัญญาอนุญาต<span class="en" lang="en">License</span></th><td>OpenRAIL-M</td><td>Apache-2.0</td></tr>
+          </tbody>
+        </table>
+        <h3 class="versus-title">ขนาดเล็กสำหรับเว็บและมือถือ<span class="en" lang="en">Small, for web and mobile</span></h3>
+        <table class="tbl compare" style="--n: 2">
+          <thead><tr><td></td><th scope="col" style="--tape-ink: #2E6B46"><a href="moss/"><span class="catno">RTS-02</span> Rangsiman MOSS TTS</a></th><th scope="col" style="--tape-ink: #8A8078"><a href="https://huggingface.co/pythainlp/MakHamTTS"><span class="catno">PyThaiNLP</span> MakHam Paradee</a></th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Thai CER<span class="en" lang="en">Same test, lower is clearer</span></th><td>0.160</td><td>0.058</td></tr>
+          <tr><th scope="row">CER ของประโยคที่ไม่มีรุ่นไหนเคยเทรน<span class="en" lang="en">Sentences no model trained on</span></th><td>0.171</td><td>0.066</td></tr>
+          <tr><th scope="row">ขนาด<span class="en" lang="en">Size</span></th><td>24.2 MB<span class="en" lang="en">w8 · 28.9 MB int8 for the fastest CPU</span></td><td>8.5 MB<span class="en" lang="en">int8</span></td></tr>
+          <tr><th scope="row">เวลาต่อประโยค<span class="en" lang="en">Time per sentence</span></th><td>0.13 s<span class="en" lang="en">RTF 0.05</span></td><td>0.02 s<span class="en" lang="en">RTF 0.007</span></td></tr>
+          <tr><th scope="row">เสียง<span class="en" lang="en">Voices</span></th><td>6</td><td>1</td></tr>
+          <tr><th scope="row">ภาษา<span class="en" lang="en">Languages</span></th><td>ไทย อังกฤษ อาหรับ<span class="en" lang="en">th, en, ar</span></td><td>ไทย<span class="en" lang="en">Thai</span></td></tr>
+          <tr><th scope="row">สัญญาอนุญาต<span class="en" lang="en">License</span></th><td>Apache-2.0</td><td>Apache-2.0</td></tr>
+          </tbody>
+        </table>
+<!-- /versus -->
+      </div>
+      <p class="fine">วัดเองเมื่อ 21 ธ.ค. 2026 · Measured by us on 21 December 2026. CER is the character error rate of Whisper-medium with Thai forced, on 69 sentences absent from our training data. The second row keeps the 37 of those that are also absent from MakHam's published training text. RTS-01 averages 10 voices, RTS-02 its 6 voices in turn (two readings per sentence), MakHamTTS 2 voices. The recognizer makes mistakes of its own, so no system scores zero. Time is per sentence on an Apple M4 Pro CPU; RTF below 1 is faster than real time. Licenses are as stated by each publisher. Sentences: <a href="https://github.com/thasala-dev/rangsiman-tts/blob/main/thai_test/sentences_80.txt">sentences_80.txt</a>.</p>
     </section>
 
     <section class="panel" id="label" aria-labelledby="label-title">

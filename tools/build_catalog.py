@@ -81,6 +81,35 @@ def compare(models: list[dict]) -> str:
             + "\n".join(body) + "\n          </tbody>\n        </table>")
 
 
+VS_ROWS = [
+    ("Thai CER · Same test, lower is clearer", "bench_cer"),
+    ("CER ของประโยคที่ไม่มีรุ่นไหนเคยเทรน · Sentences no model trained on", "bench_cer_unseen"),
+    ("ขนาด · Size", lambda m: f'{m["size"]} · {m["size_note"]}'),
+    ("เวลาต่อประโยค · Time per sentence", "bench_time"),
+    ("เสียง · Voices", "voices"),
+    ("ภาษา · Languages", "languages"),
+    ("สัญญาอนุญาต · License", "license"),
+]
+
+
+def versus(groups: list[dict], models: list[dict]) -> str:
+    """Our model next to the closest open Thai model, one small table per pair."""
+    ours = {m["catno"]: m for m in models}
+    out = []
+    for g in groups:
+        ms = [{**ours[m["ours"]], **m} if "ours" in m else m for m in g["models"]]
+        head = "".join(
+            f'<th scope="col" style="--tape-ink: {e(m.get("ink", "#8A8078"))}"><a href="{e(m.get("page") or m["href"])}">'
+            f'<span class="catno">{e(m.get("catno") or m["by"])}</span> {e(m["name"])}</a></th>' for m in ms)
+        body = "\n".join(
+            f'          <tr><th scope="row">{bi(label)}</th>'
+            + "".join(f"<td>{bi(key(m) if callable(key) else m[key])}</td>" for m in ms) + "</tr>" for label, key in VS_ROWS)
+        out.append(f'        <h3 class="versus-title">{bi(g["title"])}</h3>\n'
+                   f'        <table class="tbl compare" style="--n: {len(ms)}">\n          <thead><tr><td></td>{head}</tr></thead>\n'
+                   f'          <tbody>\n{body}\n          </tbody>\n        </table>')
+    return "\n".join(out)
+
+
 def mini(m: dict) -> str:
     langs = m["languages"].split(" · ")[-1]
     return f'''          <li><a class="mini" href="{e(m["page"])}" style="--tape-ink: {e(m["ink"])}; --tape-on-ink: {e(m["ink_text"])}">
@@ -103,11 +132,13 @@ def put(page: str, marker: str, block: str) -> str:
 
 
 def main() -> None:
-    models = json.loads((DOCS / "assets/data/models.json").read_text(encoding="utf-8"))["models"]
+    data = json.loads((DOCS / "assets/data/models.json").read_text(encoding="utf-8"))
+    models = data["models"]
     p = DOCS / "index.html"
     page = p.read_text(encoding="utf-8")
     page = put(page, "shelf", "\n".join(spine(m) for m in models))
     page = put(page, "compare", compare(models))
+    page = put(page, "versus", versus(data["versus"], models))
     page = put(page, "cover-models", "\n".join(mini(m) for m in models))
     p.write_text(page, encoding="utf-8")
     print(f"{len(models)} models -> {p}")

@@ -335,6 +335,11 @@ kbd { font: 500 .78rem var(--mono); border: 1px solid var(--shell-line); border-
 .compare td { padding: 10px 14px 10px 0; }
 .compare .en { display: block; font-size: .82rem; color: var(--ink-3); }
 
+/* our models against other open Thai models: one small table per size class */
+.versus-title { font-size: 1rem; font-weight: 700; margin: 22px 0 10px; }
+.versus-title .en { display: inline; margin-left: .5em; font-weight: 400; font-size: .86rem; color: var(--ink-3); }
+.compare + .versus-title { margin-top: 36px; }
+
 /* model page with pre-rendered samples (RTS-02): moss cover, sun hub, side A/B voices */
 .moss-page .cover { background: var(--moss); color: var(--paper); }
 .moss-page .cover::before { opacity: .55; }

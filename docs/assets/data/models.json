@@ -1,5 +1,5 @@
 {
- "note": "The Rangsiman TTS catalog. One entry per released model, newest last. tools/build_catalog.py writes the shelf and the comparison table in docs/index.html from this file.",
+ "note": "The Rangsiman TTS catalog. One entry per released model, newest last. 'versus' holds the comparison with other open Thai models. tools/build_catalog.py writes the shelf and both comparison tables in docs/index.html from this file.",
  "models": [
   {
    "catno": "RTS-01",
@@ -16,8 +16,8 @@
    "voices": "10",
    "size": "102 MB",
    "size_note": "int8",
-   "thai_cer": "0.116",
-   "cer_method": "Whisper-medium, 80 Thai test sentences",
+   "thai_cer": "0.119",
+   "cer_method": "Whisper-medium, 69 Thai sentences not in the training data",
    "license": "OpenRAIL-M",
    "commercial": "ได้ ตามเงื่อนไข · Yes, with use restrictions",
    "base": "Supertonic-3 (Supertone), fine-tuned",
@@ -25,7 +25,10 @@
    "try_href": "tts/#demo",
    "pick_if": "ใช้ภาษาไทยเป็นหลัก และอยากได้เสียงให้เลือกมากกว่า · You mainly need Thai and want more voices to choose from.",
    "hf": "https://huggingface.co/thasaladev/rangsiman-tts",
-   "github": "https://github.com/thasala-dev/rangsiman-tts"
+   "github": "https://github.com/thasala-dev/rangsiman-tts",
+   "bench_cer": "0.119",
+   "bench_cer_unseen": "0.141",
+   "bench_time": "0.62 s · RTF 0.19"
   },
   {
    "catno": "RTS-02",
@@ -53,7 +56,54 @@
    "sample_text": "วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد กันนะ",
    "pick_if": "ต้องการไทยปนอังกฤษหรืออาหรับ ไฟล์เล็ก หรือสัญญาอนุญาต Apache-2.0 · You need Thai mixed with English or Arabic, a small download, or an Apache-2.0 license.",
    "hf": "https://huggingface.co/thasaladev/rangsiman-moss-tts",
-   "github": "https://github.com/thasala-dev/rangsiman-moss-tts"
+   "github": "https://github.com/thasala-dev/rangsiman-moss-tts",
+   "bench_cer": "0.160",
+   "bench_cer_unseen": "0.171",
+   "bench_time": "0.13 s · RTF 0.05"
+  }
+ ],
+ "versus": [
+  {
+   "title": "ขนาดกลาง หลายเสียง · Mid size, several voices",
+   "models": [
+    {
+     "ours": "RTS-01"
+    },
+    {
+     "name": "MakHamTTS",
+     "by": "PyThaiNLP",
+     "href": "https://huggingface.co/pythainlp/MakHamTTS",
+     "voices": "2",
+     "size": "326 MB",
+     "size_note": "fp32",
+     "languages": "ไทย · Thai",
+     "license": "Apache-2.0",
+     "bench_cer": "0.053",
+     "bench_cer_unseen": "0.059",
+     "bench_time": "0.38 s · RTF 0.16"
+    }
+   ]
+  },
+  {
+   "title": "ขนาดเล็กสำหรับเว็บและมือถือ · Small, for web and mobile",
+   "models": [
+    {
+     "ours": "RTS-02"
+    },
+    {
+     "name": "MakHam Paradee",
+     "by": "PyThaiNLP",
+     "href": "https://huggingface.co/pythainlp/MakHamTTS",
+     "voices": "1",
+     "size": "8.5 MB",
+     "size_note": "int8",
+     "languages": "ไทย · Thai",
+     "license": "Apache-2.0",
+     "bench_cer": "0.058",
+     "bench_cer_unseen": "0.066",
+     "bench_time": "0.02 s · RTF 0.007"
+    }
+   ]
   }
  ]
 }
