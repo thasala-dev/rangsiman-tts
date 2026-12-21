@@ -30,9 +30,9 @@ Thai goes in as phonemes with tones: a bundled G2P (PyThaiTTS FastThaiG2P) turns
 
 - 10 voices: mali, fah, dao, pim, nam (female); tawan, khun, krit, nont, chai (male). Thai names: มะลิ ฟ้า ดาว พิม น้ำ ตะวัน คุณ กฤต นนท์ ชัย.
 - `lang="th"` through `rangsiman_tts.RangsimanTTS`; Thai speed 1.0.
-- Weights are non-commercial (TSync2 training data is CC BY-NC-SA); code is CC0. The page must keep the non-commercial notice and the no-impersonation notice next to the demo.
+- Weights (v2.0-preview) are OpenRAIL-M: commercial use allowed, use restrictions apply; code is CC0. v1.0 and v1.1 are retired and non-commercial. The page must keep the use-restriction and no-impersonation notice next to the demo.
 - No native-listener tone rating yet; CER measures intelligibility, not naturalness. Do not claim naturalness scores.
-- v1.1 (Common Voice data, teen voices) is in training and not released; do not present it as available.
+- v2.0-preview is less accurate than the retired v1.1 (CER 0.116 vs 0.088, 80 sentences); say so next to the results.
 
 ## Brand Commitments
 
@@ -52,5 +52,5 @@ Thai goes in as phonemes with tones: a bundled G2P (PyThaiTTS FastThaiG2P) turns
 
 1. Let them hear it first: the demo is the proof.
 2. Numbers are measured and labelled with how they were measured.
-3. Honest limits sit next to the claims (non-commercial, tones not yet listener-rated).
+3. Honest limits sit next to the claims (preview accuracy, tones not yet listener-rated).
 4. Thai first, English alongside.

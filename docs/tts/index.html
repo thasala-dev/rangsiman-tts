@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangsiman TTS v1.1 · แปลงข้อความเป็นเสียงพูดภาษาไทย 12 เสียง รันบน CPU (RTS-01)</title>
-<meta name="description" content="Text-to-Speech ภาษาไทย 12 เสียง อ่านจากหน่วยเสียงและวรรณยุกต์ ขนาด 102 MB รันบน CPU เร็วกว่าเวลาจริง ลองฟังสดในเบราว์เซอร์ได้ ใช้งานแบบไม่เชิงพาณิชย์">
+<title>Rangsiman TTS v2.0 preview · แปลงข้อความเป็นเสียงพูดภาษาไทย 10 เสียง รันบน CPU (RTS-01)</title>
+<meta name="description" content="Text-to-Speech ภาษาไทย 10 เสียง อ่านจากหน่วยเสียงและวรรณยุกต์ ขนาด 102 MB รันบน CPU เร็วกว่าเวลาจริง ลองฟังสดในเบราว์เซอร์ได้ ใช้เชิงพาณิชย์ได้ตามเงื่อนไข OpenRAIL-M">
 <link rel="canonical" href="https://thasala-dev.github.io/rangsiman-tts/tts/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F26A1B">
@@ -18,16 +18,16 @@
 <meta property="og:locale" content="th_TH">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://thasala-dev.github.io/rangsiman-tts/tts/">
-<meta property="og:title" content="Rangsiman TTS v1.1 · เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องคุณ">
-<meta property="og:description" content="Thai text-to-speech in 12 voices, 102 MB int8 ONNX, faster than real time on CPU. Try it live in your browser.">
-<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta property="og:title" content="Rangsiman TTS v2.0 preview · เสียงพูดภาษาไทย 10 เสียง รันบนเครื่องคุณ">
+<meta property="og:description" content="Thai text-to-speech in 10 voices, 102 MB int8 ONNX, faster than real time on CPU. Commercial use allowed under OpenRAIL-M. Try it live in your browser.">
+<meta property="og:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rangsiman TTS v1.1 · เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องคุณ">
-<meta name="twitter:description" content="Thai text-to-speech in 12 voices, 102 MB int8 ONNX, faster than real time on CPU. Try it live in your browser.">
-<meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png">
+<meta name="twitter:title" content="Rangsiman TTS v2.0 preview · เสียงพูดภาษาไทย 10 เสียง รันบนเครื่องคุณ">
+<meta name="twitter:description" content="Thai text-to-speech in 10 voices, 102 MB int8 ONNX, faster than real time on CPU. Commercial use allowed under OpenRAIL-M. Try it live in your browser.">
+<meta name="twitter:image" content="https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png?v=2">
 <meta name="twitter:image:alt" content="Rangsiman TTS: an orange cassette-style cover with the sun logo and the title Rangsiman TTS">
 
 <script type="application/ld+json">
@@ -38,17 +38,16 @@
    "@type": "SoftwareApplication",
    "name": "Rangsiman TTS",
    "alternateName": "RTS-01",
-   "softwareVersion": "1.1",
-   "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 12 voices; the int8 ONNX model is 102 MB and runs on CPU.",
+   "softwareVersion": "2.0-preview",
+   "description": "Thai text-to-speech model fine-tuned from Supertonic-3. Thai text is converted to phonemes with tones and spoken in 10 voices; the int8 ONNX model is 102 MB and runs on CPU.",
    "applicationCategory": "DeveloperApplication",
    "operatingSystem": "Windows, macOS, Linux, Web browser",
    "inLanguage": [
-    "th",
-    "en"
+    "th"
    ],
    "url": "https://thasala-dev.github.io/rangsiman-tts/tts/",
    "downloadUrl": "https://huggingface.co/thasaladev/rangsiman-tts",
-   "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png",
+   "image": "https://thasala-dev.github.io/rangsiman-tts/assets/img/og.png?v=2",
    "isAccessibleForFree": true,
    "offers": {
     "@type": "Offer",
@@ -97,7 +96,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Rangsiman TTS v1.1",
+     "name": "Rangsiman TTS v2.0 preview",
      "item": "https://thasala-dev.github.io/rangsiman-tts/tts/"
     }
    ]
@@ -141,9 +140,9 @@
     <section class="cover" id="top" aria-labelledby="title">
       <div class="cover-copy">
         <h1 id="title" lang="en">Rangsiman <span>TTS</span></h1>
-        <p class="hook">เสียงพูดภาษาไทย 12 เสียง รันบนเครื่องของคุณ ไม่ต้องใช้ GPU<br>
-          <span lang="en">Thai text-to-speech that runs on your own device. 12 voices, about 100 MB, CPU only.</span></p>
-        <p class="catalog"><span class="catno">RTS-01 <i aria-hidden="true">/</i></span> <span>v1.1 <i aria-hidden="true">/</i></span> <span>G2P + วรรณยุกต์ <i aria-hidden="true">/</i></span> <span>12 voices <i aria-hidden="true">/</i></span> <span>~100 MB int8 <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>+ 31 languages of Supertonic&#8209;3 <i aria-hidden="true">/</i></span> <span>Non-commercial</span></p>
+        <p class="hook">เสียงพูดภาษาไทย 10 เสียง รันบนเครื่องของคุณ ไม่ต้องใช้ GPU<br>
+          <span lang="en">Thai text-to-speech that runs on your own device. 10 voices, about 100 MB, CPU only.</span></p>
+        <p class="catalog"><span class="catno">RTS-01 <i aria-hidden="true">/</i></span> <span>v2.0 preview <i aria-hidden="true">/</i></span> <span>G2P + วรรณยุกต์ <i aria-hidden="true">/</i></span> <span>10 voices <i aria-hidden="true">/</i></span> <span>~100 MB int8 <i aria-hidden="true">/</i></span> <span>ONNX Runtime <i aria-hidden="true">/</i></span> <span>ใช้เชิงพาณิชย์ได้ · Commercial use OK</span></p>
         <div class="cover-links">
           <a class="btn line" href="https://huggingface.co/thasaladev/rangsiman-tts"><img src="../assets/img/hf-logo.svg" alt="" width="24" height="22" class="btn-logo">โมเดลบน Hugging Face</a>
           <a class="btn line" href="#install">ติดตั้ง · Install</a>
@@ -198,7 +197,7 @@
             <ol class="session" id="demo-session" aria-label="เสียงที่สร้างแล้ว · Your clips"></ol>
           </form>
         </div>
-        <p class="deck-legal">ใช้เพื่อการวิจัยและไม่ใช่เชิงพาณิชย์ ห้ามใช้เลียนเสียงบุคคลจริงหรือหลอกลวง · Non-commercial use only; do not use it to impersonate real people.</p>
+        <p class="deck-legal">ใช้เชิงพาณิชย์ได้ตามเงื่อนไข OpenRAIL-M ห้ามใช้เลียนเสียงบุคคลจริงหรือหลอกลวง และต้องแจ้งว่าเสียงสร้างด้วยเครื่อง · Commercial use is allowed under OpenRAIL-M. Do not impersonate real people, and say that the audio is machine generated.</p>
       </div>
     </section>
 
@@ -211,7 +210,7 @@
         </article>
         <article>
           <h3>เสียงเดิมของ Supertonic&#8209;3<span lang="en">Its voices, kept</span></h3>
-          <p>Thai is spoken in 10 named voices built on Supertonic&#8209;3's presets, plus two younger voices made from fah and tawan (ฟ้าใส, ตะวันน้อย). During training the model rehearsed on latents the original Supertonic&#8209;3 generated with those voices, which kept them intact.</p>
+          <p>Thai is spoken in 10 named voices built on Supertonic&#8209;3's presets. During training the model rehearsed on latents the original Supertonic&#8209;3 generated with those voices, which kept them intact.</p>
         </article>
         <article>
           <h3>เล็กและเร็ว<span lang="en">Small and fast</span></h3>
@@ -222,7 +221,7 @@
 
     <section class="panel" id="results" aria-labelledby="results-title">
       <h2 id="results-title" class="panel-title">ผลการวัด · Results</h2>
-      <p class="lead">Intelligibility is the character error rate (CER) of Whisper-medium with Thai forced, on 20 Thai test sentences, int8 model at speed 1.0. Lower is better.</p>
+      <p class="lead">Intelligibility is the character error rate (CER) of Whisper-medium with Thai forced, on 80 Thai test sentences, int8 model at speed 1.0. Lower is better. Recommended voices: มะลิ mali, ฟ้า fah and ตะวัน tawan.</p>
       <div class="results-grid">
         <div class="results-tracks">
           <h3>CER ต่อเสียง · CER by voice</h3>
@@ -239,20 +238,18 @@
           </table>
         </div>
       </div>
-      <p class="fine">Tones have not yet been rated by native listeners. CER measures intelligibility, not naturalness.</p>
+      <p class="fine">This is a preview: it makes more pronunciation errors than the retired v1.1. Tones have not been measured or rated by native listeners. CER measures intelligibility, not naturalness.</p>
     </section>
 
     <section class="panel" id="how" aria-labelledby="how-title">
       <h2 id="how-title" class="panel-title">ทำงานอย่างไร · How it was made</h2>
       <ol class="steps">
         <li><b>Convert.</b> Supertonic-3's ONNX graphs are converted to trainable PyTorch, and the original tensor names are recovered by content hash.</li>
-        <li><b>Encode.</b> Thai speech is encoded into the 144-channel latent space that Supertonic-3's vocoder consumes, using the community speech encoder. The vocoder stays frozen.</li>
-        <li><b>Stage A.</b> Learn Thai character embeddings, which were untrained in the original.</li>
-        <li><b>Stage B.</b> Unfreeze the text encoder, the duration predictor, and attention and norms in the vector field (14.8M params). Train on TSync2.</li>
-        <li><b>Stage C.</b> Train on mixed data: TSync2, Porjai (21.7 h, many speakers), and rehearsal latents from the original model's 10 voices.</li>
-        <li><b>Stage D · G2P.</b> Thai text goes through FastThaiG2P (PyThaiTTS) and becomes 50 phoneme and tone units, each mapped to an unused symbol in Supertonic-3's character table. Tone accuracy rose from 0.38 to 0.57 compared with letter input.</li>
-        <li><b>Stage F · v1.1.</b> Add Common Voice 17.0 Thai (28,422 clips, about 26 h, many speakers) and train 6,000 more steps on Porjai + Common Voice, TSync2 and rehearsal latents.</li>
-        <li><b>Younger voices.</b> With the network frozen, learn a style from fah's and tawan's own speech shifted up 3 semitones (pitch and formants), then mix it with the original style to keep it clear: ฟ้าใส fahsai and ตะวันน้อย tawannoi. No other person's voice is used.</li>
+        <li><b>Encode.</b> Thai speech is encoded into the 144-channel latent space that Supertonic-3's vocoder consumes, using a speech encoder we trained from scratch on Common Voice Thai and Supertonic-3's own output. The vocoder stays frozen.</li>
+        <li><b>Data.</b> 46.5 h of Common Voice 17.0 Thai (51,324 clips, CC0), 15.8 h of synthetic Thai speech generated with MOSS-TTS v1.5 (Apache-2.0), and 1.6 h of rehearsal latents from the original Supertonic-3. No non-commercial data.</li>
+        <li><b>Stage A.</b> Start again from Supertonic-3 and learn Thai character embeddings, which were untrained in the original.</li>
+        <li><b>Stage B.</b> Unfreeze the text encoder, the duration predictor, and attention and norms in the vector field (14.8M params).</li>
+        <li><b>G2P stage.</b> Thai text goes through FastThaiG2P (PyThaiTTS) and becomes 50 phoneme and tone units, each mapped to an unused symbol in Supertonic-3's character table. Train 18,000 steps on the mixed data; the checkpoint was chosen on 80-sentence CER.</li>
         <li><b>Export.</b> Trained weights are written back into the original ONNX files, so the graph and I/O are unchanged. Weights are then compressed to int8.</li>
       </ol>
     </section>
@@ -275,7 +272,7 @@ from rangsiman_tts import RangsimanTTS   # supertonic.TTS + lang="th"
 
 tts = RangsimanTTS(model_dir=model_dir)
 wav, dur = tts.synthesize("สวัสดีครับ วันนี้อากาศดีมาก",
-                          voice_style=tts.get_voice_style("fah"), lang="th")
+                          voice_style=tts.get_voice_style("mali"), lang="th")
 tts.save_audio(wav, "hello.wav")</code></pre>
         <pre class="code" data-panel="norm" hidden><code># thai_to_phonemes(): numbers/abbreviations -> Thai words -> IPA (FastThaiG2P) -> model symbols
 from rangsiman_g2p import thai_to_phonemes, phonemes_to_ipa
@@ -284,10 +281,10 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
 # RangsimanTTS(lang="th") does this for you. With plain supertonic.TTS use:
 # tts.synthesize(thai_to_phonemes(text), voice_style=..., lang="na", speed=1.0)</code></pre>
         <pre class="code" data-panel="local" hidden><code>tts = TTS(model_dir="path/to/rangsiman-tts", auto_download=False)
-# voices: mali fah dao pim nam fahsai (F) · tawan khun krit nont chai tawannoi (M)
-# also by Thai name ("มะลิ") or Supertonic-3 ID ("F1"); TH1 (TSync2), TH2 (Porjai)
+# voices: mali fah dao pim nam (F) · tawan khun krit nont chai (M)
+# also by Thai name ("มะลิ") or Supertonic-3 ID ("F1")
 # Thai: RangsimanTTS(...).synthesize(text, ..., lang="th")  (G2P + speed 1.0 built in)
-# other languages keep their Supertonic-3 codes (en, ko, vi, ...)</code></pre>
+# other Supertonic-3 languages still load (en, ko, vi, ...) but are not evaluated in this version</code></pre>
       </div>
     </section>
 
@@ -296,7 +293,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
       <div class="license-cols">
         <div>
           <h3>Model weights · BigScience OpenRAIL-M</h3>
-          <p>The weights are a derivative of Supertone/supertonic-3, so the original license and its use restrictions apply. Because TSync2 data is non-commercial, the model is released for <b>non-commercial use only</b>.</p>
+          <p>The weights are a derivative of Supertone/supertonic-3, so the original license and its use restrictions apply. <b>Commercial use is allowed</b>; the uses listed in Attachment A of the license are not. If you distribute the model or offer it as a service, pass on the same restrictions. The retired v1.0 and v1.1 stay non-commercial.</p>
           <a class="textlink" href="https://huggingface.co/thasaladev/rangsiman-tts/blob/main/LICENSE">License text</a>
         </div>
         <div>
@@ -305,7 +302,7 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
           <a class="textlink" href="https://github.com/thasala-dev/rangsiman-tts/blob/main/LICENSE-CODE.md">Details</a>
         </div>
       </div>
-      <p class="credits"><b>Data credits.</b> TSync2 corpus © NECTEC (CC BY-NC-SA 3.0). Porjai Thai voice dataset (central) © CMKL University (CC BY-SA 4.0). Common Voice 17.0 Thai, Mozilla Foundation (CC0 1.0). Base model: Supertonic-3 by Supertone Inc. (OpenRAIL-M). G2P: FastThaiG2P from <a href="https://github.com/PyThaiNLP/pythaitts">PyThaiTTS</a> (Apache-2.0).</p>
+      <p class="credits"><b>Data credits.</b> Common Voice 17.0 Thai, Mozilla Foundation (CC0 1.0). Synthetic Thai speech generated with MOSS-TTS v1.5 by OpenMOSS (Apache-2.0). Base model: Supertonic-3 by Supertone Inc. (OpenRAIL-M). G2P: FastThaiG2P from <a href="https://github.com/PyThaiNLP/pythaitts">PyThaiTTS</a> (Apache-2.0).</p>
       <p class="credits">Rangsiman TTS is a community project, not affiliated with or endorsed by Supertone Inc.</p>
       <ul class="brand-links">
         <li><a href="https://github.com/thasala-dev/rangsiman-tts" aria-label="Rangsiman TTS on GitHub" title="GitHub"><img src="../assets/img/github-mark.svg" alt="" width="28" height="28"></a></li>
@@ -341,6 +338,6 @@ print(phonemes_to_ipa(p))   # IPA with tone letters, e.g. raː˧kʰaː˧ ...
 </svg>
 
 <script src="../assets/js/main.js?v=9"></script>
-<script src="../assets/js/demo.js?v=14"></script>
+<script src="../assets/js/demo.js?v=15"></script>
 </body>
 </html>

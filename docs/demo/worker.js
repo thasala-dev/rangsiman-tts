@@ -7,8 +7,8 @@
 
 const ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const REPO = "https://huggingface.co/thasaladev/rangsiman-tts/resolve/";
-const REVISION = "v1.1"; // a tag on the Hub, so the files match MODEL_VERSION
-const MODEL_VERSION = "v1.1-web1";
+const REVISION = "v2.0-preview"; // a tag on the Hub, so the files match MODEL_VERSION
+const MODEL_VERSION = "v2.0-preview-web1";
 const CACHE = "rangsiman-tts-" + MODEL_VERSION;
 // ONNX Runtime's WebAssembly engine, fetched by us (with progress, cached) instead of silently on first use
 const ENGINE = ORT + "ort-wasm-simd-threaded.wasm";
@@ -17,8 +17,8 @@ const ENGINE_CACHE = "rangsiman-tts-ort-1.31.1";
 const G2P_VERSION = "g2p1";
 const G2P_CACHE = "rangsiman-tts-" + G2P_VERSION;
 const MODELS = ["duration_predictor", "text_encoder", "vector_estimator", "vocoder"];
-// weight-only int8 vector estimator: ~2x faster in WebAssembly than the dynamic-int8 one, same accuracy
-const FILE = (m) => (m === "vector_estimator" ? "onnx_web/vector_estimator.onnx" : `onnx/${m}.onnx`);
+// since v2.0 the released vector estimator is weight-only int8, which is also the fast one in WebAssembly
+const FILE = (m) => `onnx/${m}.onnx`;
 
 import { initG2P, phonemes } from "./g2p/g2p.js?v=1"; // bump ?v= on worker.js and here when the code changes
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs";

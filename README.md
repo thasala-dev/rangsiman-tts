@@ -3,7 +3,7 @@
 Thai text-to-speech built by fine-tuning [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3). It reads Thai through a bundled phoneme-and-tone G2P, speaks in Supertonic-3's 10 preset voices, is about 100 MB (int8 ONNX) and runs on CPU.
 
 - **Project page and samples:** https://thasala-dev.github.io/rangsiman-tts
-- **Model:** https://huggingface.co/thasaladev/rangsiman-tts (OpenRAIL-M, **non-commercial**)
+- **Model:** https://huggingface.co/thasaladev/rangsiman-tts (v2.0-preview, OpenRAIL-M: commercial use allowed, use restrictions apply)
 
 This repository holds the code that built the model: conversion, data preparation, training, evaluation, export and compression. The code is CC0. Weights and data are not in this repo.
 
@@ -22,7 +22,7 @@ sys.path.insert(0, model_dir)                 # Thai front-end ships with the mo
 from rangsiman_tts import RangsimanTTS        # supertonic.TTS + lang="th"
 
 tts = RangsimanTTS(model_dir=model_dir)
-wav, _ = tts.synthesize("ราคา 1,250 บาท", voice_style=tts.get_voice_style("fah"), lang="th")
+wav, _ = tts.synthesize("ราคา 1,250 บาท", voice_style=tts.get_voice_style("mali"), lang="th")
 tts.save_audio(wav, "out.wav")
 ```
 
@@ -48,13 +48,15 @@ Details, measurements and decisions are recorded in [THAI_FINETUNE_PLAN.md](THAI
 
 | Dataset | Use | License |
 |---|---|---|
-| TSync2 (NECTEC) | Stages A–C | CC BY-NC-SA 3.0 (non-commercial) |
-| Porjai Thai voice dataset, central (CMKL) | Stage C | CC BY-SA 4.0 |
-| Rehearsal latents from Supertonic-3 | Stage C | Derived from Supertonic-3 (OpenRAIL-M) |
+| Common Voice 17.0 Thai, 46.5 h | G2P stage | CC0 1.0 |
+| Synthetic Thai speech from MOSS-TTS v1.5, 15.8 h | All stages | Generated with an Apache-2.0 model |
+| Rehearsal latents from Supertonic-3, 1.6 h | G2P stage | Derived from Supertonic-3 (OpenRAIL-M) |
+
+The retired v1.0 and v1.1 also used TSync2 (CC BY-NC-SA 3.0) and Porjai (CC BY-SA 4.0), so those versions remain non-commercial. Some scripts and notes in this repository still describe them.
 
 ## License
 
 - **Code in this repository:** CC0 1.0. See [LICENSE-CODE.md](LICENSE-CODE.md).
-- **Model weights** (Hugging Face): BigScience OpenRAIL-M, inherited from Supertonic-3, for non-commercial use only because of the TSync2 data. See the model card.
+- **Model weights** (Hugging Face): BigScience OpenRAIL-M, inherited from Supertonic-3. Commercial use is allowed; the license's use restrictions apply and must be passed on. See the model card.
 
 Rangsiman TTS is a community project. It is not affiliated with or endorsed by Supertone Inc.

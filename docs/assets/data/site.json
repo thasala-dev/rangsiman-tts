@@ -31,12 +31,6 @@
    "th": "น้ำ"
   },
   {
-   "id": "fahsai",
-   "gender": "F",
-   "name": "fahsai",
-   "th": "ฟ้าใส"
-  },
-  {
    "id": "M1",
    "gender": "M",
    "name": "tawan",
@@ -65,74 +59,36 @@
    "gender": "M",
    "name": "chai",
    "th": "ชัย"
-  },
-  {
-   "id": "tawannoi",
-   "gender": "M",
-   "name": "tawannoi",
-   "th": "ตะวันน้อย"
   }
  ],
  "cer_by_voice": {
-  "F1": 0.037,
-  "F2": 0.037,
-  "F3": 0.225,
-  "F4": 0.094,
-  "F5": 0.05,
-  "fahsai": 0.037,
-  "M1": 0.037,
-  "M2": 0.1,
-  "M3": 0.07,
-  "M4": 0.064,
-  "M5": 0.069,
-  "tawannoi": 0.049
+  "F1": 0.068,
+  "F2": 0.078,
+  "F3": 0.128,
+  "F4": 0.117,
+  "F5": 0.105,
+  "M1": 0.076,
+  "M2": 0.151,
+  "M3": 0.178,
+  "M4": 0.119,
+  "M5": 0.137
  },
  "progress": [
   {
-   "name": "Supertonic-3, Thai script input",
-   "cer": "0.88"
+   "name": "Rangsiman TTS v1.1 (int8, retired)",
+   "cer": "0.088"
   },
   {
-   "name": "Romanization frontend (no training)",
-   "cer": "0.36–0.39"
-  },
-  {
-   "name": "Stage B, TSync2 only (10 sentences)",
-   "cer": "0.33"
-  },
-  {
-   "name": "Rangsiman TTS, letter input (int8)",
-   "cer": "0.112"
-  },
-  {
-   "name": "Rangsiman TTS v1.0, G2P input (int8)",
-   "cer": "0.075"
-  },
-  {
-   "name": "Rangsiman TTS v1.1, + Common Voice (int8, released) ← this model",
-   "cer": "0.078"
-  },
-  {
-   "name": "MakHam TTS (reference, Kokoro-82M + G2P)",
-   "cer": "0.034"
+   "name": "Rangsiman TTS v2.0 preview (int8, released) ← this model",
+   "cer": "0.116"
   }
  ],
  "size": [
   {
-   "name": "fp32",
-   "size": "398 MB",
-   "time": "≈0.85 s"
-  },
-  {
    "name": "int8 (released)",
    "size": "102 MB",
-   "time": "0.19 s",
+   "time": "0.64 s",
    "best": true
-  },
-  {
-   "name": "MakHam TTS (fp32 ONNX)",
-   "size": "325 MB",
-   "time": "0.41 s"
   }
  ]
 }

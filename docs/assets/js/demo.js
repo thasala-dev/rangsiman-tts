@@ -5,8 +5,8 @@ const SITE = new URL("../../", document.currentScript.src);
   const $ = (id) => document.getElementById(id);
   if (!$("demo-ui")) return;
   const VOICES = [["mali", "มะลิ", "หญิง"], ["fah", "ฟ้า", "หญิง"], ["dao", "ดาว", "หญิง"], ["pim", "พิม", "หญิง"],
-    ["nam", "น้ำ", "หญิง"], ["fahsai", "ฟ้าใส", "หญิง"], ["tawan", "ตะวัน", "ชาย"], ["khun", "คุณ", "ชาย"],
-    ["krit", "กฤต", "ชาย"], ["nont", "นนท์", "ชาย"], ["chai", "ชัย", "ชาย"], ["tawannoi", "ตะวันน้อย", "ชาย"]];
+    ["nam", "น้ำ", "หญิง"], ["tawan", "ตะวัน", "ชาย"], ["khun", "คุณ", "ชาย"],
+    ["krit", "กฤต", "ชาย"], ["nont", "นนท์", "ชาย"], ["chai", "ชัย", "ชาย"]];
   const EXAMPLES = ["สวัสดีครับ ยินดีต้อนรับ นี่คือระบบแปลงข้อความเป็นเสียงพูดภาษาไทย",
     "วันนี้อากาศดีมาก เหมาะกับการออกไปเดินเล่นที่สวนสาธารณะ",
     "ราคาสินค้าทั้งหมด 1,250 บาท จัดส่งภายใน 3 วันทำการ",
@@ -21,7 +21,7 @@ const SITE = new URL("../../", document.currentScript.src);
   let worker = null, nextId = 0, busy = false, stage = "g2p", ready = false;
   $("demo-ui").classList.add("idle");
   const pending = {};
-  const sizes = { engine: 14.85e6, duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.4e6, vocoder: 25.7e6 };
+  const sizes = { engine: 14.85e6, duration_predictor: 1.3e6, text_encoder: 9.8e6, vector_estimator: 65.6e6, vocoder: 25.7e6 };
   const got = {};
 
   // voices as the cassette tracklist: side A female, side B male
@@ -109,7 +109,7 @@ const SITE = new URL("../../", document.currentScript.src);
     $("demo-status").classList.remove("err");
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker(new URL("demo/worker.js?v=6", SITE), { type: "module" });
+    worker = new Worker(new URL("demo/worker.js?v=7", SITE), { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") {
         stage = d.key;
