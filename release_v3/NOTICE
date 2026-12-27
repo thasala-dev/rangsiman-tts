@@ -1,0 +1,25 @@
+Rangsiman TTS 3.0-preview
+Copyright 2026 thasaladev. Licensed under the Apache License, Version 2.0.
+
+The model is a modified version (fine-tuned for Thai, vocabulary extended, exported to ONNX and stored in int8) of
+  - Kokoro-82M, hexgrad (Apache-2.0)
+    https://huggingface.co/hexgrad/Kokoro-82M
+  whose architecture derives from StyleTTS 2 (MIT), https://github.com/yl4579/StyleTTS2
+
+It was trained on audio synthesized by the following models (all Apache-2.0):
+  - MOSS-TTS-Local-Transformer-v1.5, OpenMOSS Team
+    https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5
+  - MOSS-Audio-Tokenizer-v2, OpenMOSS Team
+    https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2
+  - MOSS-VoiceGenerator, OpenMOSS Team (used to design the synthetic voices)
+    https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator
+
+Training text: Mozilla Common Voice sentence collector (CC0-1.0), plus number, date and price templates written for
+this project.
+
+Installed separately, not included here: PyThaiTTS FastThaiG2P (Apache-2.0), PyThaiNLP (Apache-2.0), ONNX Runtime (MIT).
+Training clips were filtered with OpenAI Whisper (MIT). Whisper is not part of the model.
+
+The Python files (rangsiman_tts.py, rangsiman_g2p.py, thai_frontend.py) are dedicated to the public domain under CC0 1.0.
+
+Rangsiman TTS is a community project. It is not affiliated with or endorsed by hexgrad, OpenMOSS or PyThaiNLP.

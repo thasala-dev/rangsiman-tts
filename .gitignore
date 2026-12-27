@@ -1,6 +1,7 @@
 # large / licensed artifacts: weights go to Hugging Face (thasaladev/rangsiman-tts), not git
 /data/
 /runs/
+/kokoro_th/runs/
 /checkpoints/
 /export/
 thai_test/**/*.wav
@@ -13,3 +14,4 @@ __pycache__/
 /.claude/
 docs/_local_model
 docs/_local_web
+/kokoro_th/samples/

@@ -149,6 +149,7 @@ h1 span { font-weight: 300; }
 .track input:focus-visible + label { outline: 3px solid var(--paper); outline-offset: 2px; }
 
 .knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+.knobs.one { grid-template-columns: minmax(0, 24rem); }
 .knobs label { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .9rem; color: rgba(255, 253, 248, .8); }
 .knobs output { font-weight: 500; color: var(--paper); font-variant-numeric: tabular-nums; }
 .knobs input { grid-column: 1 / -1; width: 100%; accent-color: var(--sun); }

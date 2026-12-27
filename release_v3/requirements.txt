@@ -1,0 +1,4 @@
+onnxruntime>=1.20
+numpy
+pythainlp>=5.0
+pythaitts==1.0.0

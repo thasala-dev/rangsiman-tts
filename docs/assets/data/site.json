@@ -1,94 +1,61 @@
 {
  "voices": [
   {
-   "id": "F1",
+   "id": "mint",
    "gender": "F",
-   "name": "mali",
-   "th": "มะลิ"
+   "name": "mint",
+   "th": "มินต์"
   },
   {
-   "id": "F2",
+   "id": "kanya",
    "gender": "F",
-   "name": "fah",
-   "th": "ฟ้า"
+   "name": "kanya",
+   "th": "กัญญา"
   },
   {
-   "id": "F3",
-   "gender": "F",
-   "name": "dao",
-   "th": "ดาว"
-  },
-  {
-   "id": "F4",
-   "gender": "F",
-   "name": "pim",
-   "th": "พิม"
-  },
-  {
-   "id": "F5",
-   "gender": "F",
-   "name": "nam",
-   "th": "น้ำ"
-  },
-  {
-   "id": "M1",
+   "id": "korn",
    "gender": "M",
-   "name": "tawan",
-   "th": "ตะวัน"
+   "name": "korn",
+   "th": "กร"
   },
   {
-   "id": "M2",
+   "id": "kawin",
    "gender": "M",
-   "name": "khun",
-   "th": "คุณ"
-  },
-  {
-   "id": "M3",
-   "gender": "M",
-   "name": "krit",
-   "th": "กฤต"
-  },
-  {
-   "id": "M4",
-   "gender": "M",
-   "name": "nont",
-   "th": "นนท์"
-  },
-  {
-   "id": "M5",
-   "gender": "M",
-   "name": "chai",
-   "th": "ชัย"
+   "name": "kawin",
+   "th": "กวิน"
   }
  ],
  "cer_by_voice": {
-  "F1": 0.07,
-  "F2": 0.079,
-  "F3": 0.122,
-  "F4": 0.122,
-  "F5": 0.111,
-  "M1": 0.077,
-  "M2": 0.163,
-  "M3": 0.183,
-  "M4": 0.125,
-  "M5": 0.139
+  "mint": 0.062,
+  "kanya": 0.063,
+  "korn": 0.056,
+  "kawin": 0.065
  },
  "progress": [
   {
-   "name": "Rangsiman TTS v1.1 (int8, retired)",
+   "name": "Rangsiman TTS v1.1 (retired)",
    "cer": "0.091"
   },
   {
-   "name": "Rangsiman TTS v2.0 preview (int8, released) ← this model",
+   "name": "Rangsiman TTS v2.0 preview",
    "cer": "0.119"
+  },
+  {
+   "name": "Rangsiman TTS v3.0 preview ← this model",
+   "cer": "0.062"
   }
  ],
  "size": [
   {
-   "name": "int8 (released)",
-   "size": "102 MB",
-   "time": "0.64 s",
+   "name": "Python, all cores",
+   "size": "83 MB",
+   "time": "0.50 s",
    "best": true
+  },
+  {
+   "name": "Python, 4 threads",
+   "size": "83 MB",
+   "time": "0.66 s"
   }
  ]
 }

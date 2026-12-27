@@ -1,30 +1,48 @@
 # Rangsiman TTS
 
-Thai text-to-speech built by fine-tuning [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3). It reads Thai through a bundled phoneme-and-tone G2P, speaks in Supertonic-3's 10 preset voices, is about 100 MB (int8 ONNX) and runs on CPU.
+Thai text-to-speech that runs on your own computer or in the browser. Version 3 is a Thai fine-tune of [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M): 4 synthetic voices in one 83 MB ONNX file, with Thai read through a bundled phoneme-and-tone G2P.
 
-- **Project page and samples:** https://thasala-dev.github.io/rangsiman-tts
-- **Model:** https://huggingface.co/thasaladev/rangsiman-tts (v2.0-preview, OpenRAIL-M: commercial use allowed, use restrictions apply)
+- **Project page and live demo:** https://thasala-dev.github.io/rangsiman-tts
+- **Model:** https://huggingface.co/thasaladev/rangsiman-tts (v3.0-preview, Apache-2.0, commercial use allowed)
 
-This repository holds the code that built the model: conversion, data preparation, training, evaluation, export and compression. The code is CC0. Weights and data are not in this repo.
+This repository holds the code that built the model: data preparation, training, evaluation and export. Weights and data are not in this repo.
 
 ## Quick use
 
 ```bash
-pip install supertonic huggingface_hub pythainlp pythaitts
+pip install huggingface_hub onnxruntime numpy "pythainlp>=5.0" pythaitts==1.0.0
 ```
 
 ```python
 import sys
 from huggingface_hub import snapshot_download
 
-model_dir = snapshot_download("thasaladev/rangsiman-tts")
-sys.path.insert(0, model_dir)                 # Thai front-end ships with the model
-from rangsiman_tts import RangsimanTTS        # supertonic.TTS + lang="th"
+model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0-preview")
+sys.path.insert(0, model_dir)                 # the runtime ships with the model
+from rangsiman_tts import RangsimanTTS
 
-tts = RangsimanTTS(model_dir=model_dir)
-wav, _ = tts.synthesize("ราคา 1,250 บาท", voice_style=tts.get_voice_style("mali"), lang="th")
-tts.save_audio(wav, "out.wav")
+tts = RangsimanTTS()
+wav, sample_rate = tts.synthesize("ราคา 1,250 บาท", voice="mint")
+tts.save("out.wav", wav)
 ```
+
+## Version 3 code
+
+| Step | Script | What it does |
+|---|---|---|
+| Thai input | `kokoro_th/th_text.py` | Thai text to phoneme ids with tones, on a Thai token table of its own |
+| Data | `kokoro_th/prep.py`, `kokoro_th/align.py` | Prepares the synthetic speech and trains an aligner on it for phoneme timing |
+| Train | `kokoro_th/train.py` | Fine-tunes Kokoro-82M |
+| Evaluate | `kokoro_th/evaluate.py`, `kokoro_th/rescore.py` | CER per voice; `rescore.py` is the published measure (Whisper-medium) |
+| Export | `kokoro_th/export_onnx.py`, `kokoro_th/quantize.py` | One ONNX graph, then int8 weights |
+| Release | `release_v3/`, `tools/build_v3_release.py` | Python runtime, model card, and the folder that goes to Hugging Face |
+| Site | `docs/`, `tools/build_catalog.py` | GitHub Pages; `docs/demo/worker3.js` runs the model in the browser |
+
+The speech was generated with MOSS-TTS v1.5 (Apache-2.0) in four voices designed with MOSS-VoiceGenerator; the text comes from the Common Voice sentence collector (CC0) and templates of our own.
+
+# Version 2 and earlier
+
+Versions 1 and 2 were fine-tuned from [Supertone/supertonic-3](https://huggingface.co/Supertone/supertonic-3). The rest of this section describes them. The v2.0 files stay on Hugging Face under the tag `v2.0-preview`.
 
 ## Pipeline
 
@@ -54,11 +72,12 @@ Details, measurements and decisions are recorded in [THAI_FINETUNE_PLAN.md](THAI
 
 The retired v1.0 and v1.1 also used TSync2 (CC BY-NC-SA 3.0) and Porjai (CC BY-SA 4.0), so those versions remain non-commercial. Some scripts and notes in this repository still describe them.
 
-To retrain the current version, see `tools/train_v2_commercial.sh`; its model card is `MODEL_CARD_COMMERCIAL.md`.
+To retrain v2.0, see `tools/train_v2_commercial.sh`; its model card is `MODEL_CARD_COMMERCIAL.md`.
 
-## License
+# License
 
-- **Code in this repository:** CC0 1.0. See [LICENSE-CODE.md](LICENSE-CODE.md).
-- **Model weights** (Hugging Face): BigScience OpenRAIL-M, inherited from Supertonic-3. Commercial use is allowed; the license's use restrictions apply and must be passed on. See the model card.
+- **Code written for this project:** CC0 1.0. See [LICENSE-CODE.md](LICENSE-CODE.md), which also lists third-party code.
+- **v3.0 model and voices** (Hugging Face): Apache-2.0.
+- **v2.0 model:** BigScience OpenRAIL-M, inherited from Supertonic-3; its use restrictions apply and must be passed on. The retired v1.0 and v1.1 are non-commercial.
 
-Rangsiman TTS is a community project. It is not affiliated with or endorsed by Supertone Inc.
+Rangsiman TTS is a community project. It is not affiliated with or endorsed by hexgrad, OpenMOSS or Supertone Inc.
