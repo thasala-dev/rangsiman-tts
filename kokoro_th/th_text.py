@@ -1,6 +1,6 @@
 """Thai text -> Kokoro token ids.
 
-normalize_thai -> FastThaiG2P (PyThaiTTS, Apache-2.0) IPA -> one token per consonant, final stop, and vowel+tone.
+th_fix (numbers, abbreviations, word splits, corrected words) -> FastThaiG2P (PyThaiTTS, Apache-2.0) IPA -> one token per consonant, final stop, and vowel+tone.
 Keeping the tone on the vowel gives about 3 tokens a syllable, so each token still fits Kokoro's 25 ms frame grid,
 and pitch is conditioned on exactly the token that carries it. The new tokens are appended after Kokoro's own 178.
 Spaces between Thai phrases become the space token (a possible pause); word boundaries inside a phrase are not marked.
@@ -14,7 +14,6 @@ for _p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."), "/wor
         sys.path.insert(0, _p)
         break
 from rangsiman_g2p import CONSONANTS, FINALS, TONES, VOWELS, g2p, ipa_units  # noqa: E402
-from thai_frontend import normalize_thai  # noqa: E402
 
 N_BASE = 178
 PUNCT = {",": 3, ".": 4, "!": 5, "?": 6, " ": 16}
@@ -55,10 +54,22 @@ def word_tokens(units):
     return out if any(u not in _cons for u in out) else []
 
 
-def tokenize(text):
-    """Thai text -> list of ids without the surrounding 0 pads."""
-    ids = []
-    for part in re.findall(r"[^\s,.!?]+|[\s,.!?]+", normalize_thai(text)):
+_FIX = None
+
+
+def fix():
+    global _FIX
+    if _FIX is None:
+        from th_fix import Fix
+        _FIX = Fix(g2p())
+    return _FIX
+
+
+def words(text):
+    """Thai text -> (ids without the surrounding 0 pads, [(word, first token, last token + 1)])."""
+    from th_fix import read
+    ids, out = [], []
+    for part in re.findall(r"[^\s,.!?]+|[\s,.!?]+", read(text)):
         if re.match(r"[\s,.!?]", part):
             p = next((c for c in part if c in "?!.,"), " ")
             if ids and ids[-1] not in PAUSE_IDS:
@@ -66,11 +77,20 @@ def tokenize(text):
             elif ids and p != " ":
                 ids[-1] = PUNCT[p]
             continue
-        for w in ipa_units(g2p().convert(part)):
-            ids += [IDS[u] for u in word_tokens(w)]
+        for tok in fix().segment(part):
+            a = len(ids)
+            for w in ipa_units(fix().pron(tok)):
+                ids += [IDS[u] for u in word_tokens(w)]
+            if len(ids) > a:
+                out.append((tok, a, len(ids)))
     while ids and ids[-1] == PUNCT[" "]:
         ids.pop()
-    return ids
+    return ids, out
+
+
+def tokenize(text):
+    """Thai text -> list of ids without the surrounding 0 pads."""
+    return words(text)[0]
 
 
 def show(ids):

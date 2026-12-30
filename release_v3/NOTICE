@@ -20,6 +20,8 @@ this project.
 Installed separately, not included here: PyThaiTTS FastThaiG2P (Apache-2.0), PyThaiNLP (Apache-2.0), ONNX Runtime (MIT).
 Training clips were filtered with OpenAI Whisper (MIT). Whisper is not part of the model.
 
-The Python files (rangsiman_tts.py, rangsiman_g2p.py, thai_frontend.py) are dedicated to the public domain under CC0 1.0.
+th_pron.json corrects entries of the FastThaiG2P dictionary (PyThaiTTS) and is under its licence, Apache-2.0.
+
+The Python files (rangsiman_tts.py, rangsiman_g2p.py, th_fix.py, thai_frontend.py) are dedicated to the public domain under CC0 1.0.
 
 Rangsiman TTS is a community project. It is not affiliated with or endorsed by hexgrad, OpenMOSS or PyThaiNLP.

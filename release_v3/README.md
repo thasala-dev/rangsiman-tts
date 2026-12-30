@@ -22,7 +22,7 @@ Thai text-to-speech that runs on your own computer or in the browser, in one 83 
 
 | | |
 |---|---|
-| **Version** | 3.0-preview |
+| **Version** | 3.0.1-preview. Same model and voices as 3.0-preview; clock times, phone numbers, units, ๆ and 2,685 words are now read correctly |
 | **Base model** | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), fine-tuned for Thai |
 | **Language** | Thai |
 | **Voices** | 4 synthetic voices (2 female, 2 male), no voice cloning |
@@ -60,7 +60,7 @@ pip install huggingface_hub onnxruntime numpy "pythainlp>=5.0" pythaitts==1.0.0
 import sys
 from huggingface_hub import snapshot_download
 
-model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0-preview")
+model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0.1-preview")
 sys.path.insert(0, model_dir)
 from rangsiman_tts import RangsimanTTS
 
@@ -79,10 +79,10 @@ Character error rate (CER, lower is better) of Whisper-medium transcripts on 69 
 
 | Voice | Gender | CER |
 |---|---|---|
-| korn กร | Male | 0.056 |
-| mint มินต์ | Female | 0.062 |
-| kanya กัญญา | Female | 0.063 |
-| kawin กวิน | Male | 0.065 |
+| korn กร | Male | 0.053 |
+| mint มินต์ | Female | 0.063 |
+| kanya กัญญา | Female | 0.065 |
+| kawin กวิน | Male | 0.066 |
 | **Mean** | | **0.062** |
 
 Other models on the same sentences with the same measure:
@@ -91,7 +91,7 @@ Other models on the same sentences with the same measure:
 |---|---|---|
 | [MakHamTTS](https://huggingface.co/pythainlp/MakHamTTS), mean of 2 voices | 0.052 | 326 MB (fp32) |
 | MakHam Paradee | 0.058 | 8.5 MB (int8) |
-| **Rangsiman TTS 3.0-preview** | **0.062** | 82.9 MB |
+| **Rangsiman TTS 3.0.1-preview** | **0.062** | 82.9 MB |
 | Rangsiman TTS 2.0-preview, mean of 10 voices | 0.119 | 102.5 MB |
 
 How to read these numbers:
@@ -110,7 +110,8 @@ How to read these numbers:
 | `voices.json` | One 256-number style per voice |
 | `tokens.json` | Token ids: Thai consonants, final consonants, and vowels with their tone |
 | `config.json` | Sample rate, and `pace`, the model speed that users see as 1.0 |
-| `rangsiman_tts.py`, `rangsiman_g2p.py`, `thai_frontend.py` | Python runtime and Thai front end |
+| `rangsiman_tts.py`, `rangsiman_g2p.py`, `th_fix.py`, `thai_frontend.py` | Python runtime and Thai front end |
+| `th_pron.json` | 2,685 corrected word pronunciations, used before the FastThaiG2P dictionary |
 
 **ONNX interface.** `input_ids` [1, T] int64, with a 0 at both ends and at most 512 tokens; `style` [1, 256] float32; `speed` [1] float32, equal to `pace` times the user's speed. The outputs are `waveform` [S] and `durations` [T] in 25 ms frames. Set `session.disable_quant_qdq=1` to unpack the weights once at load. Thai letters are not a valid input: text must go through the bundled front end.
 
@@ -124,12 +125,12 @@ How to read these numbers:
 - **Voices.** All four were designed from text descriptions with [MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator). No real person was recorded or cloned.
 - **Filtering.** Clips were kept only if Whisper large-v3-turbo transcribed them with a CER of 0.05 or less.
 - **Steps.** 56,000 in total. The last 4,000 or so used only the 8.6 hours that Whisper-medium also transcribed almost without errors. In our tests that did not change the score measurably.
-- **Thai input.** Text becomes phonemes and tones with FastThaiG2P (PyThaiTTS). The phoneme timing comes from an aligner trained on these clips only.
+- **Thai input.** Numbers, clock times, phone numbers, units, common abbreviations and ๆ are written out first. Text then becomes phonemes and tones with FastThaiG2P (PyThaiTTS) and a list of corrected words. The phoneme timing comes from an aligner trained on these clips only.
 
 ## Limitations
 
 - English words inside Thai text are read with Thai sounds, and the model was not trained on them.
-- Clock times such as 12:30 and some abbreviations with dots are not expanded correctly. Write them out in words.
+- Less common abbreviations with dots are read letter by letter. Write them out in words.
 - Tongue twisters and rows of similar syllables, such as ไม้ใหม่ไม่ไหม้, are often unclear.
 - kawin has a weaker rising tone than the other voices.
 

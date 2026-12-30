@@ -12,3 +12,6 @@ JavaScript G2P in `docs/demo/g2p/` gives the same phonemes as `rangsiman_g2p.tha
 | `rangsiman_phonemes.json` | Rangsiman TTS phoneme carriers | CC0 |
 
 `tltk_tri.tsv` separates fields with U+0001 because some syllable keys are a literal tab.
+
+`th_fix.json`: tables of `kokoro_th/th_fix.py` and the corrected words of `kokoro_th/th_pron.json` (corrections to FastThaiG2P entries, Apache-2.0).
+Written by `tools/export_web_fix.py`; check with `tools/check_web_v3.py`.

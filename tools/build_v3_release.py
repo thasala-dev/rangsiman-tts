@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [ROOT, os.path.join(ROOT, "kokoro_th")]
 from th_text import IDS, N_TOKEN, PUNCT  # noqa: E402
 
-VERSION = "3.0-preview"
+VERSION = "3.0.1-preview"
 VOICES = dict(kanya=("กัญญา", "female"), mint=("มินต์", "female"), kawin=("กวิน", "male"), korn=("กร", "male"))
 
 src, out = sys.argv[1], os.path.join(ROOT, "export", "rangsiman-tts-v3")
@@ -33,6 +33,8 @@ dump("config.json", dict(model_type="rangsiman-tts", version=VERSION, base_model
                          pace=0.87))  # pace: the model speed that a user sees as 1.0
 for f in ("rangsiman_g2p.py", "thai_frontend.py"):
     shutil.copyfile(f"{ROOT}/{f}", f"{out}/{f}")
+for f in ("th_fix.py", "th_pron.json"):
+    shutil.copyfile(f"{ROOT}/kokoro_th/{f}", f"{out}/{f}")
 for f in os.listdir(ROOT + "/release_v3"):
     if os.path.isfile(f"{ROOT}/release_v3/{f}"):
         shutil.copyfile(f"{ROOT}/release_v3/{f}", f"{out}/{f}")

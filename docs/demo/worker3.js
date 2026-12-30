@@ -11,12 +11,12 @@ const CACHE = "rangsiman-tts-" + MODEL_VERSION;
 const ENGINE = ORT + "ort-wasm-simd-threaded.wasm";
 const ENGINE_CACHE = "rangsiman-tts-ort-1.31.1";
 // G2P data served with the site (docs/demo/g2p/data); bump when tools/export_web_g2p.py output changes
-const G2P_VERSION = "g2p1";
+const G2P_VERSION = "g2p2";
 const G2P_CACHE = "rangsiman-tts-" + G2P_VERSION;
 const MAX_TOKENS = 400;
 
-import { initG2P, convert, ipaUnits } from "./g2p/g2p.js?v=1";
-import { normalizeThai } from "./g2p/normalize.js";
+import { initG2P, parts, convert, ipaUnits } from "./g2p/g2p.js?v=2"; // bump ?v= here and on worker3.js (demo.js) when the code changes
+import { initFix, readThai, wordsIpa } from "./g2p/fix.js?v=1";
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs";
 ort.env.wasm.wasmPaths = ORT;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
@@ -61,14 +61,16 @@ async function init(modelBase) {
     if (old) await caches.delete(k).catch(() => {});
   }
   let done = 0;
-  const G2P_FILES = 8; // files initG2P asks for
+  const G2P_FILES = 9; // files initG2P asks for, and th_fix.json
   post("status", { key: "g2p", done, total: G2P_FILES });
-  await initG2P(async (name) => {
+  const g2pFile = async (name) => {
     const url = new URL("g2p/data/" + (name === "carriers" ? "rangsiman_phonemes.json" : name), import.meta.url).href;
     const t = await text(url, "g2p-file", G2P_CACHE);
     post("status", { key: "g2p", done: ++done, total: G2P_FILES });
     return t;
-  });
+  };
+  const [fix] = await Promise.all([g2pFile("th_fix.json"), initG2P(g2pFile)]);
+  initFix(JSON.parse(fix), parts());
   convert("สวัสดี");
   post("status", { key: "model" });
   [cfg, vocab, voices] = (await Promise.all(["config.json", "tokens.json", "voices.json"].map((f) => text(`${BASE}/${f}`, f)))).map((s) => JSON.parse(s));
@@ -93,7 +95,8 @@ const PAUSE = " ,.!?";
 export function thaiPhrases(s, maxChars = 150) {
   const out = [], len = (x) => [...x].length;
   for (const line of s.split(/\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/)) {
-    for (const part of normalizeThai(line).split(/[.!?。…]+|[,;:]\s+|\s{2,}|ฯลฯ/)) {
+    // full stops are looked at after readThai(): the dots of พ.ศ. and 3.5 are not ends of sentences
+    for (const part of line.split(/[,;:]\s+|\s{2,}(?![\sๆ])|[。…]+/).flatMap((c) => readThai(c).split(/[.!?]+/))) {
       let cur = "";
       for (const w of part.split(/\s+/).filter(Boolean)) {
         if (cur && len(cur) + 1 + len(w) > maxChars) { out.push(cur); cur = w; }
@@ -105,16 +108,17 @@ export function thaiPhrases(s, maxChars = 150) {
   return out;
 }
 
+// s: a phrase of thaiPhrases, so already through readThai()
 export function tokenWords(s, V) {
   const out = [], pause = new Set([...PAUSE].map((p) => V[p]));
-  for (const part of normalizeThai(s).match(/[^\s,.!?]+|[\s,.!?]+/g) || []) {
+  for (const part of s.match(/[^\s,.!?]+|[\s,.!?]+/g) || []) {
     if (/^[\s,.!?]/.test(part)) {
       const p = [...part].find((c) => "?!.,".includes(c)) || " ";
       if (out.length && !pause.has(out[out.length - 1][0])) out.push([V[p]]);
       else if (out.length && p !== " ") out[out.length - 1] = [V[p]];
       continue;
     }
-    for (const units of ipaUnits(convert(part))) {
+    for (const units of wordsIpa(part).flatMap(ipaUnits)) {
       let w = [], last = -1;
       for (const u of units) { // a tone belongs to the vowel before it
         if (TONES.has(u)) { if (last >= 0) { w[last] += u; last = -1; } }

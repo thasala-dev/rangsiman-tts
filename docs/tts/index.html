@@ -264,7 +264,7 @@ pip install "pythainlp>=5.0" pythaitts==1.0.0
 import sys
 from huggingface_hub import snapshot_download
 
-model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0-preview")
+model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0.1-preview")
 sys.path.insert(0, model_dir)            # the runtime ships with the model
 from rangsiman_tts import RangsimanTTS
 
@@ -277,8 +277,7 @@ wav, sr = tts.synthesize(text, voice="korn", speed=1.1)   # speed 0.5 to 2, defa
 tts = RangsimanTTS(threads=4)         # limit the CPU threads
 tts = RangsimanTTS(low_memory=True)   # about 470 MB of RAM instead of 690 MB, slightly slower
 
-# Long texts are split at punctuation and spaces, then joined with short pauses.
-# Write clock times such as 12:30 in words: they are not expanded correctly yet.</code></pre>
+# Long texts are split at punctuation and spaces, then joined with short pauses.</code></pre>
         <pre class="code" data-panel="old" hidden><code># The class and the voices changed in v3.0. Code written for v2.0 keeps working on the old files:
 model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v2.0-preview")
 # v2.0 needs the supertonic package and stays under OpenRAIL-M.</code></pre>
@@ -334,6 +333,6 @@ model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v2.0-preview
 </svg>
 
 <script src="../assets/js/main.js?v=10"></script>
-<script src="../assets/js/demo.js?v=16"></script>
+<script src="../assets/js/demo.js?v=17"></script>
 </body>
 </html>

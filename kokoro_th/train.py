@@ -87,12 +87,39 @@ class MelLoss(nn.Module):
         return sum(F.l1_loss(torch.log(m(a) + 1e-4), torch.log(m(b) + 1e-4)) for m in self.m) / len(self.m)
 
 
+def semitones(f):
+    return 12 * torch.log2(f.clamp(min=50) / 55)
+
+
+class PitchCritic(nn.Module):
+    """Judges a pitch contour given the tokens it belongs to, so the predictor cannot settle for the average contour."""
+
+    def __init__(self, h=96):
+        super().__init__()
+        self.emb = nn.Embedding(N_TOKEN, 48)
+        self.c = nn.ModuleList([nn.utils.parametrizations.weight_norm(nn.Conv1d(i, o, 5, st, 2)) for i, o, st in
+                                ((50, h, 1), (h, h, 2), (h, 2 * h, 2), (2 * h, 2 * h, 2), (2 * h, 2 * h, 1))])
+        self.o = nn.utils.parametrizations.weight_norm(nn.Conv1d(2 * h, 1, 3, 1, 1))
+
+    def forward(self, st, v, tok):
+        x = torch.cat([(st * v)[:, None], v[:, None], self.emb(tok).transpose(1, 2)], 1)
+        fm = []
+        for c in self.c:
+            x = F.leaky_relu(c(x), 0.1)
+            fm.append(x)
+        return self.o(x), fm
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--base", default="/work/kokoro_th/base")
     ap.add_argument("--max-cer", type=float, default=0, help="train only on clips this clear in <data>/cer_medium.jsonl")
+    ap.add_argument("--init", default="", help="start a new run from these weights (ema_*.pt) with a fresh optimizer")
+    ap.add_argument("--init-disc", default="", help="last.pt whose discriminator goes with --init")
+    ap.add_argument("--half-life", type=int, default=40000, help="steps in which the learning rate halves")
+    ap.add_argument("--w-tone", type=float, default=0, help="weight of the pitch-shape losses (semitones, movement, critic)")
     ap.add_argument("--steps", type=int, default=60000)
     ap.add_argument("--frames", type=int, default=6000, help="padded 25 ms frames per batch")
     ap.add_argument("--max-items", type=int, default=12)
@@ -120,6 +147,8 @@ def main():
     net.k.bert.eval()  # Albert dropout off; it keeps receiving gradients
     ema = {n: p.detach().clone() for n, p in net.named_parameters()}
     disc = MultiPeriodDiscriminator().to(dev)
+    crit = PitchCritic().to(dev)
+    oc = torch.optim.AdamW(crit.parameters(), 2e-4, betas=(0.8, 0.99))
     mel_fn, mel_loss = KokoroMel().to(dev), MelLoss().to(dev)
     emb = [net.k.bert.embeddings.word_embeddings.weight, net.k.text_encoder.embedding.weight, net.style]
     ei, bi = {id(p) for p in emb}, {id(p) for p in net.k.bert.parameters()}
@@ -134,13 +163,21 @@ def main():
         ck = torch.load(last, map_location=dev, weights_only=True)
         net.load_state_dict(ck["net"]); disc.load_state_dict(ck["disc"]); og.load_state_dict(ck["og"]); od.load_state_dict(ck["od"])  # noqa: E702
         ema, step = ck["ema"], ck["step"]
+        if "crit" in ck:
+            crit.load_state_dict(ck["crit"]); oc.load_state_dict(ck["oc"])  # noqa: E702
         rng.seed(1000 + step)
         del ck
         print("resumed at", step, flush=True)
+    elif a.init:
+        net.load_state_dict(torch.load(a.init, map_location=dev, weights_only=True)["net"])
+        ema = {n: p.detach().clone() for n, p in net.named_parameters()}
+        if a.init_disc:
+            disc.load_state_dict(torch.load(a.init_disc, map_location="cpu", weights_only=True)["disc"])
+        print("started from", a.init, flush=True)
     log = open(a.out + "/log.jsonl", "a")
 
     def save():
-        torch.save(dict(net=net.state_dict(), ema=ema, disc=disc.state_dict(), og=og.state_dict(), od=od.state_dict(), step=step), last + ".tmp")
+        torch.save(dict(net=net.state_dict(), ema=ema, disc=disc.state_dict(), og=og.state_dict(), od=od.state_dict(), crit=crit.state_dict(), oc=oc.state_dict(), step=step), last + ".tmp")
         os.replace(last + ".tmp", last)
 
     @contextlib.contextmanager
@@ -180,7 +217,7 @@ def main():
             it = bucket_batches(C.rows, C.train, a.frames, rng, max_items=a.max_items)
         b = C.batch(it.pop(), dev)
         T, L, B = b["T"], b["L"], len(b["L"])
-        lr_k = min(1.0, (step + 1) / 500) * 0.5 ** (step / 40000)
+        lr_k = min(1.0, (step + 1) / 500) * 0.5 ** (step / a.half_life)
         for g, l0 in zip(og.param_groups, base_lr):
             g["lr"] = l0 * lr_k
         od.param_groups[0]["lr"] = 2 * a.lr * lr_k
@@ -212,6 +249,38 @@ def main():
         l_mel = mel_loss(wav[:, 0], y[:, 0])
         loss = 15 * l_mel + l_dur + 20 * l_ce + l_f0 + l_n
         parts = dict(mel=l_mel, dur=l_dur, ce=l_ce, f0=l_f0, n=l_n)
+        if a.w_tone:
+            fp, ft = f0_p.float(), b["f0"]
+            v = (ok2 & (ft > 50)).float()
+            sp, st_ = semitones(fp), semitones(ft)
+            l_st = (F.smooth_l1_loss(sp, st_, reduction="none") * v).sum() / v.sum()
+            l_mv = 0.0
+            for lag in (4, 10):  # 50 and 125 ms: the movement that tells the tones apart
+                w = v[:, lag:] * v[:, :-lag]
+                l_mv = l_mv + (F.smooth_l1_loss(sp[:, lag:] - sp[:, :-lag], st_[:, lag:] - st_[:, :-lag], reduction="none") * w).sum() / w.sum() / 2
+            tok = (aln * b["ids"][:, :, None]).sum(1).long().repeat_interleave(2, 1)
+            mid = torch.stack([semitones(ft[k][v[k] > 0]).median() for k in range(B)])[:, None]
+            np_, nt_ = (sp - mid) / 6, (st_ - mid) / 6
+            dr, dg = crit(nt_, v, tok)[0], crit(np_.detach(), v, tok)[0]
+            l_cd = ((1 - dr) ** 2).mean() + (dg ** 2).mean()
+            oc.zero_grad()
+            l_cd.backward()
+            nn.utils.clip_grad_norm_(crit.parameters(), 5.0)
+            oc.step()
+            parts |= dict(st=l_st, mv=l_mv, cd=l_cd)
+            loss = loss + a.w_tone * (l_st + 2 * l_mv)
+            if step >= 300:
+                crit.requires_grad_(False)
+                g_, fg_ = crit(np_, v, tok)
+                with torch.no_grad():
+                    fr_c = crit(nt_, v, tok)[1]
+                l_cg, l_cf = ((1 - g_) ** 2).mean(), sum(F.l1_loss(x, y_) for x, y_ in zip(fg_, fr_c))
+                loss = loss + a.w_tone * (l_cg + l_cf)
+                parts |= dict(cg=l_cg, cf=l_cf)
+                crit.requires_grad_(True)
+            with torch.no_grad():  # predicted pitch spread as a share of the teacher's
+                parts["spread"] = ((np_ - (np_ * v).sum(1, True) / v.sum(1, True)).pow(2) * v).sum().sqrt() / \
+                                  ((nt_ - (nt_ * v).sum(1, True) / v.sum(1, True)).pow(2) * v).sum().sqrt()
         if step >= a.adv_start:
             with torch.autocast("cuda", torch.bfloat16):
                 r, g, _, _ = disc(y, wav.detach())

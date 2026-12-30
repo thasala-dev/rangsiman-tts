@@ -22,18 +22,20 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rangsiman_g2p import TONES, VOWELS, g2p, ipa_units  # noqa: E402
-from thai_frontend import normalize_thai  # noqa: E402
+from th_fix import Fix, read  # noqa: E402
 
 _VOW, _TONE = {v for v, _ in VOWELS}, {t for t, _ in TONES}
-_BREAK = re.compile(r"[.!?。…]+|[,;:]\s+|\s{2,}|ฯลฯ")
+_BREAK = re.compile(r"[,;:]\s+|\s{2,}(?![\sๆ])|[。…]+")
+_FIX = None
 MAX_TOKENS = 400  # the text encoder takes 512 positions
 
 
 def thai_phrases(text, max_chars=150):
-    """Split text at punctuation, then at spaces, into phrases of at most max_chars where the text has spaces."""
+    """Text as it is spoken (numbers, times, abbreviations written out), split at punctuation, then at spaces,
+    into phrases of at most max_chars where the text has spaces."""
     out = []
-    # normalize first, line by line: the dots of พ.ศ. and 3.5 are not ends of sentences
-    for part in (p for line in text.splitlines() for p in _BREAK.split(normalize_thai(line))):
+    # full stops are looked at after read(): the dots of พ.ศ. and 3.5 are not ends of sentences
+    for part in (p for line in text.splitlines() for c in _BREAK.split(line) for p in re.split(r"[.!?]+", read(c))):
         cur = ""
         for w in part.split():
             if cur and len(cur) + 1 + len(w) > max_chars:
@@ -62,11 +64,15 @@ class RangsimanTTS:
             o.add_session_config_entry("session.disable_quant_qdq", "1")
         self.session = ort.InferenceSession(os.path.join(model_dir, "onnx", "model.onnx"), o, providers=["CPUExecutionProvider"])
 
-    def tokens(self, text):
-        """Thai text -> list of words, each a list of token ids. Spaces and , . ! ? are one-token pauses."""
+    def tokens(self, text, raw=True):
+        """Thai text -> list of words, each a list of token ids. Spaces and , . ! ? are one-token pauses.
+        raw=False: the text has been through read() already, as the output of thai_phrases has."""
+        global _FIX
+        if _FIX is None:
+            _FIX = Fix(g2p())
         V, out = self.vocab, []
         pause = {V[p] for p in " ,.!?"}
-        for part in re.findall(r"[^\s,.!?]+|[\s,.!?]+", normalize_thai(text)):
+        for part in re.findall(r"[^\s,.!?]+|[\s,.!?]+", read(text) if raw else text):
             if re.match(r"[\s,.!?]", part):
                 p = next((c for c in part if c in "?!.,"), " ")
                 if out and out[-1][0] not in pause:
@@ -74,7 +80,7 @@ class RangsimanTTS:
                 elif out and p != " ":
                     out[-1] = [V[p]]
                 continue
-            for units in ipa_units(g2p().convert(part)):
+            for units in (u for w in _FIX.segment(part) for u in ipa_units(_FIX.pron(w))):
                 w, last = [], None
                 for u in units:  # a tone belongs to the vowel before it
                     if u in _TONE:
@@ -110,7 +116,7 @@ class RangsimanTTS:
         style, parts = self.voice(voice), []
         for phrase in thai_phrases(text):
             ids = []
-            for w in self.tokens(phrase):
+            for w in self.tokens(phrase, raw=False):
                 if len(ids) + len(w) > MAX_TOKENS:  # a very long phrase without spaces
                     parts.append(self._run(ids, style, speed))
                     ids = []

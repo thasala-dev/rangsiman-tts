@@ -23,7 +23,9 @@ const WORD_SPLIT = rx(String.raw`[\s/]+`);
 const BREAK = rx(String.raw`[\n.!?。…]+|[,;:]\s+|\s{2,}|ฯลฯ`);
 const EN_TOKEN = /^[A-Za-z']+$/;
 
-let IPA = null, DICT = null, CODES = null;
+let IPA = null, DICT = null, CODES = null, TCC = null;
+// what fix.js builds on
+export const parts = () => ({ ipa: IPA, tcc: TCC, tokenize: (t) => wordTokenize(t, DICT), english: enG2P, fallback: fallbackThai });
 
 // fetchText(name) -> Promise<string> for the files in data/ ("carriers" is data/rangsiman_phonemes.json)
 export async function initG2P(fetchText) {
@@ -32,7 +34,7 @@ export async function initG2P(fetchText) {
     fetchText("tltk.json"), fetchText("tltk_tri.tsv"), fetchText("tltk_phs.tsv"), fetchText("carriers"),
   ]);
   const T = JSON.parse(tables);
-  setTcc(T.TCC);
+  setTcc(TCC = T.TCC);
   const fastWords = words.split("\n").filter((w) => w);
   DICT = new Trie(fastWords);
   // PyThaiNLP's default dictionary (used only to expand ๆ) = FastThaiG2P's list with a few changes
