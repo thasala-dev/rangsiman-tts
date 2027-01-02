@@ -22,7 +22,7 @@ Thai text-to-speech that runs on your own computer or in the browser, in one 83 
 
 | | |
 |---|---|
-| **Version** | 3.0.1-preview. Same model and voices as 3.0-preview; clock times, phone numbers, units, ๆ and 2,685 words are now read correctly |
+| **Version** | 3.0.2-preview. Same model and voices as 3.0-preview, with better reading of numbers, times, units, ๆ, 2,685 Thai words (3.0.1) and English words in Thai text (3.0.2) |
 | **Base model** | [hexgrad/Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), fine-tuned for Thai |
 | **Language** | Thai |
 | **Voices** | 4 synthetic voices (2 female, 2 male), no voice cloning |
@@ -60,7 +60,7 @@ pip install huggingface_hub onnxruntime numpy "pythainlp>=5.0" pythaitts==1.0.0
 import sys
 from huggingface_hub import snapshot_download
 
-model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0.1-preview")
+model_dir = snapshot_download("thasaladev/rangsiman-tts", revision="v3.0.2-preview")
 sys.path.insert(0, model_dir)
 from rangsiman_tts import RangsimanTTS
 
@@ -91,7 +91,7 @@ Other models on the same sentences with the same measure:
 |---|---|---|
 | [MakHamTTS](https://huggingface.co/pythainlp/MakHamTTS), mean of 2 voices | 0.052 | 326 MB (fp32) |
 | MakHam Paradee | 0.058 | 8.5 MB (int8) |
-| **Rangsiman TTS 3.0.1-preview** | **0.062** | 82.9 MB |
+| **Rangsiman TTS 3.0.2-preview** | **0.062** | 82.9 MB |
 | Rangsiman TTS 2.0-preview, mean of 10 voices | 0.119 | 102.5 MB |
 
 How to read these numbers:
@@ -112,6 +112,7 @@ How to read these numbers:
 | `config.json` | Sample rate, and `pace`, the model speed that users see as 1.0 |
 | `rangsiman_tts.py`, `rangsiman_g2p.py`, `th_fix.py`, `thai_frontend.py` | Python runtime and Thai front end |
 | `th_pron.json` | 2,685 corrected word pronunciations, used before the FastThaiG2P dictionary |
+| `th_en.json` | 618 common English words, brands and letter names as they are said in Thai |
 
 **ONNX interface.** `input_ids` [1, T] int64, with a 0 at both ends and at most 512 tokens; `style` [1, 256] float32; `speed` [1] float32, equal to `pace` times the user's speed. The outputs are `waveform` [S] and `durations` [T] in 25 ms frames. Set `session.disable_quant_qdq=1` to unpack the weights once at load. Thai letters are not a valid input: text must go through the bundled front end.
 
@@ -129,7 +130,7 @@ How to read these numbers:
 
 ## Limitations
 
-- English words inside Thai text are read with Thai sounds, and the model was not trained on them.
+- English words inside Thai text are read with a Thai accent. 618 common words and brands come from a list; other words are guessed from their spelling and can be wrong. The model was not trained on English.
 - Less common abbreviations with dots are read letter by letter. Write them out in words.
 - Tongue twisters and rows of similar syllables, such as ไม้ใหม่ไม่ไหม้, are often unclear.
 - kawin has a weaker rising tone than the other voices.

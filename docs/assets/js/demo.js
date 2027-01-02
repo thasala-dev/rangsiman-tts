@@ -104,7 +104,7 @@ const SITE = new URL("../../", document.currentScript.src);
     $("demo-status").classList.remove("err");
     $("demo-load").hidden = true; $("demo-hint").hidden = true; reels(0.35);
     $("demo-progress").hidden = false;
-    worker = new Worker(new URL("demo/worker3.js?v=2", SITE), { type: "module" });
+    worker = new Worker(new URL("demo/worker3.js?v=3", SITE), { type: "module" });
     worker.onmessage = ({ data: d }) => {
       if (d.type === "status") {
         stage = d.key;

@@ -1,9 +1,9 @@
 // Port of th_fix.py: corrections in front of FastThaiG2P (numbers, times, phone numbers, abbreviations, word splits,
-// corrected words). tools/check_web_v3.py compares the two; keep them in step.
+// corrected words, English words). tools/check_web_v3.py compares the two; keep them in step.
 import { rx, escapeRe, pyStrip } from "./pyre.js";
 import { normalize } from "./normalize.js";
 
-let X = null, G = null, TCC = null, UNIT = null, ABBR = null, NUM = null;
+let X = null, G = null, TCC = null, UNIT = null, ABBR = null, NUM = null, EN_UNIT = null, TLD = null;
 const SKIP = new Set(["วจะ"]);
 const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
 
@@ -14,6 +14,8 @@ export function initFix(fix, g) {
   const alt = (o) => Object.keys(o).filter((k) => k !== "ฯ").sort((a, b) => b.length - a.length).map(escapeRe).join("|");
   UNIT = rx(String.raw`(?<=[0-9])\s*(` + alt(X.UNITS) + ")", "g");
   ABBR = new RegExp("(?<![ก-๛])(" + alt(X.ABBR) + ")|ฯ", "g");
+  TLD = new Set(X.TLD);
+  EN_UNIT = rx(String.raw`(?<=[0-9])\s?(` + Object.keys(X.E.UNITS).sort((a, b) => b.length - a.length).map(escapeRe).join("|") + ")(?![A-Za-z0-9])", "g");
   NUM = new RegExp(" ?([0-9][0-9,]*(?:\\.[0-9]+)?)(?: (?=" + X.AFTER + "))?", "g");
 }
 
@@ -27,11 +29,57 @@ const R = {
   phone: /(?<![0-9])0[0-9]{1,2}[- ]?[0-9]{3}[- ]?[0-9]{3,4}(?![0-9])/g,
   range: rx(String.raw`(?<=[0-9])\s*[-–]\s*(?=[0-9])`, "g"),
   letters: /(?<![ก-๛])((?:[ก-ฮ]\.)+)/g,
-  other_chars: rx(String.raw`[^ก-ฺเ-๎A-Za-z0-9\s,.!?']|(?<![A-Za-z])'|'(?![A-Za-z])`, "g"),
+  other_chars: rx(String.raw`[^ก-ฺเ-๎A-Za-z0-9\s,.!?'|]|(?<![A-Za-z])'|'(?![A-Za-z])`, "g"),
   spaces: rx(String.raw`\s+`, "g"),
 };
 
+const L = {
+  url: /(?:https?:\/\/)?(?<![A-Za-z0-9@.])((?:[A-Za-z0-9_-]+\.)*[A-Za-z0-9_-]+@)?((?:[A-Za-z0-9-]+\.)+(?:com|net|org|co|th|io|ai|app|dev|me|tv|info|edu|gov))(?![A-Za-z0-9])((?:\/[A-Za-z0-9_.-]+)*)\/?/g,
+  title: /(?<![A-Za-z])(Mr|Mrs|Ms|Dr|vs|etc)\./g,
+  ltd: /(?<![A-Za-z])Co\.,? ?Ltd\.?/g,
+  hyphen: /(?<=[A-Za-z])-(?=[A-Za-z])|(?<=[A-Za-z]) ?- ?(?=[0-9])/g,
+  amp: rx(String.raw`(?<=[A-Za-z])\s?&\s?(?=[A-Za-z])`, "g"),
+  digits: /(?<=[A-Za-z])[0-9]+(?![0-9.,:])/g,
+  word: /[A-Za-z]+(?:'[A-Za-z]+)?/g,
+  gap: /(?<!ครับ)(?<!ค่ะ)(?<!คะ)(?<!นะ)[ |]*\|[ |]*/g,
+};
+const spell = (w) => [...w.toUpperCase()].map((c) => X.E.LETTERS[c]).join("|");
+const byDigit = (d) => [...d].map((c) => X.DIGIT[c]).join("|");
+const upper = (w) => w === w.toUpperCase();
+
+// one English word: from the list, letter by letter, or unchanged for the English rules
+function word(w, url = false) {
+  const k = w.toLowerCase(), short = upper(w) && w.length < 4 && !["OK", "PRO", "MAX", "NEW", "AIR"].includes(w);
+  if (w.length === 1 || (url && TLD.has(k))) return spell(w);
+  if (!short) for (const c of [k, k.replace(/'s$/, ""), k.length > 4 ? k.replace(/s$/, "") : k]) if (has(X.E.EN, c)) return X.E.EN[c];
+  w = w.split("'")[0];
+  const parts = w.match(/[A-Z]+(?![a-z])|[A-Z]?[a-z]+/g) || [];
+  if (parts.length > 1) return parts.map((p) => word(p)).join("|");
+  return short || !/[aeiouyAEIOUY]/.test(w) ? spell(w) : w;
+}
+
+function address(m, user, host, path) {
+  const part = (s) => s.replace(/[0-9]+/g, (d) => "|" + byDigit(d) + "|").replace(/[A-Za-z]+/g, (w) => "|" + word(w, true) + "|")
+    .split("-").join("|ขีด|").split("_").join("|ขีดล่าง|").split(".").join("|ดอต|");
+  return "|" + (user ? part(user.slice(0, -1)) + "|แอต|" : "") + part(host) + (path || "").split("/").slice(1).map((p) => "|ทับ|" + part(p)).join("") + "|";
+}
+
+// English words, letters and units -> Thai, set off by "|"; the spaces around them are spelling, not pauses
+function english(s) {
+  s = s.split("’").join("'").split("C++").join("C plus plus").split("C#").join("C sharp");
+  s = s.replace(L.url, address).replace(L.title, (m, w) => "|" + (X.E.EN[m.toLowerCase()] ?? w) + "|").replace(L.ltd, "|จำกัด|");
+  s = s.replace(EN_UNIT, (m, u) => X.E.UNITS[u] + "|");
+  s = s.replace(L.hyphen, (m, at, all) => {
+    if (m !== "-") return "|";
+    const a = all.slice(0, at).match(/[A-Za-z]+$/), b = all.slice(at + 1).match(/^[A-Za-z]+/);
+    return a && b && has(X.E.EN, (a[0] + b[0]).toLowerCase()) ? "" : "|";
+  });
+  s = s.replace(L.amp, " and ").replace(L.digits, (d) => "|" + (d.length > 2 || d[0] === "0" ? byDigit(d) : d));
+  return s.replace(L.word, (w) => "|" + word(w) + "|").replace(L.gap, "|");
+}
+
 export function readThai(s) {
+  s = english(s);
   s = s.replace(/[๐-๙]/g, (c) => String(c.charCodeAt(0) - 0x0e50));
   s = s.replace(R.mai, "ๆ").replace(R.other, "$1$2 $2 ");
   s = s.replace(R.time1, time).replace(R.hour, "$1 นาฬิกา ").replace(R.time2, time);
@@ -96,6 +144,7 @@ function join(words) {
 }
 
 function segment(part) {
+  if (part.includes("|")) return part.split("|").filter((p) => p).flatMap((p) => (has(X.E.PRON, p) ? ["|" + p] : known(p) ? [p] : segment(p)));
   const T = G.tokenize(part).filter((t) => pyStrip(t));
   const bad = new Set(T.map((t, j) => (CONS.test(t) && !known(t) ? j : -1)).filter((j) => j >= 0));
   if (!bad.size) return T;
@@ -118,6 +167,7 @@ function segment(part) {
 }
 
 function pron(w) {
+  if (w[0] === "|") return X.E.PRON[w.slice(1)];
   if (has(X.PRON, w)) return X.PRON[w];
   if (has(G.ipa, w) && G.ipa[w] && !SKIP.has(w)) return G.ipa[w];
   return /^[A-Za-z']+$/.test(w) ? G.english(w) : G.fallback(w);

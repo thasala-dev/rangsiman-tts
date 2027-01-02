@@ -11,12 +11,12 @@ const CACHE = "rangsiman-tts-" + MODEL_VERSION;
 const ENGINE = ORT + "ort-wasm-simd-threaded.wasm";
 const ENGINE_CACHE = "rangsiman-tts-ort-1.31.1";
 // G2P data served with the site (docs/demo/g2p/data); bump when tools/export_web_g2p.py output changes
-const G2P_VERSION = "g2p2";
+const G2P_VERSION = "g2p3";
 const G2P_CACHE = "rangsiman-tts-" + G2P_VERSION;
 const MAX_TOKENS = 400;
 
 import { initG2P, parts, convert, ipaUnits } from "./g2p/g2p.js?v=2"; // bump ?v= here and on worker3.js (demo.js) when the code changes
-import { initFix, readThai, wordsIpa } from "./g2p/fix.js?v=1";
+import { initFix, readThai, wordsIpa } from "./g2p/fix.js?v=2";
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.mjs";
 ort.env.wasm.wasmPaths = ORT;
 ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1;
